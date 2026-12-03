@@ -1,0 +1,55 @@
+# Book settings
+# Learn more at https://jupyterbook.org/customize/config.html
+
+title: Hands-On Mathematical Optimization with GAMSPy
+author: Adapted from the companion notebooks of the MO Book Group
+copyright: "2022–2026"
+exclude_patterns:
+  - .DS_Store
+  - "**.ipynb_checkpoints"
+  - "**.pytest_cache"
+  - tools
+  - _build
+  - .git
+  - .github
+  - .work
+  - "**/__pycache__"
+  - .venv
+  - ".venv/**"
+  - "**/.venv"
+  - "**/node_modules"
+  - README.md
+  - CONTRIBUTING.md
+  - AGENTS.md
+
+# only build files that appear in toc
+only_build_toc_files: true
+
+# The website publishes the saved notebook outputs. Notebooks are executed
+# locally with tools/py2nb.py (or `pytest`) because they need a GAMSPy license
+# for models larger than the demo limits.
+execute:
+  execute_notebooks: "off"
+
+latex:
+  latex_documents:
+    targetname: hands-on-optimization-with-gamspy.tex
+
+# To enable the repository, issue and Colab launch buttons, set the URL of the
+# repository hosting this book:
+# repository:
+#   url: https://github.com/<owner>/hands-on-optimization-with-gamspy
+#   branch: master
+# launch_buttons:
+#   notebook_interface: "classic"
+#   colab_url: "https://colab.research.google.com"
+
+html:
+  use_multitoc_numbering: false
+
+sphinx:
+  local_extensions:
+    deduplicate_inline_scripts: _ext
+    notebook_cell_links: _ext
+  config:
+    myst_heading_anchors: 3

@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Jupyter Book
+_build/
+
+# Working sources for notebook conversion
+.work/
+
+# GAMS / GAMSPy outputs
+*.gdx
+*.lst
+*.log
+225*/
+
+.DS_Store
+
+# Session files written by notebooks/04/09-shortest-path-road-networks.ipynb
+notebooks/04/data/shortest-path-live/
