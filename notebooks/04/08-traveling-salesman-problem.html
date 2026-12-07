@@ -476,7 +476,7 @@
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#symmetry">Symmetry</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#revisiting-the-implementation-lazy-constraint-generation">Revisiting the implementation: Lazy constraint generation!</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#revisiting-the-implementation-lazy-constraints-and-the-solve-loop">Revisiting the implementation: Lazy constraints and the solve loop</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#callbacks">Callbacks</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gray-area">Gray area</a></li>
 </ul>
@@ -536,7 +536,7 @@ A good example is this <a class="reference external" href="https://onlinelibrary
 <section id="preamble">
 <h3>Preamble<a class="headerlink" href="#preamble" title="Link to this heading">#</a></h3>
 <p>Let us start by importing the modules that we will need.</p>
-<p>The first part of this notebook needs only the open-source solver HiGHS. From the section on lazy constraint generation onward we also use the commercial solver CPLEX, which is included in the <code class="docutils literal notranslate"><span class="pre">gamspy</span></code> package. Several experiments generate models with thousands of variables, beyond the limits of GAMSPy’s free demo license for small models; running the complete notebook requires a full GAMSPy license, which is free for academics.</p>
+<p>The first part of this notebook needs only the open-source solver HiGHS. From the section on revisiting the implementation onward we also use the commercial solver CPLEX, which is included in the <code class="docutils literal notranslate"><span class="pre">gamspy</span></code> package. Several experiments generate models with thousands of variables, beyond the limits of GAMSPy’s free demo license for small models; running the complete notebook requires a full GAMSPy license, which is free for academics.</p>
 <p>See <a class="reference internal" href="../appendix/installing-gamspy-and-solvers.html"><span class="std std-doc">Solvers used in this book</span></a> for installation, licensing and the available solvers.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
@@ -2155,8 +2155,8 @@ However, if the cost matrix happens to be symmetric (as is the case for all inst
 <p>You <em>should</em> be!</p>
 </section>
 </section>
-<section id="revisiting-the-implementation-lazy-constraint-generation">
-<h2>Revisiting the implementation: Lazy constraint generation!<a class="headerlink" href="#revisiting-the-implementation-lazy-constraint-generation" title="Link to this heading">#</a></h2>
+<section id="revisiting-the-implementation-lazy-constraints-and-the-solve-loop">
+<h2>Revisiting the implementation: Lazy constraints and the solve loop<a class="headerlink" href="#revisiting-the-implementation-lazy-constraints-and-the-solve-loop" title="Link to this heading">#</a></h2>
 <p>Adding constraints on a need basis required so far that we repeatedly solved the problem from scratch, each time with a slightly larger model than before.
 In fact, some solvers allow the constraints to be added <em>while</em> solving.
 Let us see what that means, and how it relates to what we can do with GAMSPy.</p>
@@ -3358,7 +3358,7 @@ Notice that we index at <em>inner indices</em> for code simplicity now.</p>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#symmetry">Symmetry</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#revisiting-the-implementation-lazy-constraint-generation">Revisiting the implementation: Lazy constraint generation!</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#revisiting-the-implementation-lazy-constraints-and-the-solve-loop">Revisiting the implementation: Lazy constraints and the solve loop</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#callbacks">Callbacks</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gray-area">Gray area</a></li>
 </ul>
