@@ -35,17 +35,18 @@ latex:
   latex_documents:
     targetname: hands-on-optimization-with-gamspy.tex
 
-# To enable the repository, issue and Colab launch buttons, set the URL of the
-# repository hosting this book:
-# repository:
-#   url: https://github.com/<owner>/hands-on-optimization-with-gamspy
-#   branch: master
-# launch_buttons:
-#   notebook_interface: "classic"
-#   colab_url: "https://colab.research.google.com"
+# Repository hosting this book; the Colab launch buttons open the notebooks from it.
+repository:
+  url: https://github.com/mabdullahsoyturk/hands-on-optimization-with-gamspy
+  branch: master
+launch_buttons:
+  notebook_interface: "classic"
+  colab_url: "https://colab.research.google.com"
 
 html:
   use_multitoc_numbering: false
+  use_repository_button: true
+  use_issues_button: true
 
 sphinx:
   local_extensions:
