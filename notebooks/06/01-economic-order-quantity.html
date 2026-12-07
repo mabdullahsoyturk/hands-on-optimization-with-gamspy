@@ -1,0 +1,1887 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>6.1 Economic order quantity &#8212; Hands-On Mathematical Optimization with GAMSPy</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="../../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=f281be69"></script>
+    <script src="../../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../../_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'notebooks/06/01-economic-order-quantity';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="6.2 The Kelly criterion" href="02-kelly-criterion.html" />
+    <link rel="prev" title="6. Conic optimization" href="06.00.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../intro.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">Hands-On Mathematical Optimization with GAMSPy</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../../intro.html">
+                    Hands-On Mathematical Optimization with GAMSPy
+                </a>
+            </li>
+        </ul>
+        <ul class="current nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../01/01.00.html">1. Mathematical optimization</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../01/01-production-planning.html">1.1 A first production planning problem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../01/02-production-planning-basic.html">1.2 A basic GAMSPy model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../01/03-production-planning-advanced.html">1.3 A data-driven GAMSPy model</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../02/02.00.html">2. Linear optimization</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../02/01-bim.html">2.1 BIM production planning using linear optimization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../02/02-lad-regression.html">2.2 Least absolute deviation (LAD) regression</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../02/03-mad-portfolio-optimization.html">2.3 Mean absolute deviation (MAD) portfolio optimization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../02/04-bim-maxmin.html">2.4 BIM production for worst case</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../02/05-bim-fractional.html">2.5 BIM production variants</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../02/06-bim-dual.html">2.6 Dual of the BIM production problem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../02/07-bim-demand-forecast.html">2.7 BIM production using demand forecasts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../02/08-L1-regression-wine-quality.html">Extra material: Wine quality prediction with <span class="math notranslate nohighlight">\(L_1\)</span> regression</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../02/09-production-facility-worst-case.html">Extra material: Multi-product facility production</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../03/03.00.html">3. Mixed-integer linear optimization</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../03/01-bim-perturbed.html">3.1 BIM production with perturbed data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../03/02-shift-scheduling.html">3.2 Workforce shift scheduling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../03/03-recharging-electric-vehicle.html">3.3 Recharging strategy for an electric vehicle</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../03/04-simple-production-model-gdp.html">3.4 Production model using disjunctions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../03/05-machine-scheduling.html">3.5 Machine scheduling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../03/06-facility-location.html">3.6 Facility location problem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../03/07-bim-production-revisited.html">3.7 BIM production revisited</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../03/08-cryptarithms.html">Extra material: Cryptarithms puzzle</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../03/09-strip-packing.html">Extra material: Strip packing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../03/10-job-shop-scheduling.html">Extra material: Job shop scheduling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../03/11-maintenance-planning.html">Extra material: Maintenance planning</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../04/04.00.html">4. Network optimization</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../04/01-dinner-seat-allocation.html">4.1 Dinner seating arrangement</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../04/02-mincost-flow.html">4.2 Minimum-cost flow problem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../04/03-gasoline-distribution.html">4.3 Gasoline distribution</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../04/04-exam-room-scheduling.html">4.4 Exam room scheduling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../04/05-cryptocurrency-arbitrage.html">4.5 Cryptocurrency arbitrage search</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../04/06-power-network.html">Extra material: Energy dispatch problem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../04/07-forex-arbitrage.html">Extra material: Forex arbitrage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../04/08-traveling-salesman-problem.html">Extra material: Traveling salesman problem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../04/09-shortest-path-road-networks.html">Extra material: Shortest path problem in real life</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../05/05.00.html">5. Convex optimization</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../05/01-milk-pooling.html">5.1 Milk pooling and blending</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../05/02-ols-regression.html">5.2 Ordinary least squares (OLS) regression</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../05/03-markowitz-portfolio.html">5.3 Markowitz portfolio optimization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../05/04-svm-binary-classification.html">5.4 Support vector machines for binary classification</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../05/05-refinery-production.html">Extra material: Refinery production and shadow pricing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../05/06-cutting-stock.html">Extra material: Cutting stock</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="06.00.html">6. Conic optimization</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">6.1 Economic order quantity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="02-kelly-criterion.html">6.2 The Kelly criterion</a></li>
+<li class="toctree-l2"><a class="reference internal" href="03-markowitz-portfolio-revisited.html">6.3 Markowitz portfolio optimization revisited</a></li>
+<li class="toctree-l2"><a class="reference internal" href="04-building-insulation.html">6.4 Optimal design of multilayered building insulation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="05-svm-conic.html">Extra material: Support vector machines with conic optimization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="06-investment-wheel.html">Extra material: Luenberger’s investment wheel</a></li>
+<li class="toctree-l2"><a class="reference internal" href="07-optimal-growth-portfolios.html">Extra material: Optimal growth portfolios with risk aversion</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../07/07.00.html">7. Accounting for uncertainty: Optimization meets reality</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../07/01-fleet-assignment.html">7.1 Fleet assignment problem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../07/02-bim-robustness-analysis.html">7.2 Robustness analysis of BIM production plan via simulations</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../08/08.00.html">8. Robust optimization: Single-stage problems</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../08/01-bim-robust-optimization.html">8.1 Robust BIM microchip production problem</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../09/09.00.html">9. Stochastic optimization: Single-stage problems</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../09/01-markowitz-portfolio-with-chance-constraint.html">9.1 Markowitz portfolio optimization with chance constraints</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../09/02-pop-up-shop.html">9.2 Pop-up shop</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../09/03-seafood-distribution-center.html">9.3 Stock optimization for seafood distribution center</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../09/04-economic-dispatch.html">9.4 Economic dispatch in renewable energy systems using chance constraints</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../10/10.00.html">10. Two-stage problems</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../10/01-aircraft-seat-allocation.html">10.1 Aircraft seat allocation problem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../10/02-two-stage-production-planning.html">10.2 Two-stage production planning using column-and-constraint generation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../10/03-opf-linear-decision-rule.html">10.3 Optimal power flow problem with recourse actions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../10/04-farmer-problem.html">Extra material: The farmer’s problem and its variants</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../10/05-opf-wind-curtailment.html">Extra material: Two-stage energy dispatch optimization with wind curtailment</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../appendix/appendix.html">Appendix: Working with GAMSPy</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../appendix/installing-gamspy-and-solvers.html">Solvers used in this book</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../appendix/gamspy-style-guide.html">GAMSPy style guide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../appendix/functional-programming-gamspy.html">Functional programming with GAMSPy</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../genindex.html">Index</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../../_sources/notebooks/06/01-economic-order-quantity.ipynb" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>6.1 Economic order quantity</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#usage-notes">Usage notes</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-eoq-model">The EOQ model</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#classical-formulation-for-a-single-item">Classical formulation for a single item</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#reformulating-eoq-as-a-linear-objective-with-hyperbolic-constraint">Reformulating EOQ as a linear objective with hyperbolic constraint</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#reformulating-the-eoq-model-with-a-linear-objective-and-a-second-order-cone-constraint">Reformulating the EOQ model with a linear objective and a second order cone constraint</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#gamspy-modeling-with-a-second-order-cone">GAMSPy modeling with a second-order cone</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#constants-in-the-cone-simplify-the-gamspy-model">Constants in the cone simplify the GAMSPy model</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#gamspy-modeling-with-a-rotated-second-order-cone">GAMSPy modeling with a rotated second-order cone</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#extending-the-eoq-model-to-multiple-items-with-a-shared-resource">Extending the EOQ model to multiple items with a shared resource</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#testing-the-model-on-larger-problems">Testing the model on larger problems</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#bibliographic-notes">Bibliographic notes</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#appendix-formulation-with-soco-constraints">Appendix: Formulation with SOCO constraints</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="economic-order-quantity">
+<span id="index-5"></span><span id="index-4"></span><span id="index-3"></span><span id="index-2"></span><span id="index-1"></span><span id="index-0"></span><h1>6.1 Economic order quantity<a class="headerlink" href="#economic-order-quantity" title="Link to this heading">#</a></h1>
+<p>This notebook demonstrates the reformulation of hyperbolic constraints as SOCO, implemented in GAMSPy as a second-order cone constraint, and also the direct modeling of the hyperbolic constraint as a rotated second-order cone. The example is familiar to any MBA/business student, and has a significant range of applications including warehouse operations.</p>
+<section id="usage-notes">
+<h2>Usage notes<a class="headerlink" href="#usage-notes" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>The notebook requires a solver that can handle a conic constraint. GAMSPy has no separate cone component: a second-order cone is written as an ordinary quadratic constraint, such as <code class="docutils literal notranslate"><span class="pre">u**2</span> <span class="pre">+</span> <span class="pre">v**2</span> <span class="pre">&lt;=</span> <span class="pre">t**2</span></code> with <code class="docutils literal notranslate"><span class="pre">t</span> <span class="pre">&gt;=</span> <span class="pre">0</span></code>, and a rotated second-order cone as <code class="docutils literal notranslate"><span class="pre">z**2</span> <span class="pre">&lt;=</span> <span class="pre">2</span> <span class="pre">*</span> <span class="pre">x</span> <span class="pre">*</span> <span class="pre">y</span></code> with <code class="docutils literal notranslate"><span class="pre">x,</span> <span class="pre">y</span> <span class="pre">&gt;=</span> <span class="pre">0</span></code>. The model is then declared as a quadratically constrained problem (<code class="docutils literal notranslate"><span class="pre">problem=&quot;QCP&quot;</span></code>). CPLEX recognizes these constraints as cones and solves the model with its barrier algorithm for second-order cone problems.</p></li>
+<li><p>Other nonlinear solvers, such as IPOPT, may solve these problems using more general techniques that are not specific to conic constraints. To try one of them, change <code class="docutils literal notranslate"><span class="pre">SOLVER</span></code> in the next cell.</p></li>
+</ul>
+<p>See <a class="reference internal" href="../appendix/installing-gamspy-and-solvers.html"><span class="std std-doc">Solvers used in this book</span></a> for installation, licensing and the available solvers.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+
+<span class="k">if</span> <span class="s2">"google.colab"</span> <span class="ow">in</span> <span class="n">sys</span><span class="o">.</span><span class="n">modules</span><span class="p">:</span>
+    <span class="o">%</span><span class="k">pip</span> install gamspy &gt;/dev/null 2&gt;/dev/null
+
+<span class="n">SOLVER</span> <span class="o">=</span> <span class="s2">"cplex"</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>The EOQ data are poorly scaled: the optimal value of the auxiliary variable <span class="math notranslate nohighlight">\(y = 1/x\)</span> introduced below is about <span class="math notranslate nohighlight">\(3 \cdot 10^{-4}\)</span>, while its cost coefficient <span class="math notranslate nohighlight">\(cd\)</span> is <span class="math notranslate nohighlight">\(5 \cdot 10^6\)</span>. In addition, the cost is very flat near its minimum, so a small error in the objective translates into a larger error in the order quantity. We therefore ask CPLEX to take extra numerical care and to use a tighter convergence tolerance for its barrier algorithm on quadratically constrained problems.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">gamspy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">gp</span>
+
+<span class="n">SOLVER_OPTIONS</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"numericalemphasis"</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="s2">"barqcpepcomp"</span><span class="p">:</span> <span class="mf">1e-9</span><span class="p">}</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="the-eoq-model">
+<h2>The EOQ model<a class="headerlink" href="#the-eoq-model" title="Link to this heading">#</a></h2>
+<section id="classical-formulation-for-a-single-item">
+<h3>Classical formulation for a single item<a class="headerlink" href="#classical-formulation-for-a-single-item" title="Link to this heading">#</a></h3>
+<p>The economic order quantity (EOQ) is a classical problem in inventory management attributed to Ford Harris (1915). This optimization model aims to identify the order quantity that minimizes the cost of maintaining a specific item in the inventory.</p>
+<p>Let <span class="math notranslate nohighlight">\(h\)</span> be the annual cost of holding an item including any financing charges, <span class="math notranslate nohighlight">\(c\)</span> be the fixed cost of placing and receiving an order, and <span class="math notranslate nohighlight">\(d\)</span> be the annual demand. If a quantity <span class="math notranslate nohighlight">\(x\)</span> of the product is ordered, it costs <span class="math notranslate nohighlight">\(c\)</span> to place the order, resulting in a per-item order cost of <span class="math notranslate nohighlight">\(c/x\)</span>. Assuming that the demand is uniform in time, it will take <span class="math notranslate nohighlight">\(x/d\)</span> years for the demand to completely deplete the inventory and, therefore, an average item will remain in the inventory for <span class="math notranslate nohighlight">\(x / 2d\)</span> years, incurring a cost <span class="math notranslate nohighlight">\(hx / 2d\)</span>. To minimize the average per-item cost, we minimize the function</p>
+<div class="math notranslate nohighlight">
+\[
+    \frac{hx}{2d} + \frac{c}{x},
+\]</div>
+<p>which, modulo multiplying by <span class="math notranslate nohighlight">\(d\)</span>, is equivalent to minimizing the function</p>
+<div class="math notranslate nohighlight">
+\[
+f(x) = \frac{h x}{2} + \frac{c d}{x}.
+\]</div>
+<p>The economic order quantity (EOQ) is the value of <span class="math notranslate nohighlight">\(x\)</span> that minimizes <span class="math notranslate nohighlight">\(f(x)\)</span>, i.e., the optimal solution of the following optimization problem</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{align*}
+EOQ = \arg\min \ &amp; f(x) = \frac{h x}{2} + \frac{c d}{x} \\
+\qquad \text{s.t.}\quad &amp; x &gt; 0 \\
+\end{align*}
+\end{split}\]</div>
+<p>Given the rather simple domain, we can derive analytically the solution for the EOQ problem by setting the derivative of <span class="math notranslate nohighlight">\(f(x)\)</span> equal to zero and solving the resulting equation, obtaining</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{align*}
+EOQ = x^{opt} &amp; = \sqrt{\frac{2 c d}{h}} \\
+f^{opt} &amp; = \sqrt{2 c d h}
+\end{align*}
+\end{split}\]</div>
+<p>The following chart illustrates the nature of the problem and its analytical solution.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+
+<span class="n">h</span> <span class="o">=</span> <span class="mf">0.75</span>  <span class="c1"># cost of holding one item for one year</span>
+<span class="n">c</span> <span class="o">=</span> <span class="mf">500.0</span>  <span class="c1"># cost of processing one order</span>
+<span class="n">d</span> <span class="o">=</span> <span class="mf">10000.0</span>  <span class="c1"># annual demand</span>
+
+<span class="n">eoq</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">c</span> <span class="o">*</span> <span class="n">d</span> <span class="o">/</span> <span class="n">h</span><span class="p">)</span>
+<span class="n">fopt</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">c</span> <span class="o">*</span> <span class="n">d</span> <span class="o">*</span> <span class="n">h</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Optimal order size = </span><span class="si">{</span><span class="n">eoq</span><span class="si">:</span><span class="s2">0.2f</span><span class="si">}</span><span class="s2"> items with optimal cost </span><span class="si">{</span><span class="n">fopt</span><span class="si">:</span><span class="s2">0.2f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+<span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mi">10000</span><span class="p">,</span> <span class="mi">1000</span><span class="p">)</span>
+<span class="n">f</span> <span class="o">=</span> <span class="n">h</span> <span class="o">*</span> <span class="n">x</span> <span class="o">/</span> <span class="mi">2</span> <span class="o">+</span> <span class="n">c</span> <span class="o">*</span> <span class="n">d</span> <span class="o">/</span> <span class="n">x</span>
+
+<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mi">6</span><span class="p">))</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">rcParams</span><span class="o">.</span><span class="n">update</span><span class="p">({</span><span class="s2">"font.size"</span><span class="p">:</span> <span class="mi">16</span><span class="p">})</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">f</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"total cost"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">h</span> <span class="o">*</span> <span class="n">x</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span> <span class="s2">"--"</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"holding costs"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">c</span> <span class="o">*</span> <span class="n">d</span> <span class="o">/</span> <span class="n">x</span><span class="p">,</span> <span class="s2">"--"</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"ordering costs"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">"x = order size"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">"cost"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">eoq</span><span class="p">,</span> <span class="n">fopt</span><span class="p">,</span> <span class="s2">"ro"</span><span class="p">,</span> <span class="n">ms</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"EOQ"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">loc</span><span class="o">=</span><span class="s2">"upper right"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">annotate</span><span class="p">(</span>
+    <span class="sa">f</span><span class="s2">"EOQ = </span><span class="si">{</span><span class="n">eoq</span><span class="si">:</span><span class="s2">0.2f</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+    <span class="n">xy</span><span class="o">=</span><span class="p">(</span><span class="n">eoq</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span>
+    <span class="n">xytext</span><span class="o">=</span><span class="p">(</span><span class="mf">1.2</span> <span class="o">*</span> <span class="n">eoq</span><span class="p">,</span> <span class="mf">0.15</span> <span class="o">*</span> <span class="n">fopt</span><span class="p">),</span>
+    <span class="n">arrowprops</span><span class="o">=</span><span class="nb">dict</span><span class="p">(</span><span class="n">facecolor</span><span class="o">=</span><span class="s2">"black"</span><span class="p">,</span> <span class="n">shrink</span><span class="o">=</span><span class="mf">0.15</span><span class="p">,</span> <span class="n">width</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">headwidth</span><span class="o">=</span><span class="mi">6</span><span class="p">),</span>
+<span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">([</span><span class="n">eoq</span><span class="p">,</span> <span class="n">eoq</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="n">fopt</span><span class="p">,</span> <span class="n">fopt</span><span class="p">],</span> <span class="s2">"r--"</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_xlim</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">10000</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_ylim</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">6000</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Optimal order size = 3651.48 items with optimal cost 2738.61
+</pre></div>
+</div>
+<img alt="../../_images/e1b3ae43401e975ab30038e18285b81e444448410902a1d8cf1c3fdea7aff565.png" src="../../_images/e1b3ae43401e975ab30038e18285b81e444448410902a1d8cf1c3fdea7aff565.png" />
+</div>
+</div>
+</section>
+<section id="reformulating-eoq-as-a-linear-objective-with-hyperbolic-constraint">
+<h3>Reformulating EOQ as a linear objective with hyperbolic constraint<a class="headerlink" href="#reformulating-eoq-as-a-linear-objective-with-hyperbolic-constraint" title="Link to this heading">#</a></h3>
+<p>However, if the problem involved multiple products, an analytical solution would no longer be easily available. For this reason, we need to be able to solve the problem numerically, let us see how.</p>
+<p>It can be easily checked that the objective <span class="math notranslate nohighlight">\(f(x)\)</span> is a convex function and therefore, the problem can be solved using any convex optimization solver. It is, however, a special type of convex problem which we shall show in the following reformulation.</p>
+<p>The optimization objective is linearized with the use of a second decision variable <span class="math notranslate nohighlight">\(y = 1/x\)</span>. The optimization problem is now a linear objective in two decision variables with a hyperbolic constraint <span class="math notranslate nohighlight">\(xy \geq 1\)</span>.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{align*}
+\min_{x, y}\ &amp; f(x, y) = \frac{h x}{2} + c d y \\
+\quad \text{s.t.}\quad
+&amp; x y  \geq 1 \\
+&amp; x, y &gt; 0 \\
+\end{align*}
+\end{split}\]</div>
+<p>This constraint and the linear contours of the objective function are shown in the following diagrams. The solution of the optimization problem occurs at a point where the constraint is tangent to contours of the objective function.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">h</span> <span class="o">=</span> <span class="mf">0.75</span>  <span class="c1"># cost of holding one item for one year</span>
+<span class="n">c</span> <span class="o">=</span> <span class="mf">500.0</span>  <span class="c1"># cost of processing one order</span>
+<span class="n">d</span> <span class="o">=</span> <span class="mf">10000.0</span>  <span class="c1"># annual demand</span>
+
+<span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mi">8000</span><span class="p">)</span>
+<span class="n">y</span> <span class="o">=</span> <span class="p">(</span><span class="n">fopt</span> <span class="o">-</span> <span class="n">h</span> <span class="o">*</span> <span class="n">x</span> <span class="o">/</span> <span class="mi">2</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">c</span> <span class="o">*</span> <span class="n">d</span><span class="p">)</span>
+
+<span class="n">eoq</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">c</span> <span class="o">*</span> <span class="n">d</span> <span class="o">/</span> <span class="n">h</span><span class="p">)</span>
+<span class="n">fopt</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">c</span> <span class="o">*</span> <span class="n">d</span> <span class="o">*</span> <span class="n">h</span><span class="p">)</span>
+<span class="n">yopt</span> <span class="o">=</span> <span class="p">(</span><span class="n">fopt</span> <span class="o">-</span> <span class="n">h</span> <span class="o">*</span> <span class="n">eoq</span> <span class="o">/</span> <span class="mi">2</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">c</span> <span class="o">*</span> <span class="n">d</span><span class="p">)</span>
+
+<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mi">6</span><span class="p">))</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="mi">1</span> <span class="o">/</span> <span class="n">x</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"x y = 1"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="p">(</span><span class="n">fopt</span> <span class="o">-</span> <span class="n">h</span> <span class="o">*</span> <span class="n">x</span> <span class="o">/</span> <span class="mi">2</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">c</span> <span class="o">*</span> <span class="n">d</span><span class="p">),</span> <span class="s2">"g"</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">fopt</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">11</span><span class="p">):</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="p">(</span><span class="n">f</span> <span class="o">-</span> <span class="n">h</span> <span class="o">*</span> <span class="n">x</span> <span class="o">/</span> <span class="mi">2</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">c</span> <span class="o">*</span> <span class="n">d</span><span class="p">),</span> <span class="s2">"g--"</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.5</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">eoq</span><span class="p">,</span> <span class="n">yopt</span><span class="p">,</span> <span class="s2">"ro"</span><span class="p">,</span> <span class="n">ms</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">annotate</span><span class="p">(</span>
+    <span class="sa">f</span><span class="s2">"EOQ = </span><span class="si">{</span><span class="n">eoq</span><span class="si">:</span><span class="s2">0.2f</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+    <span class="n">xy</span><span class="o">=</span><span class="p">(</span><span class="n">eoq</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span>
+    <span class="n">xytext</span><span class="o">=</span><span class="p">(</span><span class="mf">1.15</span> <span class="o">*</span> <span class="n">eoq</span><span class="p">,</span> <span class="mf">0.12</span> <span class="o">*</span> <span class="n">yopt</span><span class="p">),</span>
+    <span class="n">arrowprops</span><span class="o">=</span><span class="nb">dict</span><span class="p">(</span><span class="n">facecolor</span><span class="o">=</span><span class="s2">"black"</span><span class="p">,</span> <span class="n">shrink</span><span class="o">=</span><span class="mf">0.15</span><span class="p">,</span> <span class="n">width</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">headwidth</span><span class="o">=</span><span class="mi">6</span><span class="p">),</span>
+<span class="p">)</span>
+
+<span class="n">ax</span><span class="o">.</span><span class="n">annotate</span><span class="p">(</span>
+    <span class="s2">""</span><span class="p">,</span>
+    <span class="n">xytext</span><span class="o">=</span><span class="p">(</span><span class="mi">4800</span><span class="p">,</span> <span class="mf">0.0006</span><span class="p">),</span>
+    <span class="n">xy</span><span class="o">=</span><span class="p">(</span><span class="mi">3200</span><span class="p">,</span> <span class="mi">1</span> <span class="o">/</span> <span class="mi">3000</span><span class="p">),</span>
+    <span class="n">arrowprops</span><span class="o">=</span><span class="nb">dict</span><span class="p">(</span><span class="n">facecolor</span><span class="o">=</span><span class="s2">"black"</span><span class="p">,</span> <span class="n">shrink</span><span class="o">=</span><span class="mf">0.05</span><span class="p">,</span> <span class="n">width</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">headwidth</span><span class="o">=</span><span class="mi">6</span><span class="p">),</span>
+<span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="mi">4800</span><span class="p">,</span> <span class="mf">0.0005</span><span class="p">,</span> <span class="s2">"decreasing objective"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">fill_between</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="mi">1</span> <span class="o">/</span> <span class="n">x</span><span class="p">,</span> <span class="mf">0.0008</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.2</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"x y &gt; 1"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">([</span><span class="n">eoq</span><span class="p">,</span> <span class="n">eoq</span><span class="p">],</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="n">yopt</span><span class="p">],</span> <span class="s2">"r--"</span><span class="p">)</span>
+
+<span class="n">ax</span><span class="o">.</span><span class="n">set_xlim</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">8000</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_ylim</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mf">0.0008</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">"x = order size"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">"y"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../../_images/06045e483439140d6b1e367356e9e57413f5e45ef959c22a23abb06ba55b9005.png" src="../../_images/06045e483439140d6b1e367356e9e57413f5e45ef959c22a23abb06ba55b9005.png" />
+</div>
+</div>
+</section>
+</section>
+<section id="reformulating-the-eoq-model-with-a-linear-objective-and-a-second-order-cone-constraint">
+<h2>Reformulating the EOQ model with a linear objective and a second order cone constraint<a class="headerlink" href="#reformulating-the-eoq-model-with-a-linear-objective-and-a-second-order-cone-constraint" title="Link to this heading">#</a></h2>
+<p>In elementary geometry, a hyperbola can be constructed from the intersection of a plane with a cone. For this application, the hyperbola described by the constraint <span class="math notranslate nohighlight">\(x y \geq 1\)</span> invites the question of whether there is a reformulation of EOQ that includes a cone constraint.</p>
+<p>A Lorentz cone is defined by</p>
+<div class="math notranslate nohighlight">
+\[
+\begin{align*}
+C &amp; = \{ (z, t)\in\mathbb{R}^3 \ | \ \| z \|_2 \leq t \}
+\end{align*}
+\]</div>
+<p>where <span class="math notranslate nohighlight">\(z\)</span> has components <span class="math notranslate nohighlight">\(u\)</span> and <span class="math notranslate nohighlight">\(v\)</span>, given by <span class="math notranslate nohighlight">\(z = \begin{bmatrix} u \\ v \end{bmatrix}\)</span>. The intersection of a plane aligned with the <span class="math notranslate nohighlight">\(t\)</span> axis exactly describes a hyperbola. As described by Lobo, et al. (1998), the correspondence is given by</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}w^2 \leq x y,\ x, y\geq 0,\ \iff \left \|\begin{bmatrix} 2w \\ x-y \end{bmatrix} \right \|_2 \leq x + y \end{split}\]</div>
+<p>where the axis in the <span class="math notranslate nohighlight">\(w, x, y\)</span> coordinates is tilted, displaced, and stretched compared to the coordinates shown in the diagram. The exact correspondence to the diagram is given by</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{align*}
+u &amp; \sim 2 w \\
+v &amp; \sim x - y \\
+t &amp; \sim x + y
+\end{align*}\end{split}\]</div>
+<p>The Python code below draws a hyperbola precisely as the intersection of a plane with Lorentz cone.</p>
+<p>Let us now rewrite the nonlinear constraint of the EOQ problem. Using the same geometric idea as above and leveraging the non-negativity of both variables, the constraint <span class="math notranslate nohighlight">\(xy \geq 1\)</span> can be reformulated using the following trick:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+    xy \geq 1 \quad \Longleftrightarrow \quad 4xy \geq 4 \quad \Longleftrightarrow \quad (x + y)^2 - (x - y)^2 \geq 4  \quad \Longleftrightarrow \quad \left \|\begin{bmatrix} 2 \\ x-y \end{bmatrix} \right \|_2 \leq x + y,
+\end{split}\]</div>
+<p>where we rely on the fact that <span class="math notranslate nohighlight">\(x + y \geq 0\)</span>. The final constraint is known as a second-order conic optimization constraint (SOCO constraint). The result is a reformulation of the EOQ problem as a second order conic optimization (SOCO).</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{align*}
+\min_{x, y}\quad &amp; f(x, y) = \frac{h x}{2} + c d y \\
+\text{s.t.}\quad &amp; \left \|\begin{bmatrix} 2 \\ x-y \end{bmatrix} \right \|_2 \leq x + y
+\end{align*}
+\end{split}\]</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">mpl_toolkits.mplot3d.art3d</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">art3d</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">matplotlib.patches</span><span class="w"> </span><span class="kn">import</span> <span class="n">Rectangle</span>
+
+<span class="n">t_max</span> <span class="o">=</span> <span class="mi">4</span>
+<span class="n">w</span> <span class="o">=</span> <span class="mi">2</span>
+<span class="n">n</span> <span class="o">=</span> <span class="mi">40</span>
+
+<span class="n">fig</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">9</span><span class="p">,</span> <span class="mi">7</span><span class="p">))</span>
+<span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">axes</span><span class="p">(</span><span class="n">projection</span><span class="o">=</span><span class="s2">"3d"</span><span class="p">)</span>
+
+<span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">t_max</span><span class="p">,</span> <span class="n">n</span> <span class="o">+</span> <span class="mi">1</span><span class="p">):</span>
+    <span class="k">if</span> <span class="n">t</span> <span class="o">&lt;</span> <span class="n">w</span><span class="p">:</span>
+        <span class="n">a</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span><span class="p">,</span> <span class="mi">30</span><span class="p">)</span>
+        <span class="n">u</span> <span class="o">=</span> <span class="n">t</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">a</span><span class="p">)</span>
+        <span class="n">v</span> <span class="o">=</span> <span class="n">t</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">a</span><span class="p">)</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">plot3D</span><span class="p">(</span><span class="n">u</span><span class="p">,</span> <span class="n">v</span><span class="p">,</span> <span class="n">t</span><span class="p">,</span> <span class="s2">"b"</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">0.3</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">b</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arccos</span><span class="p">(</span><span class="n">w</span> <span class="o">/</span> <span class="n">t</span><span class="p">)</span>
+        <span class="n">a</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="n">b</span><span class="p">,</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="o">-</span> <span class="n">b</span><span class="p">,</span> <span class="mi">30</span><span class="p">)</span>
+        <span class="n">u</span> <span class="o">=</span> <span class="n">t</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">a</span><span class="p">)</span>
+        <span class="n">v</span> <span class="o">=</span> <span class="n">t</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">a</span><span class="p">)</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">plot3D</span><span class="p">(</span><span class="n">u</span><span class="p">,</span> <span class="n">v</span><span class="p">,</span> <span class="n">t</span><span class="p">,</span> <span class="s2">"b"</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">0.3</span><span class="p">)</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">plot3D</span><span class="p">([</span><span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">],</span> <span class="p">[</span><span class="n">t</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">b</span><span class="p">),</span> <span class="o">-</span><span class="n">t</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">b</span><span class="p">)],</span> <span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">t</span><span class="p">],</span> <span class="s2">"b"</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">0.3</span><span class="p">)</span>
+
+<span class="n">t</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="n">w</span><span class="p">,</span> <span class="n">t_max</span><span class="p">)</span>
+<span class="n">v</span> <span class="o">=</span> <span class="n">t</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arccos</span><span class="p">(</span><span class="n">w</span> <span class="o">/</span> <span class="n">t</span><span class="p">))</span>
+<span class="n">u</span> <span class="o">=</span> <span class="n">w</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">1</span><span class="p">]</span> <span class="o">*</span> <span class="nb">len</span><span class="p">(</span><span class="n">t</span><span class="p">))</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">plot3D</span><span class="p">(</span><span class="n">u</span><span class="p">,</span> <span class="n">v</span><span class="p">,</span> <span class="n">t</span><span class="p">,</span> <span class="s2">"b"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">plot3D</span><span class="p">(</span><span class="n">u</span><span class="p">,</span> <span class="o">-</span><span class="n">v</span><span class="p">,</span> <span class="n">t</span><span class="p">,</span> <span class="s2">"b"</span><span class="p">)</span>
+
+<span class="n">ax</span><span class="o">.</span><span class="n">plot3D</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="n">t_max</span> <span class="o">+</span> <span class="mf">0.5</span><span class="p">],</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="s2">"k"</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.4</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">plot3D</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="n">t_max</span> <span class="o">+</span> <span class="mi">1</span><span class="p">],</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="s2">"k"</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.4</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">plot3D</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="n">t_max</span> <span class="o">+</span> <span class="mi">1</span><span class="p">],</span> <span class="s2">"k"</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.4</span><span class="p">)</span>
+
+<span class="n">ax</span><span class="o">.</span><span class="n">text3D</span><span class="p">(</span><span class="n">t_max</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="s2">"u"</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">24</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">text3D</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">t_max</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="s2">"v"</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">24</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">text3D</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">t_max</span> <span class="o">+</span> <span class="mf">1.5</span><span class="p">,</span> <span class="s2">"t"</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">24</span><span class="p">)</span>
+
+<span class="n">ax</span><span class="o">.</span><span class="n">view_init</span><span class="p">(</span><span class="n">elev</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="n">azim</span><span class="o">=</span><span class="mi">40</span><span class="p">)</span>
+
+<span class="n">r</span> <span class="o">=</span> <span class="n">Rectangle</span><span class="p">((</span><span class="o">-</span><span class="n">t_max</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">t_max</span><span class="p">,</span> <span class="n">t_max</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.2</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">add_patch</span><span class="p">(</span><span class="n">r</span><span class="p">)</span>
+<span class="n">art3d</span><span class="o">.</span><span class="n">pathpatch_2d_to_3d</span><span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="n">z</span><span class="o">=</span><span class="n">w</span><span class="p">,</span> <span class="n">zdir</span><span class="o">=</span><span class="s2">"x"</span><span class="p">)</span>
+
+<span class="n">ax</span><span class="o">.</span><span class="n">grid</span><span class="p">(</span><span class="kc">False</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">axis</span><span class="p">(</span><span class="s2">"off"</span><span class="p">)</span>
+
+<span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">"u"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">"v"</span><span class="p">)</span>
+
+<span class="n">ax</span><span class="o">.</span><span class="n">set_xlim</span><span class="p">(</span><span class="o">-</span><span class="mi">3</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_ylim</span><span class="p">(</span><span class="o">-</span><span class="mi">3</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_zlim</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../../_images/8cbeff1c595b8ada40bc0f92dbd224c29152ae4a705b6822825846a60f5a0a3e.png" src="../../_images/8cbeff1c595b8ada40bc0f92dbd224c29152ae4a705b6822825846a60f5a0a3e.png" />
+</div>
+</div>
+</section>
+<section id="gamspy-modeling-with-a-second-order-cone">
+<h2>GAMSPy modeling with a second-order cone<a class="headerlink" href="#gamspy-modeling-with-a-second-order-cone" title="Link to this heading">#</a></h2>
+<p>The SOCO formulation given above needs to be reformulated one more time to match the standard form of a second-order cone. The first step is to introduce rotated coordinates <span class="math notranslate nohighlight">\(t = x+ y\)</span> and <span class="math notranslate nohighlight">\(v = x - y\)</span>, and introduce a new variable with fixed value <span class="math notranslate nohighlight">\(u = 2\)</span>,</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{align*}
+\min_{x, y}\quad &amp; f(x, y) = \frac{h x}{2} + c d y \\
+\text{s.t.} \quad
+&amp; t  = x + y \\
+&amp; u = 2 \\
+&amp; v = x - y \\
+&amp; u^2 + v^2 \leq t^2 \\
+&amp; x, y, t, u \geq 0 \\
+&amp; v \in \mathbb{R}
+\end{align*}\end{split}\]</div>
+<p>Since <span class="math notranslate nohighlight">\(v=x-y\)</span>, it can have either sign; imposing <span class="math notranslate nohighlight">\(v\geq0\)</span> would add the unintended restriction <span class="math notranslate nohighlight">\(x\geq y\)</span>.</p>
+<p>This version of the model with variables <span class="math notranslate nohighlight">\(t, u, v, x, y\)</span> could be implemented directly in GAMSPy. However, the model can be further reduced to yield a simpler version of the model.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{align*}
+\min_{t, u, v}\quad &amp;  f(t, v) = \frac{1}{4}\left[(h + 2 cd)\,t + (h - 2 cd)\, v\right] \\
+\text{s.t.} \quad
+&amp; u = 2 \\
+&amp; u^2 + v^2 \leq t^2 \\
+&amp; t, u \geq 0 \\
+&amp; v \in \mathbb{R}
+\end{align*}\end{split}\]</div>
+<p>The EOQ model is now ready to implement with GAMSPy. A second-order cone constraint has the form</p>
+<div class="math notranslate nohighlight">
+\[\sum_{i} x_i^2 \leq r^2, \ r \geq 0\]</div>
+<p>where the <span class="math notranslate nohighlight">\(x_i\)</span> and <span class="math notranslate nohighlight">\(r\)</span> terms are variables. In GAMSPy, it is written as an ordinary quadratic equation, here <code class="docutils literal notranslate"><span class="pre">u**2</span> <span class="pre">+</span> <span class="pre">v**2</span> <span class="pre">&lt;=</span> <span class="pre">t**2</span></code>, and the nonnegativity of <span class="math notranslate nohighlight">\(t\)</span> is expressed by its variable type <code class="docutils literal notranslate"><span class="pre">&quot;positive&quot;</span></code>. The fixed value <span class="math notranslate nohighlight">\(u = 2\)</span> is set with the <code class="docutils literal notranslate"><span class="pre">.fx</span></code> attribute of the variable. Because the model has quadratic constraints, it is declared with <code class="docutils literal notranslate"><span class="pre">problem=&quot;QCP&quot;</span></code>, and CPLEX identifies the constraint as a second-order cone.</p>
+<p>The code divides the objective by the positive constant <span class="math notranslate nohighlight">\(\sqrt{2cdh}\)</span> for numerical conditioning. This leaves the optimal order quantity unchanged; the unscaled annual cost is still <span class="math notranslate nohighlight">\(hx/2+cd/x\)</span>.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">h</span> <span class="o">=</span> <span class="mf">0.75</span>  <span class="c1"># cost of holding one item for one year</span>
+<span class="n">c</span> <span class="o">=</span> <span class="mf">500.0</span>  <span class="c1"># cost of processing one order</span>
+<span class="n">d</span> <span class="o">=</span> <span class="mf">10000.0</span>  <span class="c1"># annual demand</span>
+
+<span class="n">m</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Container</span><span class="p">()</span>
+
+<span class="c1"># define variables for conic constraints</span>
+<span class="n">u</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Variable</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"u"</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="s2">"positive"</span><span class="p">)</span>
+<span class="n">v</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Variable</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"v"</span><span class="p">)</span>
+<span class="n">t</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Variable</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"t"</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="s2">"positive"</span><span class="p">)</span>
+
+<span class="c1"># relationships for conic constraints to decision variables</span>
+<span class="n">u</span><span class="o">.</span><span class="n">fx</span> <span class="o">=</span> <span class="mi">2</span>
+<span class="n">q</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Equation</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"q"</span><span class="p">,</span> <span class="n">definition</span><span class="o">=</span><span class="n">u</span><span class="o">**</span><span class="mi">2</span> <span class="o">+</span> <span class="n">v</span><span class="o">**</span><span class="mi">2</span> <span class="o">&lt;=</span> <span class="n">t</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span>
+
+<span class="c1"># Divide by a positive cost scale for numerical conditioning.</span>
+<span class="c1"># This preserves the minimizing order quantity.</span>
+<span class="n">cost_scale</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">c</span> <span class="o">*</span> <span class="n">d</span> <span class="o">*</span> <span class="n">h</span><span class="p">)</span>
+
+<span class="c1"># scaled linear objective</span>
+<span class="n">eoq_model</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Model</span><span class="p">(</span>
+    <span class="n">m</span><span class="p">,</span>
+    <span class="s2">"eoq"</span><span class="p">,</span>
+    <span class="n">equations</span><span class="o">=</span><span class="p">[</span><span class="n">q</span><span class="p">],</span>
+    <span class="n">problem</span><span class="o">=</span><span class="s2">"QCP"</span><span class="p">,</span>
+    <span class="n">sense</span><span class="o">=</span><span class="s2">"min"</span><span class="p">,</span>
+    <span class="n">objective</span><span class="o">=</span><span class="p">((</span><span class="n">h</span> <span class="o">+</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">c</span> <span class="o">*</span> <span class="n">d</span><span class="p">)</span> <span class="o">*</span> <span class="n">t</span> <span class="o">+</span> <span class="p">(</span><span class="n">h</span> <span class="o">-</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">c</span> <span class="o">*</span> <span class="n">d</span><span class="p">)</span> <span class="o">*</span> <span class="n">v</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="mi">4</span> <span class="o">*</span> <span class="n">cost_scale</span><span class="p">),</span>
+<span class="p">)</span>
+
+<span class="c1"># solve</span>
+<span class="n">eoq_model</span><span class="o">.</span><span class="n">solve</span><span class="p">(</span><span class="n">solver</span><span class="o">=</span><span class="n">SOLVER</span><span class="p">,</span> <span class="n">solver_options</span><span class="o">=</span><span class="n">SOLVER_OPTIONS</span><span class="p">)</span>
+
+<span class="c1"># solution</span>
+<span class="k">assert</span> <span class="n">eoq_model</span><span class="o">.</span><span class="n">status</span> <span class="o">==</span> <span class="n">gp</span><span class="o">.</span><span class="n">ModelStatus</span><span class="o">.</span><span class="n">OptimalGlobal</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="se">\n</span><span class="s2">EOQ = </span><span class="si">{</span><span class="p">(</span><span class="n">t</span><span class="o">.</span><span class="n">toValue</span><span class="p">()</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">v</span><span class="o">.</span><span class="n">toValue</span><span class="p">())</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">2</span><span class="si">:</span><span class="s2">0.2f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>EOQ = 3651.48
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="constants-in-the-cone-simplify-the-gamspy-model">
+<h2>Constants in the cone simplify the GAMSPy model<a class="headerlink" href="#constants-in-the-cone-simplify-the-gamspy-model" title="Link to this heading">#</a></h2>
+<p>Since the cone is an ordinary GAMSPy expression, constants and linear expressions can appear in place of variables. For this application, this means <code class="docutils literal notranslate"><span class="pre">u</span></code> does not have to be included as a variable and fixed to a value. The required value can simply be inserted directly into the constraint, as demonstrated below.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">h</span> <span class="o">=</span> <span class="mf">0.75</span>  <span class="c1"># cost of holding one item for one year</span>
+<span class="n">c</span> <span class="o">=</span> <span class="mf">500.0</span>  <span class="c1"># cost of processing one order</span>
+<span class="n">d</span> <span class="o">=</span> <span class="mf">10000.0</span>  <span class="c1"># annual demand</span>
+
+<span class="n">m</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Container</span><span class="p">()</span>
+
+<span class="c1"># define variables for conic constraints</span>
+<span class="n">v</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Variable</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"v"</span><span class="p">)</span>
+<span class="n">t</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Variable</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"t"</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="s2">"positive"</span><span class="p">)</span>
+
+<span class="c1"># relationships for conic constraints to decision variables</span>
+<span class="n">q</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Equation</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"q"</span><span class="p">,</span> <span class="n">definition</span><span class="o">=</span><span class="mi">2</span><span class="o">**</span><span class="mi">2</span> <span class="o">+</span> <span class="n">v</span><span class="o">**</span><span class="mi">2</span> <span class="o">&lt;=</span> <span class="n">t</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span>
+
+<span class="c1"># Divide by a positive cost scale for numerical conditioning.</span>
+<span class="c1"># This preserves the minimizing order quantity.</span>
+<span class="n">cost_scale</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">c</span> <span class="o">*</span> <span class="n">d</span> <span class="o">*</span> <span class="n">h</span><span class="p">)</span>
+
+<span class="c1"># scaled linear objective</span>
+<span class="n">eoq_model</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Model</span><span class="p">(</span>
+    <span class="n">m</span><span class="p">,</span>
+    <span class="s2">"eoq"</span><span class="p">,</span>
+    <span class="n">equations</span><span class="o">=</span><span class="p">[</span><span class="n">q</span><span class="p">],</span>
+    <span class="n">problem</span><span class="o">=</span><span class="s2">"QCP"</span><span class="p">,</span>
+    <span class="n">sense</span><span class="o">=</span><span class="s2">"min"</span><span class="p">,</span>
+    <span class="n">objective</span><span class="o">=</span><span class="p">((</span><span class="n">h</span> <span class="o">+</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">c</span> <span class="o">*</span> <span class="n">d</span><span class="p">)</span> <span class="o">*</span> <span class="n">t</span> <span class="o">+</span> <span class="p">(</span><span class="n">h</span> <span class="o">-</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">c</span> <span class="o">*</span> <span class="n">d</span><span class="p">)</span> <span class="o">*</span> <span class="n">v</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="mi">4</span> <span class="o">*</span> <span class="n">cost_scale</span><span class="p">),</span>
+<span class="p">)</span>
+
+<span class="c1"># solve</span>
+<span class="n">eoq_model</span><span class="o">.</span><span class="n">solve</span><span class="p">(</span><span class="n">solver</span><span class="o">=</span><span class="n">SOLVER</span><span class="p">,</span> <span class="n">solver_options</span><span class="o">=</span><span class="n">SOLVER_OPTIONS</span><span class="p">)</span>
+
+<span class="c1"># solution</span>
+<span class="k">assert</span> <span class="n">eoq_model</span><span class="o">.</span><span class="n">status</span> <span class="o">==</span> <span class="n">gp</span><span class="o">.</span><span class="n">ModelStatus</span><span class="o">.</span><span class="n">OptimalGlobal</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="se">\n</span><span class="s2">EOQ = </span><span class="si">{</span><span class="p">(</span><span class="n">t</span><span class="o">.</span><span class="n">toValue</span><span class="p">()</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">v</span><span class="o">.</span><span class="n">toValue</span><span class="p">())</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">2</span><span class="si">:</span><span class="s2">0.2f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>EOQ = 3651.48
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="gamspy-modeling-with-a-rotated-second-order-cone">
+<h2>GAMSPy modeling with a rotated second-order cone<a class="headerlink" href="#gamspy-modeling-with-a-rotated-second-order-cone" title="Link to this heading">#</a></h2>
+<p>The need to rotate the natural coordinates of the EOQ problem to fit the standard form of a second-order cone is not a big stumbling block, but does raise the question of whether there is a more natural way to express hyperbolic or cone constraints.</p>
+<p>A rotated second-order cone expresses constraints in the form</p>
+<div class="math notranslate nohighlight">
+\[\sum_{i} x_i^2 \leq 2 r_1 r_2 \quad r_1, r_2 \geq 0\]</div>
+<p>This enables a direct expression of the hyperbolic constraint <span class="math notranslate nohighlight">\(x y \geq 1\)</span> by introducing an auxiliary variable <span class="math notranslate nohighlight">\(z\)</span> with fixed value <span class="math notranslate nohighlight">\(z^2 = 2\)</span> such that</p>
+<div class="math notranslate nohighlight">
+\[xy \geq 1 \iff z^2 \leq 2 x y \quad\text{where }z^2 = 2\]</div>
+<p>The model to be implemented in GAMSPy is now</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{align*}
+\min_{x, y}\quad &amp; f(x, y) = \frac{h x}{2} + c d y \\
+\text{s.t.} \quad
+&amp; z^2 \leq 2 x\,y  \\
+&amp; z = \sqrt{2} \\
+&amp; x, y &gt; 0 \\
+\end{align*}
+\end{split}\]</div>
+<p>which is demonstrated below. This formulation retains the original order-quantity and reciprocal variables. As before, the constant <span class="math notranslate nohighlight">\(z = \sqrt{2}\)</span> is written directly into the equation <code class="docutils literal notranslate"><span class="pre">z**2</span> <span class="pre">&lt;=</span> <span class="pre">2</span> <span class="pre">*</span> <span class="pre">x</span> <span class="pre">*</span> <span class="pre">y</span></code>, so there is no need for a variable <span class="math notranslate nohighlight">\(z\)</span>. With <span class="math notranslate nohighlight">\(x, y \geq 0\)</span>, CPLEX recognizes this quadratic constraint as a rotated second-order cone. The objective is again divided by <span class="math notranslate nohighlight">\(\sqrt{2cdh}\)</span> for numerical conditioning; this rescaling matters even more here, because the cost coefficient <span class="math notranslate nohighlight">\(cd\)</span> of <span class="math notranslate nohighlight">\(y\)</span> is about <span class="math notranslate nohighlight">\(10^{10}\)</span> times larger than the optimal value of <span class="math notranslate nohighlight">\(y\)</span>.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">h</span> <span class="o">=</span> <span class="mf">0.75</span>  <span class="c1"># cost of holding one item for one year</span>
+<span class="n">c</span> <span class="o">=</span> <span class="mf">500.0</span>  <span class="c1"># cost of processing one order</span>
+<span class="n">d</span> <span class="o">=</span> <span class="mf">10000.0</span>  <span class="c1"># annual demand</span>
+
+<span class="n">m</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Container</span><span class="p">()</span>
+
+<span class="c1"># define variables for conic constraints</span>
+<span class="n">x</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Variable</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"x"</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="s2">"positive"</span><span class="p">)</span>
+<span class="n">y</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Variable</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"y"</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="s2">"positive"</span><span class="p">)</span>
+
+<span class="c1"># conic constraint</span>
+<span class="n">q</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Equation</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"q"</span><span class="p">,</span> <span class="n">definition</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span> <span class="o">&lt;=</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">x</span> <span class="o">*</span> <span class="n">y</span><span class="p">)</span>
+
+<span class="c1"># Divide by a positive cost scale for numerical conditioning.</span>
+<span class="c1"># This preserves the minimizing order quantity.</span>
+<span class="n">cost_scale</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">c</span> <span class="o">*</span> <span class="n">d</span> <span class="o">*</span> <span class="n">h</span><span class="p">)</span>
+
+<span class="c1"># scaled linear objective</span>
+<span class="n">eoq_model</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Model</span><span class="p">(</span>
+    <span class="n">m</span><span class="p">,</span>
+    <span class="s2">"eoq"</span><span class="p">,</span>
+    <span class="n">equations</span><span class="o">=</span><span class="p">[</span><span class="n">q</span><span class="p">],</span>
+    <span class="n">problem</span><span class="o">=</span><span class="s2">"QCP"</span><span class="p">,</span>
+    <span class="n">sense</span><span class="o">=</span><span class="s2">"min"</span><span class="p">,</span>
+    <span class="n">objective</span><span class="o">=</span><span class="p">(</span><span class="n">h</span> <span class="o">*</span> <span class="n">x</span> <span class="o">/</span> <span class="mi">2</span> <span class="o">+</span> <span class="n">c</span> <span class="o">*</span> <span class="n">d</span> <span class="o">*</span> <span class="n">y</span><span class="p">)</span> <span class="o">/</span> <span class="n">cost_scale</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="c1"># solve</span>
+<span class="n">eoq_model</span><span class="o">.</span><span class="n">solve</span><span class="p">(</span><span class="n">solver</span><span class="o">=</span><span class="n">SOLVER</span><span class="p">,</span> <span class="n">solver_options</span><span class="o">=</span><span class="n">SOLVER_OPTIONS</span><span class="p">)</span>
+
+<span class="c1"># solution</span>
+<span class="k">assert</span> <span class="n">eoq_model</span><span class="o">.</span><span class="n">status</span> <span class="o">==</span> <span class="n">gp</span><span class="o">.</span><span class="n">ModelStatus</span><span class="o">.</span><span class="n">OptimalGlobal</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="se">\n</span><span class="s2">EOQ = </span><span class="si">{</span><span class="n">x</span><span class="o">.</span><span class="n">toValue</span><span class="p">()</span><span class="si">:</span><span class="s2">0.2f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>EOQ = 3651.48
+</pre></div>
+</div>
+</div>
+</div>
+<p><a id="extending-the-eoq-model-multiple-items-with-a-shared-resource"></a></p>
+</section>
+<section id="extending-the-eoq-model-to-multiple-items-with-a-shared-resource">
+<h2>Extending the EOQ model to multiple items with a shared resource<a class="headerlink" href="#extending-the-eoq-model-to-multiple-items-with-a-shared-resource" title="Link to this heading">#</a></h2>
+<p>Solving for the EOQ for a single item using SOCO optimization is using a sledgehammer to swat a fly. However, the problem becomes more interesting for determining economic order quantities when the inventories for multiple items compete for a shared resource in a common warehouse. The shared resource could be financing available to hold inventory, space in a warehouse, or specialized facilities to hold a perishable product.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{align*}
+\min \quad &amp; \sum_{i=1}^n \left(\frac{h_i x_i}{2} + \frac{c_i d_i}{x_i}\right) \\
+\text{s.t.} \quad
+&amp; \sum_{i=1}^n b_i x_i  \leq b_0 \\
+&amp; 0 &lt; lb_i \leq x_i \leq ub_i &amp; \forall i\in\{1,\dots,n\} \\
+\end{align*}
+\end{split}\]</div>
+<p>where <span class="math notranslate nohighlight">\(h_i\)</span> is the annual holding cost for one unit of item <span class="math notranslate nohighlight">\(i\)</span>, <span class="math notranslate nohighlight">\(c_i\)</span> is the cost to place an order and receive delivery for item <span class="math notranslate nohighlight">\(i\)</span>, and <span class="math notranslate nohighlight">\(d_i\)</span> is the annual demand. The additional constraint models an allocation of <span class="math notranslate nohighlight">\(b_i\)</span> of the shared resource, and <span class="math notranslate nohighlight">\(b_0\)</span> is the total resource available.</p>
+<p>Following the reformulation of the single item model, a variable <span class="math notranslate nohighlight">\(y_i
+\geq 0\)</span>, <span class="math notranslate nohighlight">\(i\in\{1,\dots,n\}\)</span> is introduced to linearize the objective</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{align*}
+\min \quad &amp; \sum_{i=1}^n \left(\frac{h_i x_i}{2} + c_i d_i y_i\right) \\
+\text{s.t.} \quad
+&amp; \sum_{i=1}^n b_i x_i  \leq b_0 \\
+&amp; x_i y_i \geq 1 &amp; \forall i\in\{1,\dots,n\} \\
+&amp; 0 &lt; lb_i \leq x_i \leq ub_i &amp; \forall i\in\{1,\dots,n\} \\
+&amp; y_i \geq 0 &amp; \forall i\in\{1,\dots,n\} \\
+\end{align*}
+\end{split}\]</div>
+<p>Following the discussion above regarding rotated quadratic constraints, auxiliary variables <span class="math notranslate nohighlight">\(z_i\)</span> for <span class="math notranslate nohighlight">\(i\in\{1,\dots,n\}\)</span> are introduced</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{align*}
+\min \quad &amp; \sum_{i=1}^n \left(\frac{h_i x_i}{2} + c_i d_i y_i\right) \\
+\text{s.t.} \quad
+&amp; \sum_{i=1}^n b_i x_i  \leq b_0 \\
+&amp; z_i^2 \leq 2 x_i y_i &amp; \forall i\in\{1,\dots,n\} \\
+&amp; z_i = \sqrt{2} &amp; \forall i\in\{1,\dots,n\} \\
+&amp; 0 &lt; lb_i \leq x_i \leq ub_i &amp; \forall i\in\{1,\dots,n\} \\
+&amp; y_i \geq 0 &amp; \forall i\in\{1,\dots,n\} \\
+\end{align*}
+\end{split}\]</div>
+<p>The following code implements the multi-item EOQ formulation without additional item-specific lower and upper bounds and applies it to a hypothetical tire store. The items form a GAMSPy set, the data columns become parameters indexed by this set, and the rotated cones are a single indexed equation <code class="docutils literal notranslate"><span class="pre">q[i]</span></code>.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span>
+    <span class="p">{</span>
+        <span class="s2">"all weather"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"h"</span><span class="p">:</span> <span class="mf">1.0</span><span class="p">,</span> <span class="s2">"c"</span><span class="p">:</span> <span class="mi">200</span><span class="p">,</span> <span class="s2">"d"</span><span class="p">:</span> <span class="mi">1300</span><span class="p">,</span> <span class="s2">"b"</span><span class="p">:</span> <span class="mi">3</span><span class="p">},</span>
+        <span class="s2">"truck"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"h"</span><span class="p">:</span> <span class="mf">2.8</span><span class="p">,</span> <span class="s2">"c"</span><span class="p">:</span> <span class="mi">250</span><span class="p">,</span> <span class="s2">"d"</span><span class="p">:</span> <span class="mi">700</span><span class="p">,</span> <span class="s2">"b"</span><span class="p">:</span> <span class="mi">8</span><span class="p">},</span>
+        <span class="s2">"heavy duty"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"h"</span><span class="p">:</span> <span class="mf">1.2</span><span class="p">,</span> <span class="s2">"c"</span><span class="p">:</span> <span class="mi">200</span><span class="p">,</span> <span class="s2">"d"</span><span class="p">:</span> <span class="mi">500</span><span class="p">,</span> <span class="s2">"b"</span><span class="p">:</span> <span class="mi">5</span><span class="p">},</span>
+        <span class="s2">"low cost"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"h"</span><span class="p">:</span> <span class="mf">0.8</span><span class="p">,</span> <span class="s2">"c"</span><span class="p">:</span> <span class="mi">180</span><span class="p">,</span> <span class="s2">"d"</span><span class="p">:</span> <span class="mi">2000</span><span class="p">,</span> <span class="s2">"b"</span><span class="p">:</span> <span class="mi">3</span><span class="p">},</span>
+    <span class="p">}</span>
+<span class="p">)</span><span class="o">.</span><span class="n">T</span>
+
+<span class="n">display</span><span class="p">(</span><span class="n">df</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>h</th>
+      <th>c</th>
+      <th>d</th>
+      <th>b</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>all weather</th>
+      <td>1.0</td>
+      <td>200.0</td>
+      <td>1300.0</td>
+      <td>3.0</td>
+    </tr>
+    <tr>
+      <th>truck</th>
+      <td>2.8</td>
+      <td>250.0</td>
+      <td>700.0</td>
+      <td>8.0</td>
+    </tr>
+    <tr>
+      <th>heavy duty</th>
+      <td>1.2</td>
+      <td>200.0</td>
+      <td>500.0</td>
+      <td>5.0</td>
+    </tr>
+    <tr>
+      <th>low cost</th>
+      <td>0.8</td>
+      <td>180.0</td>
+      <td>2000.0</td>
+      <td>3.0</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">eoq</span><span class="p">(</span><span class="n">df</span><span class="p">,</span> <span class="n">b0</span><span class="p">):</span>
+    <span class="n">m</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Container</span><span class="p">()</span>
+
+    <span class="n">i</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Set</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"i"</span><span class="p">,</span> <span class="n">records</span><span class="o">=</span><span class="n">df</span><span class="o">.</span><span class="n">index</span><span class="p">,</span> <span class="n">description</span><span class="o">=</span><span class="s2">"items"</span><span class="p">)</span>
+
+    <span class="c1"># parameters indexed by the items</span>
+    <span class="n">h</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Parameter</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"h"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="n">i</span><span class="p">,</span> <span class="n">records</span><span class="o">=</span><span class="n">df</span><span class="p">[</span><span class="s2">"h"</span><span class="p">]</span><span class="o">.</span><span class="n">reset_index</span><span class="p">())</span>
+    <span class="n">c</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Parameter</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"c"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="n">i</span><span class="p">,</span> <span class="n">records</span><span class="o">=</span><span class="n">df</span><span class="p">[</span><span class="s2">"c"</span><span class="p">]</span><span class="o">.</span><span class="n">reset_index</span><span class="p">())</span>
+    <span class="n">d</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Parameter</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"d"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="n">i</span><span class="p">,</span> <span class="n">records</span><span class="o">=</span><span class="n">df</span><span class="p">[</span><span class="s2">"d"</span><span class="p">]</span><span class="o">.</span><span class="n">reset_index</span><span class="p">())</span>
+    <span class="n">b</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Parameter</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"b"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="n">i</span><span class="p">,</span> <span class="n">records</span><span class="o">=</span><span class="n">df</span><span class="p">[</span><span class="s2">"b"</span><span class="p">]</span><span class="o">.</span><span class="n">reset_index</span><span class="p">())</span>
+
+    <span class="c1"># decision variables</span>
+    <span class="n">x</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Variable</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"x"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="n">i</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="s2">"positive"</span><span class="p">)</span>
+    <span class="n">y</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Variable</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"y"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="n">i</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="s2">"positive"</span><span class="p">)</span>
+
+    <span class="c1"># rotated quadratic cones z[i]**2 &lt;= 2 x[i] y[i] with z[i] = sqrt(2)</span>
+    <span class="n">q</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Equation</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"q"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="n">i</span><span class="p">)</span>
+    <span class="n">q</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span> <span class="o">&lt;=</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">x</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">*</span> <span class="n">y</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
+
+    <span class="n">b_cap</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Equation</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"b_cap"</span><span class="p">,</span> <span class="n">definition</span><span class="o">=</span><span class="n">gp</span><span class="o">.</span><span class="n">Sum</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="n">b</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">*</span> <span class="n">x</span><span class="p">[</span><span class="n">i</span><span class="p">])</span> <span class="o">&lt;=</span> <span class="n">b0</span><span class="p">)</span>
+
+    <span class="c1"># objective</span>
+    <span class="k">return</span> <span class="n">gp</span><span class="o">.</span><span class="n">Model</span><span class="p">(</span>
+        <span class="n">m</span><span class="p">,</span>
+        <span class="s2">"eoq"</span><span class="p">,</span>
+        <span class="n">equations</span><span class="o">=</span><span class="p">[</span><span class="n">q</span><span class="p">,</span> <span class="n">b_cap</span><span class="p">],</span>
+        <span class="n">problem</span><span class="o">=</span><span class="s2">"QCP"</span><span class="p">,</span>
+        <span class="n">sense</span><span class="o">=</span><span class="s2">"min"</span><span class="p">,</span>
+        <span class="n">objective</span><span class="o">=</span><span class="n">gp</span><span class="o">.</span><span class="n">Sum</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="n">h</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">*</span> <span class="n">x</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">/</span> <span class="mi">2</span> <span class="o">+</span> <span class="n">c</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">*</span> <span class="n">d</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">*</span> <span class="n">y</span><span class="p">[</span><span class="n">i</span><span class="p">]),</span>
+    <span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">eoq_display_results</span><span class="p">(</span><span class="n">df</span><span class="p">,</span> <span class="n">model</span><span class="p">):</span>
+    <span class="n">x</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">container</span><span class="p">[</span><span class="s2">"x"</span><span class="p">]</span>
+    <span class="n">results</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span>
+        <span class="p">[[</span><span class="n">i</span><span class="p">,</span> <span class="n">x</span><span class="o">.</span><span class="n">l</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">toValue</span><span class="p">(),</span> <span class="n">x</span><span class="o">.</span><span class="n">l</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">toValue</span><span class="p">()</span> <span class="o">*</span> <span class="n">df</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="s2">"b"</span><span class="p">]]</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">df</span><span class="o">.</span><span class="n">index</span><span class="p">],</span>
+        <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">"product"</span><span class="p">,</span> <span class="s2">"EOQ"</span><span class="p">,</span> <span class="s2">"Space Req'd"</span><span class="p">],</span>
+    <span class="p">)</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+    <span class="n">results</span><span class="o">.</span><span class="n">set_index</span><span class="p">(</span><span class="s2">"product"</span><span class="p">,</span> <span class="n">inplace</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+    <span class="n">display</span><span class="p">(</span><span class="n">results</span><span class="p">)</span>
+    <span class="n">results</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span>
+        <span class="n">y</span><span class="o">=</span><span class="p">[</span><span class="s2">"EOQ"</span><span class="p">,</span> <span class="s2">"Space Req'd"</span><span class="p">],</span>
+        <span class="n">kind</span><span class="o">=</span><span class="s2">"bar"</span><span class="p">,</span>
+        <span class="n">subplots</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+        <span class="n">layout</span><span class="o">=</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span>
+        <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">6</span><span class="p">),</span>
+    <span class="p">)</span>
+
+
+<span class="n">display</span><span class="p">(</span><span class="n">df</span><span class="p">)</span>
+<span class="n">model</span> <span class="o">=</span> <span class="n">eoq</span><span class="p">(</span><span class="n">df</span><span class="p">,</span> <span class="mi">4000</span><span class="p">)</span>
+<span class="n">model</span><span class="o">.</span><span class="n">solve</span><span class="p">(</span><span class="n">solver</span><span class="o">=</span><span class="n">SOLVER</span><span class="p">,</span> <span class="n">solver_options</span><span class="o">=</span><span class="n">SOLVER_OPTIONS</span><span class="p">)</span>
+<span class="k">assert</span> <span class="n">model</span><span class="o">.</span><span class="n">status</span> <span class="o">==</span> <span class="n">gp</span><span class="o">.</span><span class="n">ModelStatus</span><span class="o">.</span><span class="n">OptimalGlobal</span>
+<span class="n">eoq_display_results</span><span class="p">(</span><span class="n">df</span><span class="p">,</span> <span class="n">model</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>h</th>
+      <th>c</th>
+      <th>d</th>
+      <th>b</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>all weather</th>
+      <td>1.0</td>
+      <td>200.0</td>
+      <td>1300.0</td>
+      <td>3.0</td>
+    </tr>
+    <tr>
+      <th>truck</th>
+      <td>2.8</td>
+      <td>250.0</td>
+      <td>700.0</td>
+      <td>8.0</td>
+    </tr>
+    <tr>
+      <th>heavy duty</th>
+      <td>1.2</td>
+      <td>200.0</td>
+      <td>500.0</td>
+      <td>5.0</td>
+    </tr>
+    <tr>
+      <th>low cost</th>
+      <td>0.8</td>
+      <td>180.0</td>
+      <td>2000.0</td>
+      <td>3.0</td>
+    </tr>
+  </tbody>
+</table>
+</div></div><div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>EOQ</th>
+      <th>Space Req'd</th>
+    </tr>
+    <tr>
+      <th>product</th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>all weather</th>
+      <td>306.2</td>
+      <td>918.7</td>
+    </tr>
+    <tr>
+      <th>truck</th>
+      <td>153.2</td>
+      <td>1225.3</td>
+    </tr>
+    <tr>
+      <th>heavy duty</th>
+      <td>151.0</td>
+      <td>754.9</td>
+    </tr>
+    <tr>
+      <th>low cost</th>
+      <td>367.0</td>
+      <td>1101.1</td>
+    </tr>
+  </tbody>
+</table>
+</div></div><img alt="../../_images/1510c4b2bb23b1e3f5dc9f2e12f73e48b311d409444967b6e2486025be9b6cbc.png" src="../../_images/1510c4b2bb23b1e3f5dc9f2e12f73e48b311d409444967b6e2486025be9b6cbc.png" />
+</div>
+</div>
+</section>
+<section id="testing-the-model-on-larger-problems">
+<h2>Testing the model on larger problems<a class="headerlink" href="#testing-the-model-on-larger-problems" title="Link to this heading">#</a></h2>
+<p>The following cell creates a random EOQ problem of size <span class="math notranslate nohighlight">\(n\)</span> that can be used to test the model formulation and solver. The seeded random number generator fixes the example. We use one common space requirement <span class="math notranslate nohighlight">\(b_i=b\)</span> for all thirty products: the cell draws <span class="math notranslate nohighlight">\(b\)</span> once and applies it to every product.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">RandomState</span><span class="p">(</span><span class="mi">20261030</span><span class="p">)</span>  <span class="c1"># reproducible larger instance</span>
+<span class="n">n</span> <span class="o">=</span> <span class="mi">30</span>
+<span class="n">df_large</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">()</span>
+<span class="n">df_large</span><span class="p">[</span><span class="s2">"h"</span><span class="p">]</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">uniform</span><span class="p">(</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span>
+<span class="n">df_large</span><span class="p">[</span><span class="s2">"c"</span><span class="p">]</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">randint</span><span class="p">(</span><span class="mi">300</span><span class="p">,</span> <span class="mi">500</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span>
+<span class="n">df_large</span><span class="p">[</span><span class="s2">"d"</span><span class="p">]</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">randint</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mi">5000</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span>
+<span class="n">df_large</span><span class="p">[</span><span class="s2">"b"</span><span class="p">]</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">uniform</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">50</span><span class="p">)</span>  <span class="c1"># one shared space coefficient</span>
+<span class="n">df_large</span><span class="o">.</span><span class="n">set_index</span><span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="sa">f</span><span class="s2">"product </span><span class="si">{</span><span class="n">i</span><span class="si">:</span><span class="s2">03d</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span><span class="p">)),</span> <span class="n">inplace</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+<span class="n">display</span><span class="p">(</span><span class="n">df_large</span><span class="p">)</span>
+<span class="n">model</span> <span class="o">=</span> <span class="n">eoq</span><span class="p">(</span><span class="n">df_large</span><span class="p">,</span> <span class="mi">100000</span><span class="p">)</span>
+<span class="n">model</span><span class="o">.</span><span class="n">solve</span><span class="p">(</span><span class="n">solver</span><span class="o">=</span><span class="n">SOLVER</span><span class="p">,</span> <span class="n">solver_options</span><span class="o">=</span><span class="n">SOLVER_OPTIONS</span><span class="p">)</span>
+<span class="k">assert</span> <span class="n">model</span><span class="o">.</span><span class="n">status</span> <span class="o">==</span> <span class="n">gp</span><span class="o">.</span><span class="n">ModelStatus</span><span class="o">.</span><span class="n">OptimalGlobal</span>
+<span class="n">eoq_display_results</span><span class="p">(</span><span class="n">df_large</span><span class="p">,</span> <span class="n">model</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>h</th>
+      <th>c</th>
+      <th>d</th>
+      <th>b</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>product 000</th>
+      <td>0.879806</td>
+      <td>395</td>
+      <td>1837</td>
+      <td>29.981867</td>
+    </tr>
+    <tr>
+      <th>product 001</th>
+      <td>1.869553</td>
+      <td>440</td>
+      <td>2380</td>
+      <td>29.981867</td>
+    </tr>
+    <tr>
+      <th>product 002</th>
+      <td>0.539381</td>
+      <td>474</td>
+      <td>3886</td>
+      <td>29.981867</td>
+    </tr>
+    <tr>
+      <th>product 003</th>
+      <td>0.680291</td>
+      <td>456</td>
+      <td>4042</td>
+      <td>29.981867</td>
+    </tr>
+    <tr>
+      <th>product 004</th>
+      <td>0.766150</td>
+      <td>472</td>
+      <td>4488</td>
+      <td>29.981867</td>
+    </tr>
+    <tr>
+      <th>product 005</th>
+      <td>1.565975</td>
+      <td>437</td>
+      <td>2070</td>
+      <td>29.981867</td>
+    </tr>
+    <tr>
+      <th>product 006</th>
+      <td>0.581289</td>
+      <td>398</td>
+      <td>4927</td>
+      <td>29.981867</td>
+    </tr>
+    <tr>
+      <th>product 007</th>
+      <td>1.745362</td>
+      <td>316</td>
+      <td>1780</td>
+      <td>29.981867</td>
+    </tr>
+    <tr>
+      <th>product 008</th>
+      <td>1.292223</td>
+      <td>452</td>
+      <td>3330</td>
+      <td>29.981867</td>
+    </tr>
+    <tr>
+      <th>product 009</th>
+      <td>1.260059</td>
+      <td>445</td>
+      <td>3534</td>
+      <td>29.981867</td>
+    </tr>
+    <tr>
+      <th>product 010</th>
+      <td>1.319364</td>
+      <td>408</td>
+      <td>1636</td>
+      <td>29.981867</td>
+    </tr>
+    <tr>
+      <th>product 011</th>
+      <td>0.860750</td>
+      <td>444</td>
+      <td>4216</td>
+      <td>29.981867</td>
+    </tr>
+    <tr>
+      <th>product 012</th>
+      <td>0.905596</td>
+      <td>427</td>
+      <td>4752</td>
+      <td>29.981867</td>
+    </tr>
+    <tr>
+      <th>product 013</th>
+      <td>1.948924</td>
+      <td>312</td>
+      <td>647</td>
+      <td>29.981867</td>
+    </tr>
+    <tr>
+      <th>product 014</th>
+      <td>1.411333</td>
+      <td>386</td>
+      <td>4959</td>
+      <td>29.981867</td>
+    </tr>
+    <tr>
+      <th>product 015</th>
+      <td>1.207974</td>
+      <td>435</td>
+      <td>2491</td>
+      <td>29.981867</td>
+    </tr>
+    <tr>
+      <th>product 016</th>
+      <td>1.937246</td>
+      <td>360</td>
+      <td>2263</td>
+      <td>29.981867</td>
+    </tr>
+    <tr>
+      <th>product 017</th>
+      <td>1.029926</td>
+      <td>417</td>
+      <td>394</td>
+      <td>29.981867</td>
+    </tr>
+    <tr>
+      <th>product 018</th>
+      <td>1.808476</td>
+      <td>492</td>
+      <td>4822</td>
+      <td>29.981867</td>
+    </tr>
+    <tr>
+      <th>product 019</th>
+      <td>1.965836</td>
+      <td>410</td>
+      <td>283</td>
+      <td>29.981867</td>
+    </tr>
+    <tr>
+      <th>product 020</th>
+      <td>1.144386</td>
+      <td>324</td>
+      <td>1924</td>
+      <td>29.981867</td>
+    </tr>
+    <tr>
+      <th>product 021</th>
+      <td>1.584221</td>
+      <td>342</td>
+      <td>1793</td>
+      <td>29.981867</td>
+    </tr>
+    <tr>
+      <th>product 022</th>
+      <td>0.548691</td>
+      <td>318</td>
+      <td>1747</td>
+      <td>29.981867</td>
+    </tr>
+    <tr>
+      <th>product 023</th>
+      <td>1.002037</td>
+      <td>309</td>
+      <td>3907</td>
+      <td>29.981867</td>
+    </tr>
+    <tr>
+      <th>product 024</th>
+      <td>0.526488</td>
+      <td>310</td>
+      <td>3592</td>
+      <td>29.981867</td>
+    </tr>
+    <tr>
+      <th>product 025</th>
+      <td>1.344293</td>
+      <td>301</td>
+      <td>4722</td>
+      <td>29.981867</td>
+    </tr>
+    <tr>
+      <th>product 026</th>
+      <td>1.118799</td>
+      <td>435</td>
+      <td>3716</td>
+      <td>29.981867</td>
+    </tr>
+    <tr>
+      <th>product 027</th>
+      <td>0.675459</td>
+      <td>425</td>
+      <td>1278</td>
+      <td>29.981867</td>
+    </tr>
+    <tr>
+      <th>product 028</th>
+      <td>0.514047</td>
+      <td>436</td>
+      <td>2164</td>
+      <td>29.981867</td>
+    </tr>
+    <tr>
+      <th>product 029</th>
+      <td>0.812313</td>
+      <td>344</td>
+      <td>1979</td>
+      <td>29.981867</td>
+    </tr>
+  </tbody>
+</table>
+</div></div><div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>EOQ</th>
+      <th>Space Req'd</th>
+    </tr>
+    <tr>
+      <th>product</th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>product 000</th>
+      <td>92.4</td>
+      <td>2770.4</td>
+    </tr>
+    <tr>
+      <th>product 001</th>
+      <td>110.7</td>
+      <td>3318.5</td>
+    </tr>
+    <tr>
+      <th>product 002</th>
+      <td>147.4</td>
+      <td>4418.4</td>
+    </tr>
+    <tr>
+      <th>product 003</th>
+      <td>147.4</td>
+      <td>4418.0</td>
+    </tr>
+    <tr>
+      <th>product 004</th>
+      <td>157.9</td>
+      <td>4735.1</td>
+    </tr>
+    <tr>
+      <th>product 005</th>
+      <td>103.0</td>
+      <td>3087.0</td>
+    </tr>
+    <tr>
+      <th>product 006</th>
+      <td>152.0</td>
+      <td>4558.3</td>
+    </tr>
+    <tr>
+      <th>product 007</th>
+      <td>81.1</td>
+      <td>2433.0</td>
+    </tr>
+    <tr>
+      <th>product 008</th>
+      <td>132.9</td>
+      <td>3985.2</td>
+    </tr>
+    <tr>
+      <th>product 009</th>
+      <td>135.9</td>
+      <td>4074.0</td>
+    </tr>
+    <tr>
+      <th>product 010</th>
+      <td>88.5</td>
+      <td>2653.7</td>
+    </tr>
+    <tr>
+      <th>product 011</th>
+      <td>148.4</td>
+      <td>4449.9</td>
+    </tr>
+    <tr>
+      <th>product 012</th>
+      <td>154.5</td>
+      <td>4632.4</td>
+    </tr>
+    <tr>
+      <th>product 013</th>
+      <td>48.6</td>
+      <td>1456.7</td>
+    </tr>
+    <tr>
+      <th>product 014</th>
+      <td>149.8</td>
+      <td>4492.6</td>
+    </tr>
+    <tr>
+      <th>product 015</th>
+      <td>112.8</td>
+      <td>3382.2</td>
+    </tr>
+    <tr>
+      <th>product 016</th>
+      <td>97.6</td>
+      <td>2926.4</td>
+    </tr>
+    <tr>
+      <th>product 017</th>
+      <td>43.9</td>
+      <td>1317.7</td>
+    </tr>
+    <tr>
+      <th>product 018</th>
+      <td>166.6</td>
+      <td>4995.8</td>
+    </tr>
+    <tr>
+      <th>product 019</th>
+      <td>36.8</td>
+      <td>1104.3</td>
+    </tr>
+    <tr>
+      <th>product 020</th>
+      <td>85.6</td>
+      <td>2565.8</td>
+    </tr>
+    <tr>
+      <th>product 021</th>
+      <td>84.8</td>
+      <td>2541.5</td>
+    </tr>
+    <tr>
+      <th>product 022</th>
+      <td>80.9</td>
+      <td>2426.5</td>
+    </tr>
+    <tr>
+      <th>product 023</th>
+      <td>119.1</td>
+      <td>3572.2</td>
+    </tr>
+    <tr>
+      <th>product 024</th>
+      <td>114.6</td>
+      <td>3435.5</td>
+    </tr>
+    <tr>
+      <th>product 025</th>
+      <td>129.1</td>
+      <td>3872.1</td>
+    </tr>
+    <tr>
+      <th>product 026</th>
+      <td>137.8</td>
+      <td>4132.1</td>
+    </tr>
+    <tr>
+      <th>product 027</th>
+      <td>80.0</td>
+      <td>2398.3</td>
+    </tr>
+    <tr>
+      <th>product 028</th>
+      <td>105.5</td>
+      <td>3162.5</td>
+    </tr>
+    <tr>
+      <th>product 029</th>
+      <td>89.5</td>
+      <td>2684.0</td>
+    </tr>
+  </tbody>
+</table>
+</div></div><img alt="../../_images/a8f52479e660e9b429c7b6f5b4b4068a12c8c8c26206a4c9fe32acbd8487fe72.png" src="../../_images/a8f52479e660e9b429c7b6f5b4b4068a12c8c8c26206a4c9fe32acbd8487fe72.png" />
+</div>
+</div>
+</section>
+<section id="bibliographic-notes">
+<h2>Bibliographic notes<a class="headerlink" href="#bibliographic-notes" title="Link to this heading">#</a></h2>
+<p>The original formulation and solution of the economic order quantity problem is attributed to Ford Harris, but in a curious twist has been <a class="reference external" href="https://pubsonline.informs.org/doi/abs/10.1287/mnsc.35.7.898">cited incorrectly since 1931</a>. The correct citation is:</p>
+<blockquote>
+<div><p>Harris, F. W. (1915). Operations and Cost (Factory Management Series). A. W. Shaw Company, Chap IV, pp.48-52. Chicago.</p>
+</div></blockquote>
+<p>Harris later developed an extensive consulting business and the concept has become embedded in business practice for over 100 years. Harris’s single item model was later extended to multiple items sharing a resource constraint. There may be earlier citations, but this model is generally attributed to Ziegler (1982):</p>
+<blockquote>
+<div><p>Ziegler, H. (1982). Solving certain singly constrained convex optimization problems in production planning. Operations Research Letters, 1(6), 246-252. <a class="reference external" href="https://www.sciencedirect.com/science/article/abs/pii/016763778290030X">https://www.sciencedirect.com/science/article/abs/pii/016763778290030X</a></p>
+</div></blockquote>
+<blockquote>
+<div><p>Bretthauer, K. M., &amp; Shetty, B. (1995). The nonlinear resource allocation problem. Operations research, 43(4), 670-683. <a class="reference external" href="https://www.jstor.org/stable/171693?seq=1">https://www.jstor.org/stable/171693?seq=1</a></p>
+</div></blockquote>
+<p>Reformulation of the multi-item EOQ model as a conic optimization problem is attributed to Kuo and Mittelmann (2004) using techniques described by Lobo, et al. (1998):</p>
+<blockquote>
+<div><p>Kuo, Y. J., &amp; Mittelmann, H. D. (2004). Interior point methods for second-order cone programming and OR applications. Computational Optimization and Applications, 28(3), 255-285. <a class="reference external" href="https://link.springer.com/content/pdf/10.1023/B:COAP.0000033964.95511.23.pdf">https://link.springer.com/content/pdf/10.1023/B:COAP.0000033964.95511.23.pdf</a></p>
+</div></blockquote>
+<blockquote>
+<div><p>Lobo, M. S., Vandenberghe, L., Boyd, S., &amp; Lebret, H. (1998). Applications of second-order cone programming. Linear algebra and its applications, 284(1-3), 193-228. <a class="reference external" href="https://web.stanford.edu/~boyd/papers/pdf/socp.pdf">https://web.stanford.edu/~boyd/papers/pdf/socp.pdf</a></p>
+</div></blockquote>
+<p>The multi-item model has been used didactically many times since 2004. These are representative examples</p>
+<blockquote>
+<div><p>Letchford, A. N., &amp; Parkes, A. J. (2018). A guide to conic optimisation and its applications. RAIRO-Operations Research, 52(4-5), 1087-1106. <a class="reference external" href="http://www.cs.nott.ac.uk/~pszajp/pubs/conic-guide.pdf">http://www.cs.nott.ac.uk/~pszajp/pubs/conic-guide.pdf</a></p>
+</div></blockquote>
+<blockquote>
+<div><p>El Ghaoui, Laurent (2018). Lecture notes on Optimization Models. <a class="reference external" href="https://inst.eecs.berkeley.edu/~ee127/fa19/Lectures/12_socp.pdf">https://inst.eecs.berkeley.edu/~ee127/fa19/Lectures/12_socp.pdf</a></p>
+</div></blockquote>
+<blockquote>
+<div><p>MOSEK Modeling Cookbook, section 3.3.5.  <a class="reference external" href="https://docs.mosek.com/modeling-cookbook/cqo.html">https://docs.mosek.com/modeling-cookbook/cqo.html</a>.</p>
+</div></blockquote>
+</section>
+<section id="appendix-formulation-with-soco-constraints">
+<h2>Appendix: Formulation with SOCO constraints<a class="headerlink" href="#appendix-formulation-with-soco-constraints" title="Link to this heading">#</a></h2>
+<p>Writing the hyperbolic constraints directly as rotated cones bypasses the need to formulate SOCO constraints for the multi-item model. For completeness, however, that development is included here.</p>
+<p>As a short cut to reformulating the model with conic constraints, note that a “completion of square” gives the needed substitutions</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{align*}
+(x_i + y_i)^2  = x_i^2 + 2 x_i y_i + y_i^2 \\
+- (x_i - y_i)^2  = - x_i^2 + 2 x_i y_i - y_i^2 \\
+\rule{6cm}{0.4pt} \\
+\implies (x_i + y_i)^2 - (x_i - y_i)^2  = 4 x_i y_i \\
+\end{align*}
+\end{split}\]</div>
+<p>The multi-item EOQ model is now written with conic constraints</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{align*}
+\min \quad &amp; \sum_{i=1}^n \left(\frac{h_i x_i}{2} + c_i d_i y_i\right) \\
+\text{s.t.} \quad
+&amp; \sum_{i=1}^n b_i x_i  \leq b_0 \\
+&amp; 4 + (x_i - y_i)^2 \leq (x_i + y_i)^2 &amp; \forall i\in\{1,\dots,n\} \\
+&amp; 0 &lt; lb_i \leq x_i \leq ub_i &amp; \forall i\in\{1,\dots,n\} \\
+&amp; y_i \geq 0 &amp; \forall i\in\{1,\dots,n\} \\
+\end{align*}
+\end{split}\]</div>
+<p>Variables <span class="math notranslate nohighlight">\(t_i\)</span>, <span class="math notranslate nohighlight">\(u_i\)</span>, and <span class="math notranslate nohighlight">\(v_i\)</span> are introduced to complete the reformulation for implementation with GAMSPy and a conic solver.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{align*}
+\min \quad &amp; \sum_{i=1}^n \left(\frac{h_i x_i}{2} + c_i d_i y_i\right) \\
+\text{s.t.} \quad
+&amp; \sum_{i=1}^n b_i x_i \leq b_0 \\
+&amp; t_i = x_i + y_i &amp; \forall i\in\{1,\dots,n\} \\
+&amp; u_i = 2 &amp; \forall i\in\{1,\dots,n\} \\
+&amp; v_i = x_i - y_i &amp; \forall i\in\{1,\dots,n\} \\
+&amp; u_i^2 + v_i^2 \leq t_i^2 &amp; \forall i\in\{1,\dots,n\} \\
+&amp; 0 &lt; lb_i \leq x_i \leq ub_i &amp; \forall i\in\{1,\dots,n\} \\
+&amp; v_i \in \mathbb{R} &amp; \forall i\in\{1,\dots,n\} \\
+&amp; t_i, u_i, y_i \geq 0 &amp; \forall i\in\{1,\dots,n\} \\
+\end{align*}
+\end{split}\]</div>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./notebooks/06"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="06.00.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">6. Conic optimization</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="02-kelly-criterion.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">6.2 The Kelly criterion</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#usage-notes">Usage notes</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-eoq-model">The EOQ model</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#classical-formulation-for-a-single-item">Classical formulation for a single item</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#reformulating-eoq-as-a-linear-objective-with-hyperbolic-constraint">Reformulating EOQ as a linear objective with hyperbolic constraint</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#reformulating-the-eoq-model-with-a-linear-objective-and-a-second-order-cone-constraint">Reformulating the EOQ model with a linear objective and a second order cone constraint</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#gamspy-modeling-with-a-second-order-cone">GAMSPy modeling with a second-order cone</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#constants-in-the-cone-simplify-the-gamspy-model">Constants in the cone simplify the GAMSPy model</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#gamspy-modeling-with-a-rotated-second-order-cone">GAMSPy modeling with a rotated second-order cone</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#extending-the-eoq-model-to-multiple-items-with-a-shared-resource">Extending the EOQ model to multiple items with a shared resource</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#testing-the-model-on-larger-problems">Testing the model on larger problems</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#bibliographic-notes">Bibliographic notes</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#appendix-formulation-with-soco-constraints">Appendix: Formulation with SOCO constraints</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Adapted from the companion notebooks of the MO Book Group
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2022–2026.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

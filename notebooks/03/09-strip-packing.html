@@ -1,0 +1,1847 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Extra material: Strip packing &#8212; Hands-On Mathematical Optimization with GAMSPy</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="../../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=f281be69"></script>
+    <script src="../../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../../_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'notebooks/03/09-strip-packing';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Extra material: Job shop scheduling" href="10-job-shop-scheduling.html" />
+    <link rel="prev" title="Extra material: Cryptarithms puzzle" href="08-cryptarithms.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../intro.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">Hands-On Mathematical Optimization with GAMSPy</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../../intro.html">
+                    Hands-On Mathematical Optimization with GAMSPy
+                </a>
+            </li>
+        </ul>
+        <ul class="current nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../01/01.00.html">1. Mathematical optimization</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../01/01-production-planning.html">1.1 A first production planning problem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../01/02-production-planning-basic.html">1.2 A basic GAMSPy model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../01/03-production-planning-advanced.html">1.3 A data-driven GAMSPy model</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../02/02.00.html">2. Linear optimization</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../02/01-bim.html">2.1 BIM production planning using linear optimization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../02/02-lad-regression.html">2.2 Least absolute deviation (LAD) regression</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../02/03-mad-portfolio-optimization.html">2.3 Mean absolute deviation (MAD) portfolio optimization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../02/04-bim-maxmin.html">2.4 BIM production for worst case</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../02/05-bim-fractional.html">2.5 BIM production variants</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../02/06-bim-dual.html">2.6 Dual of the BIM production problem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../02/07-bim-demand-forecast.html">2.7 BIM production using demand forecasts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../02/08-L1-regression-wine-quality.html">Extra material: Wine quality prediction with <span class="math notranslate nohighlight">\(L_1\)</span> regression</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../02/09-production-facility-worst-case.html">Extra material: Multi-product facility production</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="03.00.html">3. Mixed-integer linear optimization</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="01-bim-perturbed.html">3.1 BIM production with perturbed data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="02-shift-scheduling.html">3.2 Workforce shift scheduling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="03-recharging-electric-vehicle.html">3.3 Recharging strategy for an electric vehicle</a></li>
+<li class="toctree-l2"><a class="reference internal" href="04-simple-production-model-gdp.html">3.4 Production model using disjunctions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="05-machine-scheduling.html">3.5 Machine scheduling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="06-facility-location.html">3.6 Facility location problem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="07-bim-production-revisited.html">3.7 BIM production revisited</a></li>
+<li class="toctree-l2"><a class="reference internal" href="08-cryptarithms.html">Extra material: Cryptarithms puzzle</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">Extra material: Strip packing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="10-job-shop-scheduling.html">Extra material: Job shop scheduling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="11-maintenance-planning.html">Extra material: Maintenance planning</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../04/04.00.html">4. Network optimization</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../04/01-dinner-seat-allocation.html">4.1 Dinner seating arrangement</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../04/02-mincost-flow.html">4.2 Minimum-cost flow problem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../04/03-gasoline-distribution.html">4.3 Gasoline distribution</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../04/04-exam-room-scheduling.html">4.4 Exam room scheduling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../04/05-cryptocurrency-arbitrage.html">4.5 Cryptocurrency arbitrage search</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../04/06-power-network.html">Extra material: Energy dispatch problem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../04/07-forex-arbitrage.html">Extra material: Forex arbitrage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../04/08-traveling-salesman-problem.html">Extra material: Traveling salesman problem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../04/09-shortest-path-road-networks.html">Extra material: Shortest path problem in real life</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../05/05.00.html">5. Convex optimization</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../05/01-milk-pooling.html">5.1 Milk pooling and blending</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../05/02-ols-regression.html">5.2 Ordinary least squares (OLS) regression</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../05/03-markowitz-portfolio.html">5.3 Markowitz portfolio optimization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../05/04-svm-binary-classification.html">5.4 Support vector machines for binary classification</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../05/05-refinery-production.html">Extra material: Refinery production and shadow pricing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../05/06-cutting-stock.html">Extra material: Cutting stock</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../06/06.00.html">6. Conic optimization</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../06/01-economic-order-quantity.html">6.1 Economic order quantity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../06/02-kelly-criterion.html">6.2 The Kelly criterion</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../06/03-markowitz-portfolio-revisited.html">6.3 Markowitz portfolio optimization revisited</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../06/04-building-insulation.html">6.4 Optimal design of multilayered building insulation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../06/05-svm-conic.html">Extra material: Support vector machines with conic optimization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../06/06-investment-wheel.html">Extra material: Luenberger’s investment wheel</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../06/07-optimal-growth-portfolios.html">Extra material: Optimal growth portfolios with risk aversion</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../07/07.00.html">7. Accounting for uncertainty: Optimization meets reality</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../07/01-fleet-assignment.html">7.1 Fleet assignment problem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../07/02-bim-robustness-analysis.html">7.2 Robustness analysis of BIM production plan via simulations</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../08/08.00.html">8. Robust optimization: Single-stage problems</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../08/01-bim-robust-optimization.html">8.1 Robust BIM microchip production problem</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../09/09.00.html">9. Stochastic optimization: Single-stage problems</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../09/01-markowitz-portfolio-with-chance-constraint.html">9.1 Markowitz portfolio optimization with chance constraints</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../09/02-pop-up-shop.html">9.2 Pop-up shop</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../09/03-seafood-distribution-center.html">9.3 Stock optimization for seafood distribution center</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../09/04-economic-dispatch.html">9.4 Economic dispatch in renewable energy systems using chance constraints</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../10/10.00.html">10. Two-stage problems</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../10/01-aircraft-seat-allocation.html">10.1 Aircraft seat allocation problem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../10/02-two-stage-production-planning.html">10.2 Two-stage production planning using column-and-constraint generation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../10/03-opf-linear-decision-rule.html">10.3 Optimal power flow problem with recourse actions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../10/04-farmer-problem.html">Extra material: The farmer’s problem and its variants</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../10/05-opf-wind-curtailment.html">Extra material: Two-stage energy dispatch optimization with wind curtailment</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../appendix/appendix.html">Appendix: Working with GAMSPy</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../appendix/installing-gamspy-and-solvers.html">Solvers used in this book</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../appendix/gamspy-style-guide.html">GAMSPy style guide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../appendix/functional-programming-gamspy.html">Functional programming with GAMSPy</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../genindex.html">Index</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../../_sources/notebooks/03/09-strip-packing.ipynb" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Extra material: Strip packing</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#preamble-install-gamspy-and-a-solver">Preamble: Install GAMSPy and a solver</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#problem-statement">Problem statement</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#lower-and-upper-bounds-on-shelf-width">Lower and upper bounds on shelf width</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#modeling-strategy">Modeling strategy</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#version-1-a-gamspy-model-to-line-up-the-boxes">Version 1: A GAMSPy model to line up the boxes</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#version-2-rotating-boxes">Version 2: Rotating boxes</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#version-3-placing-and-rotating-boxes-in-two-dimensions">Version 3: Placing and rotating boxes in two dimensions</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#advanced-topic-symmetry-breaking">Advanced topic: Symmetry breaking</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="extra-material-strip-packing">
+<span id="index-4"></span><span id="index-3"></span><span id="index-2"></span><span id="index-1"></span><span id="index-0"></span><h1>Extra material: Strip packing<a class="headerlink" href="#extra-material-strip-packing" title="Link to this heading">#</a></h1>
+<p><em>Strip packing</em> (SP) refers to the problem of packing rectangles onto a 2-dimensional strip of fixed width.</p>
+<p>Many variants of this problem have been studied, the most basic is to pack a set of rectangles onto the shortest possible strip without rotation. Other variants allow rotation of the rectangles, require a packing that allows cutting the rectangles out of the strip with edge-to-edge cuts (guillotine packing), extend the strip to three dimensions, or extend the packing to non-rectangular shapes.</p>
+<p>The extensive study of strip packing problems is motivated by their many industrial applications including</p>
+<ul class="simple">
+<li><p>placement of macro cells in semiconductor layouts,</p></li>
+<li><p>wood and textile cutting operations,</p></li>
+<li><p>laying out workstations in manufacturing facilities,</p></li>
+<li><p>allocating communications bandwidth between two endpoints,</p></li>
+<li><p>planning and scheduling <span class="math notranslate nohighlight">\(CO_2\)</span> utilization for enhanced oil recovery,</p></li>
+<li><p>scheduling allocations of a common resource.</p></li>
+</ul>
+<p>Finding optimal solutions to strip packing problems is combinatorially difficult. Strip packing belongs to a class of problems called “NP-hard” for which no polynomial-time exact algorithm is known for the general problem. For that reason much research on strip packing has been directed towards practical heuristic algorithms for finding good, though not optimal, solutions for industrial applications.</p>
+<p>In this notebook, we illustrate GAMSPy models to find optimal solutions to smaller but economically relevant problems. We use the problem of packing boxes onto the shortest possible shelf of fixed depth.</p>
+<section id="preamble-install-gamspy-and-a-solver">
+<h2>Preamble: Install GAMSPy and a solver<a class="headerlink" href="#preamble-install-gamspy-and-a-solver" title="Link to this heading">#</a></h2>
+<p>The following cell sets a global <code class="docutils literal notranslate"><span class="pre">SOLVER</span></code> for the notebook. If run on Google Colab, the cell installs GAMSPy and the HiGHS solver, while, if run elsewhere, it assumes GAMSPy and HiGHS have been previously installed. See <a class="reference internal" href="../appendix/installing-gamspy-and-solvers.html"><span class="std std-doc">Solvers used in this book</span></a> for details.</p>
+<p>The models below contain big-M constraints. A binary variable that is integral only up to the default tolerance of the solver can relax such a constraint slightly, so we pass a tighter integer feasibility tolerance to HiGHS through <code class="docutils literal notranslate"><span class="pre">SOLVER_OPTIONS</span></code>. We also set <code class="docutils literal notranslate"><span class="pre">relative_optimality_gap=0</span></code> when solving, so that the solver proves optimality instead of stopping within its default relative gap tolerance. Each of the models with rotation takes HiGHS between about 20 seconds and one minute.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+
+<span class="k">if</span> <span class="s2">"google.colab"</span> <span class="ow">in</span> <span class="n">sys</span><span class="o">.</span><span class="n">modules</span><span class="p">:</span>
+    <span class="o">%</span><span class="k">pip</span> install gamspy &gt;/dev/null 2&gt;/dev/null
+    <span class="o">!</span>gamspy<span class="w"> </span>install<span class="w"> </span>solver<span class="w"> </span>highs<span class="w"> </span>&gt;/dev/null<span class="w"> </span><span class="m">2</span>&gt;/dev/null
+
+<span class="n">SOLVER</span> <span class="o">=</span> <span class="s2">"highs"</span>
+
+<span class="c1"># Limit big-M leakage from nearly integral binary variables.</span>
+<span class="n">SOLVER_OPTIONS</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"mip_feasibility_tolerance"</span><span class="p">:</span> <span class="mf">1e-9</span><span class="p">}</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="problem-statement">
+<h2>Problem statement<a class="headerlink" href="#problem-statement" title="Link to this heading">#</a></h2>
+<p>Assume you are given a collection of <span class="math notranslate nohighlight">\(N\)</span> boxes, whose dimensions are <span class="math notranslate nohighlight">\((w_i, d_i)\)</span> for <span class="math notranslate nohighlight">\(i=0, \ldots, N-1\)</span>. These boxes are to be placed on a shelf of depth <span class="math notranslate nohighlight">\(D\)</span>. The boxes can be rotated, if needed, to fit on the shelf. How wide of a shelf is needed?</p>
+<p>We will start by creating a function to generate a table of <span class="math notranslate nohighlight">\(N\)</span> boxes. For concreteness, we assume the dimensions are in millimeters.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">random</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">gamspy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">gp</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">matplotlib.patches</span><span class="w"> </span><span class="kn">import</span> <span class="n">Rectangle</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">generate_boxes</span><span class="p">(</span><span class="n">N</span><span class="p">,</span> <span class="n">max_width</span><span class="o">=</span><span class="mi">200</span><span class="p">,</span> <span class="n">max_depth</span><span class="o">=</span><span class="mi">200</span><span class="p">):</span>
+    <span class="n">rng</span> <span class="o">=</span> <span class="n">random</span><span class="o">.</span><span class="n">Random</span><span class="p">(</span><span class="mi">2023</span><span class="p">)</span>
+    <span class="n">boxes</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">()</span>
+    <span class="n">boxes</span><span class="p">[</span><span class="s2">"w"</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="n">rng</span><span class="o">.</span><span class="n">randint</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="mf">0.2</span> <span class="o">*</span> <span class="n">max_width</span><span class="p">),</span> <span class="n">max_width</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">N</span><span class="p">)]</span>
+    <span class="n">boxes</span><span class="p">[</span><span class="s2">"d"</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="n">rng</span><span class="o">.</span><span class="n">randint</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="mf">0.2</span> <span class="o">*</span> <span class="n">max_depth</span><span class="p">),</span> <span class="n">max_depth</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">N</span><span class="p">)]</span>
+    <span class="k">return</span> <span class="n">boxes</span>
+
+
+<span class="c1"># set the number N of boxes and generate their dimensions at random</span>
+<span class="n">N</span> <span class="o">=</span> <span class="mi">8</span>
+<span class="n">boxes</span> <span class="o">=</span> <span class="n">generate_boxes</span><span class="p">(</span><span class="n">N</span><span class="p">)</span>
+<span class="n">display</span><span class="p">(</span><span class="n">boxes</span><span class="p">)</span>
+
+<span class="c1"># set shelf depth as a multiple of the deepest box</span>
+<span class="n">D</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">boxes</span><span class="p">[</span><span class="s2">"d"</span><span class="p">]</span><span class="o">.</span><span class="n">max</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Shelf Depth = "</span><span class="p">,</span> <span class="n">D</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>w</th>
+      <th>d</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>138</td>
+      <td>71</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>154</td>
+      <td>117</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>139</td>
+      <td>176</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>121</td>
+      <td>175</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>196</td>
+      <td>117</td>
+    </tr>
+    <tr>
+      <th>5</th>
+      <td>186</td>
+      <td>85</td>
+    </tr>
+    <tr>
+      <th>6</th>
+      <td>126</td>
+      <td>99</td>
+    </tr>
+    <tr>
+      <th>7</th>
+      <td>65</td>
+      <td>85</td>
+    </tr>
+  </tbody>
+</table>
+</div></div><div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Shelf Depth =  352
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="lower-and-upper-bounds-on-shelf-width">
+<h2>Lower and upper bounds on shelf width<a class="headerlink" href="#lower-and-upper-bounds-on-shelf-width" title="Link to this heading">#</a></h2>
+<p>A lower bound on the shelf width can be obtained by dividing the total area required to place all boxes on the shelf by the shelf depth. The area of box <span class="math notranslate nohighlight">\(i\)</span> is <span class="math notranslate nohighlight">\(w_i d_i\)</span>, therefore the lower bound is given by</p>
+<div class="math notranslate nohighlight">
+\[W_{lb} = \frac{1}{D}\sum_{i=0}^{N-1} w_i d_i.\]</div>
+<p>An upper bound on the shelf width <span class="math notranslate nohighlight">\(W_{ub}\)</span> can be obtained by aligning the boxes along the front of the shelf without rotation. To set the stage for later calculations, the position of box <span class="math notranslate nohighlight">\(i\)</span> on the shelf is defined by the coordinates <span class="math notranslate nohighlight">\((x_{i,1}, y_{i,1})\)</span> and <span class="math notranslate nohighlight">\((x_{i,2}, y_{i,2})\)</span>, corresponding to the lower left corner and the upper right corner, respectively.</p>
+<p>The two sets of coordinates of box <span class="math notranslate nohighlight">\(i\)</span> are linked to the width <span class="math notranslate nohighlight">\(w_i\)</span> and depth <span class="math notranslate nohighlight">\(d_i\)</span> by the following equations:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{align*}
+x_{i,2} &amp; = x_{i,1} + w_i \\
+y_{i,2} &amp; = y_{i,1} + d_i
+\end{align*}
+\end{split}\]</div>
+<p>An additional binary variable <span class="math notranslate nohighlight">\(r_i\)</span> designates whether the rectangle has been rotated, with <span class="math notranslate nohighlight">\(r_i=0\)</span> denoting no rotation and <span class="math notranslate nohighlight">\(r_i=1\)</span> denoting a 90 degree rotation (all other rotations yield one of these two configurations).</p>
+<p>The following cell creates and displays a data frame showing the bounding boxes and performs calculations to obtain the trivial box arrangement, as well as the lower and upper bounds.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">pack_boxes_V0</span><span class="p">(</span><span class="n">boxes</span><span class="p">):</span>
+    <span class="n">soln</span> <span class="o">=</span> <span class="n">boxes</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+    <span class="n">soln</span><span class="p">[</span><span class="s2">"x1"</span><span class="p">]</span> <span class="o">=</span> <span class="n">soln</span><span class="p">[</span><span class="s2">"w"</span><span class="p">]</span><span class="o">.</span><span class="n">cumsum</span><span class="p">()</span> <span class="o">-</span> <span class="n">soln</span><span class="p">[</span><span class="s2">"w"</span><span class="p">]</span>
+    <span class="n">soln</span><span class="p">[</span><span class="s2">"x2"</span><span class="p">]</span> <span class="o">=</span> <span class="n">soln</span><span class="p">[</span><span class="s2">"w"</span><span class="p">]</span><span class="o">.</span><span class="n">cumsum</span><span class="p">()</span>
+    <span class="n">soln</span><span class="p">[</span><span class="s2">"y1"</span><span class="p">]</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="n">soln</span><span class="p">[</span><span class="s2">"y2"</span><span class="p">]</span> <span class="o">=</span> <span class="n">soln</span><span class="p">[</span><span class="s2">"d"</span><span class="p">]</span>
+    <span class="n">soln</span><span class="p">[</span><span class="s2">"r"</span><span class="p">]</span> <span class="o">=</span> <span class="mi">0</span>
+
+    <span class="k">return</span> <span class="n">soln</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">show_boxes</span><span class="p">(</span><span class="n">soln</span><span class="p">,</span> <span class="n">D</span><span class="p">,</span> <span class="n">W_ub</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+    <span class="n">tab20</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">get_cmap</span><span class="p">(</span><span class="s2">"tab20"</span><span class="p">,</span> <span class="mi">20</span><span class="p">)</span>
+    <span class="n">colors</span> <span class="o">=</span> <span class="p">[</span><span class="n">tab20</span><span class="p">(</span><span class="n">i</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">8</span><span class="p">]]</span>
+
+    <span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">14</span><span class="p">,</span> <span class="mi">4</span><span class="p">))</span>
+    <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">w</span><span class="p">,</span> <span class="n">h</span><span class="p">,</span> <span class="n">r</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">soln</span><span class="o">.</span><span class="n">index</span><span class="p">,</span> <span class="n">soln</span><span class="p">[</span><span class="s2">"x1"</span><span class="p">],</span> <span class="n">soln</span><span class="p">[</span><span class="s2">"y1"</span><span class="p">],</span> <span class="n">soln</span><span class="p">[</span><span class="s2">"w"</span><span class="p">],</span> <span class="n">soln</span><span class="p">[</span><span class="s2">"d"</span><span class="p">],</span> <span class="n">soln</span><span class="p">[</span><span class="s2">"r"</span><span class="p">],</span> <span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+        <span class="n">c</span> <span class="o">=</span> <span class="s2">"g"</span>
+        <span class="k">if</span> <span class="n">r</span><span class="p">:</span>
+            <span class="n">h</span><span class="p">,</span> <span class="n">w</span> <span class="o">=</span> <span class="n">w</span><span class="p">,</span> <span class="n">h</span>
+            <span class="n">c</span> <span class="o">=</span> <span class="s2">"r"</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">add_patch</span><span class="p">(</span><span class="n">Rectangle</span><span class="p">((</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">),</span> <span class="n">w</span><span class="p">,</span> <span class="n">h</span><span class="p">,</span> <span class="n">edgecolor</span><span class="o">=</span><span class="s2">"k"</span><span class="p">,</span> <span class="n">facecolor</span><span class="o">=</span><span class="n">c</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.6</span><span class="p">))</span>
+        <span class="n">xc</span> <span class="o">=</span> <span class="n">x</span> <span class="o">+</span> <span class="n">w</span> <span class="o">/</span> <span class="mi">2</span>
+        <span class="n">yc</span> <span class="o">=</span> <span class="n">y</span> <span class="o">+</span> <span class="n">h</span> <span class="o">/</span> <span class="mi">2</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">annotate</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="p">(</span><span class="n">xc</span><span class="p">,</span> <span class="n">yc</span><span class="p">),</span> <span class="n">color</span><span class="o">=</span><span class="s2">"w"</span><span class="p">,</span> <span class="n">weight</span><span class="o">=</span><span class="s2">"bold"</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">12</span><span class="p">,</span> <span class="n">ha</span><span class="o">=</span><span class="s2">"center"</span><span class="p">,</span> <span class="n">va</span><span class="o">=</span><span class="s2">"center"</span><span class="p">)</span>
+
+    <span class="n">W_lb</span> <span class="o">=</span> <span class="p">(</span><span class="n">soln</span><span class="p">[</span><span class="s2">"w"</span><span class="p">]</span> <span class="o">*</span> <span class="n">soln</span><span class="p">[</span><span class="s2">"d"</span><span class="p">])</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span> <span class="o">/</span> <span class="n">D</span>
+    <span class="n">W</span> <span class="o">=</span> <span class="n">soln</span><span class="p">[</span><span class="s2">"x2"</span><span class="p">]</span><span class="o">.</span><span class="n">max</span><span class="p">()</span>
+
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Lower bound on shelf width = </span><span class="si">{</span><span class="n">W_lb</span><span class="si">:</span><span class="s2">.6g</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">W_ub</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Upper bound on shelf width = </span><span class="si">{</span><span class="n">W</span><span class="si">:</span><span class="s2">.6g</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Upper bound on shelf width = </span><span class="si">{</span><span class="n">W_ub</span><span class="si">:</span><span class="s2">.6g</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Optimal shelf width = </span><span class="si">{</span><span class="n">W</span><span class="si">:</span><span class="s2">.6g</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_xlim</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mf">1.1</span> <span class="o">*</span> <span class="nb">max</span><span class="p">(</span><span class="n">W</span><span class="p">,</span> <span class="n">W_ub</span> <span class="k">if</span> <span class="n">W_ub</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">W</span><span class="p">))</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_ylim</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">D</span> <span class="o">*</span> <span class="mf">1.1</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">axhline</span><span class="p">(</span><span class="n">D</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"shelf depth $D$"</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">colors</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">lw</span><span class="o">=</span><span class="mf">1.5</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">axvline</span><span class="p">(</span><span class="n">W_lb</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"lower bound $W_</span><span class="si">{lb}</span><span class="s2">$"</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">colors</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">lw</span><span class="o">=</span><span class="mf">1.5</span><span class="p">,</span> <span class="n">ls</span><span class="o">=</span><span class="s2">"--"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">W_ub</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">axvline</span><span class="p">(</span><span class="n">W</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"upper bound $W_</span><span class="si">{ub}</span><span class="s2">$"</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">colors</span><span class="p">[</span><span class="mi">3</span><span class="p">],</span> <span class="n">lw</span><span class="o">=</span><span class="mf">1.5</span><span class="p">,</span> <span class="n">ls</span><span class="o">=</span><span class="s2">"--"</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">axvline</span><span class="p">(</span><span class="n">W_ub</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"upper bound $W_</span><span class="si">{ub}</span><span class="s2">$"</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">colors</span><span class="p">[</span><span class="mi">3</span><span class="p">],</span> <span class="n">lw</span><span class="o">=</span><span class="mf">1.5</span><span class="p">,</span> <span class="n">ls</span><span class="o">=</span><span class="s2">"--"</span><span class="p">)</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">axvline</span><span class="p">(</span><span class="n">W</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"optimal solution $W$"</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">colors</span><span class="p">[</span><span class="mi">4</span><span class="p">],</span> <span class="n">lw</span><span class="o">=</span><span class="mf">1.5</span><span class="p">,</span> <span class="n">ls</span><span class="o">=</span><span class="s2">"-"</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">fill_between</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="n">ax</span><span class="o">.</span><span class="n">get_xlim</span><span class="p">()[</span><span class="mi">1</span><span class="p">]],</span> <span class="p">[</span><span class="n">D</span><span class="p">,</span> <span class="n">D</span><span class="p">],</span> <span class="n">color</span><span class="o">=</span><span class="n">colors</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.2</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">"width"</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">"depth"</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_aspect</span><span class="p">(</span><span class="s2">"equal"</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">loc</span><span class="o">=</span><span class="s2">"upper right"</span><span class="p">)</span>
+
+    <span class="n">fig</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+    <span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+
+
+<span class="n">soln</span> <span class="o">=</span> <span class="n">pack_boxes_V0</span><span class="p">(</span><span class="n">boxes</span><span class="p">)</span>
+<span class="n">display</span><span class="p">(</span><span class="n">soln</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">6</span><span class="p">))</span>
+<span class="n">show_boxes</span><span class="p">(</span><span class="n">soln</span><span class="p">,</span> <span class="n">D</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>w</th>
+      <th>d</th>
+      <th>x1</th>
+      <th>x2</th>
+      <th>y1</th>
+      <th>y2</th>
+      <th>r</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>138</td>
+      <td>71</td>
+      <td>0</td>
+      <td>138</td>
+      <td>0</td>
+      <td>71</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>154</td>
+      <td>117</td>
+      <td>138</td>
+      <td>292</td>
+      <td>0</td>
+      <td>117</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>139</td>
+      <td>176</td>
+      <td>292</td>
+      <td>431</td>
+      <td>0</td>
+      <td>176</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>121</td>
+      <td>175</td>
+      <td>431</td>
+      <td>552</td>
+      <td>0</td>
+      <td>175</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>196</td>
+      <td>117</td>
+      <td>552</td>
+      <td>748</td>
+      <td>0</td>
+      <td>117</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>5</th>
+      <td>186</td>
+      <td>85</td>
+      <td>748</td>
+      <td>934</td>
+      <td>0</td>
+      <td>85</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>6</th>
+      <td>126</td>
+      <td>99</td>
+      <td>934</td>
+      <td>1060</td>
+      <td>0</td>
+      <td>99</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>7</th>
+      <td>65</td>
+      <td>85</td>
+      <td>1060</td>
+      <td>1125</td>
+      <td>0</td>
+      <td>85</td>
+      <td>0</td>
+    </tr>
+  </tbody>
+</table>
+</div></div><div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Lower bound on shelf width = 369.875
+Upper bound on shelf width = 1125
+</pre></div>
+</div>
+<img alt="../../_images/0b66f6943577c2d00c09b3018e60cd41d521dd5b00c6304db798bd74fd631c29.png" src="../../_images/0b66f6943577c2d00c09b3018e60cd41d521dd5b00c6304db798bd74fd631c29.png" />
+</div>
+</div>
+</section>
+<section id="modeling-strategy">
+<h2>Modeling strategy<a class="headerlink" href="#modeling-strategy" title="Link to this heading">#</a></h2>
+<p>At this point, one may have some ideas on how to efficiently pack boxes on the shelf. For example, one might start by placing the larger boxes to the left edge of the shelf, then rotating and placing the smaller boxes with a goal of minimizing the occupied width of the shelf.</p>
+<p>Optimization takes a different, less algorithmic approach. The strategy is to describe constraints that must be satisfied for any solution to the problem, then let the solver find the values of the decision variables that minimize the shelf width. The constraints include:</p>
+<ul class="simple">
+<li><p>The bounding boxes must fit within the boundaries of the shelf, and to the left of a vertical line drawn at <span class="math notranslate nohighlight">\(x = W\)</span>, where the shelf width <span class="math notranslate nohighlight">\(W\)</span> is a decision variable.</p></li>
+<li><p>The boxes can be rotated 90 degrees.</p></li>
+<li><p>Each pair of boxes must be separated along at least one axis, so their interiors do not overlap.</p></li>
+</ul>
+</section>
+<section id="version-1-a-gamspy-model-to-line-up-the-boxes">
+<h2>Version 1: A GAMSPy model to line up the boxes<a class="headerlink" href="#version-1-a-gamspy-model-to-line-up-the-boxes" title="Link to this heading">#</a></h2>
+<p>For this first GAMSPy model we look to reproduce a lineup of the boxes on the shelf. In this case the problem is to minimize <span class="math notranslate nohighlight">\(W\)</span> where</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{align*}
+\min \quad &amp; W \\
+\text{s.t.} \quad &amp; x_{i, 2}  = x_{i, 1} + w_i  &amp; \forall \, i\\
+&amp; x_{i, 2}  \leq W  &amp; \forall \, i\\
+&amp; x_{i, 1}, x_{i, 2} \geq 0  &amp; \forall \, i \\
+&amp; [x_{i, 2} \leq x_{j,1}]  \veebar [ x_{j, 2} \leq x_{i, 1}] &amp; \forall \, i &lt; j
+\end{align*}
+\end{split}\]</div>
+<p>This first model does not consider rotation or placement of the boxes in the <span class="math notranslate nohighlight">\(y\)</span> dimension, so those decisions are not included.</p>
+<p>The disjunctive constraints specify relationships between <span class="math notranslate nohighlight">\(x_{i,1}\)</span> and <span class="math notranslate nohighlight">\(x_{i,2}\)</span> to prevent overlapping positions of boxes on the shelf. The disjunctions require that either box <span class="math notranslate nohighlight">\(i\)</span> is to the left of box <span class="math notranslate nohighlight">\(j\)</span> or that box <span class="math notranslate nohighlight">\(j\)</span> is to the left of box <span class="math notranslate nohighlight">\(i\)</span>. This is specified as an exclusive or disjunction because both conditions cannot be true at the same time for boxes of positive width. This disjunctive relationship must hold for every pair of boxes that are different from each other, but specifying <span class="math notranslate nohighlight">\(i\)</span> doesn’t overlap with <span class="math notranslate nohighlight">\(j\)</span> assures <span class="math notranslate nohighlight">\(j\)</span> doesn’t overlap <span class="math notranslate nohighlight">\(i\)</span>. So it is only necessary to specify disjunctions for all pairs <span class="math notranslate nohighlight">\(i, j\)</span> where <span class="math notranslate nohighlight">\(i &lt; j\)</span>.</p>
+<p>GAMSPy has no special component for disjunctions, so we reformulate them with binary variables and big-M constraints. For each pair <span class="math notranslate nohighlight">\(i &lt; j\)</span>, a binary variable <span class="math notranslate nohighlight">\(z_{i,j}\)</span> selects the active term of the disjunction: <span class="math notranslate nohighlight">\(z_{i,j} = 1\)</span> if box <span class="math notranslate nohighlight">\(i\)</span> is to the left of box <span class="math notranslate nohighlight">\(j\)</span>, and <span class="math notranslate nohighlight">\(z_{i,j} = 0\)</span> if box <span class="math notranslate nohighlight">\(j\)</span> is to the left of box <span class="math notranslate nohighlight">\(i\)</span>.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{align*}
+x_{i,2} &amp; \leq x_{j,1} + M (1 - z_{i,j}) &amp; \forall \, i &lt; j \\
+x_{j,2} &amp; \leq x_{i,1} + M z_{i,j} &amp; \forall \, i &lt; j \\
+z_{i,j} &amp; \in \{0, 1\} &amp; \forall \, i &lt; j
+\end{align*}
+\end{split}\]</div>
+<p>The constraint selected by <span class="math notranslate nohighlight">\(z_{i,j}\)</span> holds as stated, while the other one is relaxed by the term <span class="math notranslate nohighlight">\(M\)</span>. The relaxed constraint must not exclude any feasible placement, so <span class="math notranslate nohighlight">\(M\)</span> must be at least the largest possible value of <span class="math notranslate nohighlight">\(x_{i,2} - x_{j,1}\)</span>. All coordinates lie between <span class="math notranslate nohighlight">\(0\)</span> and the upper bound <span class="math notranslate nohighlight">\(W_{ub}\)</span> on the shelf width, so <span class="math notranslate nohighlight">\(M = W_{ub}\)</span> is a valid choice. Since <span class="math notranslate nohighlight">\(z_{i,j}\)</span> takes exactly one of the values 0 and 1, the reformulation enforces exactly one term of the disjunction, as required by the exclusive or.</p>
+<p>The implementation uses a set <code class="docutils literal notranslate"><span class="pre">i</span></code> of boxes, an <code class="docutils literal notranslate"><span class="pre">Alias</span></code> <code class="docutils literal notranslate"><span class="pre">j</span></code> for a second index over the same set, and a two-dimensional set <code class="docutils literal notranslate"><span class="pre">pairs</span></code> with the pairs <span class="math notranslate nohighlight">\(i &lt; j\)</span>, which is defined from the positions <code class="docutils literal notranslate"><span class="pre">gp.Ord</span></code> of the boxes. The no-overlap equations are restricted to these pairs with the condition <code class="docutils literal notranslate"><span class="pre">.where[pairs[i,</span> <span class="pre">j]]</span></code>. The shelf width <span class="math notranslate nohighlight">\(W\)</span> is the objective variable of the model, which GAMSPy requires to be a free variable, so its bounds <span class="math notranslate nohighlight">\(0 \leq W \leq W_{ub}\)</span> are set explicitly. GAMS symbol names are case-insensitive, so the variable <span class="math notranslate nohighlight">\(W\)</span> is named <code class="docutils literal notranslate"><span class="pre">shelf_width</span></code> in the container to distinguish it from the parameter <code class="docutils literal notranslate"><span class="pre">w</span></code> of box widths. Since every version below shares the sets, parameters and coordinates of the boxes, we create them with a helper function <code class="docutils literal notranslate"><span class="pre">box_model</span></code>, and extract the solution with a helper function <code class="docutils literal notranslate"><span class="pre">box_solution</span></code>.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">box_model</span><span class="p">(</span><span class="n">boxes</span><span class="p">,</span> <span class="n">W_ub</span><span class="p">,</span> <span class="n">D</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Container with the boxes, their dimensions, the shelf width W, and the box coordinates."""</span>
+    <span class="n">m</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Container</span><span class="p">()</span>
+    <span class="n">i</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Set</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"i"</span><span class="p">,</span> <span class="n">records</span><span class="o">=</span><span class="n">boxes</span><span class="o">.</span><span class="n">index</span><span class="p">,</span> <span class="n">description</span><span class="o">=</span><span class="s2">"boxes"</span><span class="p">)</span>
+    <span class="n">j</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Alias</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"j"</span><span class="p">,</span> <span class="n">i</span><span class="p">)</span>
+    <span class="n">pairs</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Set</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"pairs"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">],</span> <span class="n">description</span><span class="o">=</span><span class="s2">"pairs of boxes with i &lt; j"</span><span class="p">)</span>
+    <span class="n">pairs</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">]</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Ord</span><span class="p">(</span><span class="n">i</span><span class="p">)</span> <span class="o">&lt;</span> <span class="n">gp</span><span class="o">.</span><span class="n">Ord</span><span class="p">(</span><span class="n">j</span><span class="p">)</span>
+
+    <span class="n">gp</span><span class="o">.</span><span class="n">Parameter</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"w"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="n">i</span><span class="p">,</span> <span class="n">records</span><span class="o">=</span><span class="n">boxes</span><span class="p">[</span><span class="s2">"w"</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">(),</span> <span class="n">description</span><span class="o">=</span><span class="s2">"box width"</span><span class="p">)</span>
+    <span class="n">gp</span><span class="o">.</span><span class="n">Parameter</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"d"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="n">i</span><span class="p">,</span> <span class="n">records</span><span class="o">=</span><span class="n">boxes</span><span class="p">[</span><span class="s2">"d"</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">(),</span> <span class="n">description</span><span class="o">=</span><span class="s2">"box depth"</span><span class="p">)</span>
+
+    <span class="n">W</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Variable</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"shelf_width"</span><span class="p">,</span> <span class="n">description</span><span class="o">=</span><span class="s2">"shelf width W"</span><span class="p">)</span>
+    <span class="n">W</span><span class="o">.</span><span class="n">lo</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="n">W</span><span class="o">.</span><span class="n">up</span> <span class="o">=</span> <span class="n">W_ub</span>
+    <span class="n">x1</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Variable</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"x1"</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="s2">"positive"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="n">i</span><span class="p">)</span>
+    <span class="n">x2</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Variable</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"x2"</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="s2">"positive"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="n">i</span><span class="p">)</span>
+    <span class="n">x1</span><span class="o">.</span><span class="n">up</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">W_ub</span>
+    <span class="n">x2</span><span class="o">.</span><span class="n">up</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">W_ub</span>
+    <span class="k">if</span> <span class="n">D</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"y1"</span><span class="p">,</span> <span class="s2">"y2"</span><span class="p">]:</span>
+            <span class="n">y</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Variable</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="s2">"positive"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="n">i</span><span class="p">)</span>
+            <span class="n">y</span><span class="o">.</span><span class="n">up</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">D</span>
+    <span class="k">return</span> <span class="n">m</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">box_solution</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">boxes</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Solve the model and return the box coordinates and rotations as a data frame."""</span>
+    <span class="n">model</span><span class="o">.</span><span class="n">solve</span><span class="p">(</span><span class="n">solver</span><span class="o">=</span><span class="n">SOLVER</span><span class="p">,</span> <span class="n">options</span><span class="o">=</span><span class="n">gp</span><span class="o">.</span><span class="n">Options</span><span class="p">(</span><span class="n">relative_optimality_gap</span><span class="o">=</span><span class="mi">0</span><span class="p">),</span> <span class="n">solver_options</span><span class="o">=</span><span class="n">SOLVER_OPTIONS</span><span class="p">)</span>
+    <span class="k">assert</span> <span class="n">model</span><span class="o">.</span><span class="n">status</span> <span class="o">==</span> <span class="n">gp</span><span class="o">.</span><span class="n">ModelStatus</span><span class="o">.</span><span class="n">OptimalGlobal</span>
+    <span class="n">m</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">container</span>
+    <span class="n">soln</span> <span class="o">=</span> <span class="n">boxes</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+    <span class="n">soln</span><span class="p">[</span><span class="s2">"x1"</span><span class="p">]</span> <span class="o">=</span> <span class="n">m</span><span class="p">[</span><span class="s2">"x1"</span><span class="p">]</span><span class="o">.</span><span class="n">toDense</span><span class="p">()</span>
+    <span class="n">soln</span><span class="p">[</span><span class="s2">"x2"</span><span class="p">]</span> <span class="o">=</span> <span class="n">m</span><span class="p">[</span><span class="s2">"x2"</span><span class="p">]</span><span class="o">.</span><span class="n">toDense</span><span class="p">()</span>
+    <span class="k">if</span> <span class="s2">"y1"</span> <span class="ow">in</span> <span class="n">m</span><span class="p">:</span>
+        <span class="n">soln</span><span class="p">[</span><span class="s2">"y1"</span><span class="p">]</span> <span class="o">=</span> <span class="n">m</span><span class="p">[</span><span class="s2">"y1"</span><span class="p">]</span><span class="o">.</span><span class="n">toDense</span><span class="p">()</span>
+        <span class="n">soln</span><span class="p">[</span><span class="s2">"y2"</span><span class="p">]</span> <span class="o">=</span> <span class="n">m</span><span class="p">[</span><span class="s2">"y2"</span><span class="p">]</span><span class="o">.</span><span class="n">toDense</span><span class="p">()</span>
+        <span class="n">soln</span><span class="p">[</span><span class="s2">"r"</span><span class="p">]</span> <span class="o">=</span> <span class="n">m</span><span class="p">[</span><span class="s2">"r"</span><span class="p">]</span><span class="o">.</span><span class="n">toDense</span><span class="p">()</span><span class="o">.</span><span class="n">round</span><span class="p">()</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">soln</span><span class="p">[</span><span class="s2">"y1"</span><span class="p">]</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="n">soln</span><span class="p">[</span><span class="s2">"y2"</span><span class="p">]</span> <span class="o">=</span> <span class="n">soln</span><span class="p">[</span><span class="s2">"y1"</span><span class="p">]</span> <span class="o">+</span> <span class="n">soln</span><span class="p">[</span><span class="s2">"d"</span><span class="p">]</span>
+        <span class="n">soln</span><span class="p">[</span><span class="s2">"r"</span><span class="p">]</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="k">return</span> <span class="n">soln</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">pack_boxes_V1</span><span class="p">(</span><span class="n">boxes</span><span class="p">):</span>
+    <span class="c1"># derive the upper bound on shelf width</span>
+    <span class="n">W_ub</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">boxes</span><span class="p">[</span><span class="s2">"w"</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span>
+
+    <span class="n">m</span> <span class="o">=</span> <span class="n">box_model</span><span class="p">(</span><span class="n">boxes</span><span class="p">,</span> <span class="n">W_ub</span><span class="p">)</span>
+    <span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">,</span> <span class="n">pairs</span><span class="p">,</span> <span class="n">w</span> <span class="o">=</span> <span class="n">m</span><span class="p">[</span><span class="s2">"i"</span><span class="p">],</span> <span class="n">m</span><span class="p">[</span><span class="s2">"j"</span><span class="p">],</span> <span class="n">m</span><span class="p">[</span><span class="s2">"pairs"</span><span class="p">],</span> <span class="n">m</span><span class="p">[</span><span class="s2">"w"</span><span class="p">]</span>
+    <span class="n">W</span><span class="p">,</span> <span class="n">x1</span><span class="p">,</span> <span class="n">x2</span> <span class="o">=</span> <span class="n">m</span><span class="p">[</span><span class="s2">"shelf_width"</span><span class="p">],</span> <span class="n">m</span><span class="p">[</span><span class="s2">"x1"</span><span class="p">],</span> <span class="n">m</span><span class="p">[</span><span class="s2">"x2"</span><span class="p">]</span>
+
+    <span class="n">z</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Variable</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"z"</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="s2">"binary"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">],</span> <span class="n">description</span><span class="o">=</span><span class="s2">"1 if box i is left of box j"</span><span class="p">)</span>
+
+    <span class="n">bounding_box</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Equation</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"bounding_box"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="n">i</span><span class="p">)</span>
+    <span class="n">bounding_box</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">x2</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">==</span> <span class="n">x1</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">+</span> <span class="n">w</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
+
+    <span class="n">width</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Equation</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"width"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="n">i</span><span class="p">)</span>
+    <span class="n">width</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">x2</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="n">W</span>
+
+    <span class="c1"># disjunction [x2[i] &lt;= x1[j]] XOR [x2[j] &lt;= x1[i]] with big-M = W_ub</span>
+    <span class="n">i_left_of_j</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Equation</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"i_left_of_j"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">])</span>
+    <span class="n">i_left_of_j</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">]</span><span class="o">.</span><span class="n">where</span><span class="p">[</span><span class="n">pairs</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">]]</span> <span class="o">=</span> <span class="n">x2</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="n">x1</span><span class="p">[</span><span class="n">j</span><span class="p">]</span> <span class="o">+</span> <span class="n">W_ub</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">z</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">])</span>
+
+    <span class="n">j_left_of_i</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Equation</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"j_left_of_i"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">])</span>
+    <span class="n">j_left_of_i</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">]</span><span class="o">.</span><span class="n">where</span><span class="p">[</span><span class="n">pairs</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">]]</span> <span class="o">=</span> <span class="n">x2</span><span class="p">[</span><span class="n">j</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="n">x1</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">+</span> <span class="n">W_ub</span> <span class="o">*</span> <span class="n">z</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">]</span>
+
+    <span class="n">model</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Model</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"packing_V1"</span><span class="p">,</span> <span class="n">equations</span><span class="o">=</span><span class="n">m</span><span class="o">.</span><span class="n">getEquations</span><span class="p">(),</span> <span class="n">problem</span><span class="o">=</span><span class="s2">"MIP"</span><span class="p">,</span> <span class="n">sense</span><span class="o">=</span><span class="s2">"min"</span><span class="p">,</span> <span class="n">objective</span><span class="o">=</span><span class="n">W</span><span class="p">)</span>
+    <span class="n">soln</span> <span class="o">=</span> <span class="n">box_solution</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">boxes</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">model</span><span class="p">,</span> <span class="n">soln</span><span class="p">,</span> <span class="n">W_ub</span>
+
+
+<span class="n">model</span><span class="p">,</span> <span class="n">soln</span><span class="p">,</span> <span class="n">W_ub</span> <span class="o">=</span> <span class="n">pack_boxes_V1</span><span class="p">(</span><span class="n">boxes</span><span class="p">)</span>
+<span class="n">display</span><span class="p">(</span><span class="n">soln</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">6</span><span class="p">))</span>
+<span class="n">show_boxes</span><span class="p">(</span><span class="n">soln</span><span class="p">,</span> <span class="n">D</span><span class="p">,</span> <span class="n">W_ub</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>w</th>
+      <th>d</th>
+      <th>x1</th>
+      <th>x2</th>
+      <th>y1</th>
+      <th>y2</th>
+      <th>r</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>138</td>
+      <td>71</td>
+      <td>139.0</td>
+      <td>277.0</td>
+      <td>0</td>
+      <td>71</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>154</td>
+      <td>117</td>
+      <td>971.0</td>
+      <td>1125.0</td>
+      <td>0</td>
+      <td>117</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>139</td>
+      <td>176</td>
+      <td>0.0</td>
+      <td>139.0</td>
+      <td>0</td>
+      <td>176</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>121</td>
+      <td>175</td>
+      <td>850.0</td>
+      <td>971.0</td>
+      <td>0</td>
+      <td>175</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>196</td>
+      <td>117</td>
+      <td>277.0</td>
+      <td>473.0</td>
+      <td>0</td>
+      <td>117</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>5</th>
+      <td>186</td>
+      <td>85</td>
+      <td>599.0</td>
+      <td>785.0</td>
+      <td>0</td>
+      <td>85</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>6</th>
+      <td>126</td>
+      <td>99</td>
+      <td>473.0</td>
+      <td>599.0</td>
+      <td>0</td>
+      <td>99</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>7</th>
+      <td>65</td>
+      <td>85</td>
+      <td>785.0</td>
+      <td>850.0</td>
+      <td>0</td>
+      <td>85</td>
+      <td>0</td>
+    </tr>
+  </tbody>
+</table>
+</div></div><div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Lower bound on shelf width = 369.875
+Upper bound on shelf width = 1125
+Optimal shelf width = 1125
+</pre></div>
+</div>
+<img alt="../../_images/5c0c3d3d16fe670bbe0ee7dc4e19009cf05dac9ee559f72223f9a3e43562c66a.png" src="../../_images/5c0c3d3d16fe670bbe0ee7dc4e19009cf05dac9ee559f72223f9a3e43562c66a.png" />
+</div>
+</div>
+<p>The solution that we found is not better than the upper bound. This is not surprising, since we did not consider rotation of the boxes.</p>
+</section>
+<section id="version-2-rotating-boxes">
+<h2>Version 2: Rotating boxes<a class="headerlink" href="#version-2-rotating-boxes" title="Link to this heading">#</a></h2>
+<p>Rotating the boxes is an option for packing the boxes more tightly on the shelf. The boxes can be placed either in their original orientation or in a rotated orientation. This introduces a second exclusive OR disjunction to the model that determines the orientation of the bounding box. A binary indicator variable <span class="math notranslate nohighlight">\(r_i\)</span> tracks which boxes were rotated which is used in the <code class="docutils literal notranslate"><span class="pre">show_boxes</span></code> function to show which boxes have been rotated.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{align*}
+\min \quad &amp; W \\
+\text{s.t.} \quad
+&amp; x_{i, 2} \leq W  &amp; \forall \, i\\
+&amp; x_{i, 1}, x_{i, 2} \geq 0  &amp; \forall \, i \\
+&amp; y_{i, 1} = 0,\quad y_{i,2}\leq D &amp; \forall \, i \\
+&amp; [x_{i, 2} \leq x_{j,1}] \veebar [ x_{j, 2} \leq x_{i, 1}] &amp; \forall \, i &lt; j \\
+&amp;
+\left[
+\begin{array}{l}
+\begin{array}{l}
+r_i = 0 \\
+x_{i,2} = x_{i,1} + w_i\\
+y_{i,2} = y_{i,1} + d_i\\
+\end{array}
+\end{array}
+\right]
+\veebar
+\left[
+\begin{array}{l}
+\begin{array}{l}
+r_i = 1 \\
+x_{i,2} = x_{i,1} + d_i\\
+y_{i,2} = y_{i,1} + w_i\\
+\end{array}
+\end{array}
+\right] &amp; \forall i\in\{0,\ldots,N-1\}
+\end{align*}
+\end{split}\]</div>
+<p>In this version of the model, the boxes will be lined up against the edge of the shelf with <span class="math notranslate nohighlight">\(y_{i,1} = 0\)</span>. We introduce rotation indicators <span class="math notranslate nohighlight">\(r_i\)</span> and vertical bounding-box coordinates.</p>
+<p>The rotation disjunction is selected by the binary variable <span class="math notranslate nohighlight">\(r_i\)</span> itself, and its two terms differ only in the constants <span class="math notranslate nohighlight">\(w_i\)</span> and <span class="math notranslate nohighlight">\(d_i\)</span>. Therefore it does not need a big-M term: the horizontal dimension of box <span class="math notranslate nohighlight">\(i\)</span> is <span class="math notranslate nohighlight">\(w_i\)</span> if <span class="math notranslate nohighlight">\(r_i = 0\)</span> and <span class="math notranslate nohighlight">\(d_i\)</span> if <span class="math notranslate nohighlight">\(r_i = 1\)</span>, i.e. <span class="math notranslate nohighlight">\(w_i + (d_i - w_i) r_i\)</span>, and similarly for the vertical dimension. The disjunction is thus equivalent to the linear equations</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{align*}
+x_{i,2} &amp; = x_{i,1} + w_i + (d_i - w_i) r_i &amp; \forall i \\
+y_{i,2} &amp; = y_{i,1} + d_i + (w_i - d_i) r_i &amp; \forall i.
+\end{align*}
+\end{split}\]</div>
+<p>The no-overlap disjunctions are reformulated with big-M constraints as in Version 1.</p>
+<p>The implementation takes the shelf depth <code class="docutils literal notranslate"><span class="pre">D</span></code> explicitly. The vertical coordinates are bounded by <code class="docutils literal notranslate"><span class="pre">D</span></code>; the width bound is the sum of the smallest horizontal dimensions among orientations that fit that depth. This replaces the unrotated bound above for Versions 2–4, and it is also the big-M value <span class="math notranslate nohighlight">\(M = W_{ub}\)</span> of the horizontal no-overlap constraints. Placing those orientations in a row proves this upper bound is feasible. Because Version 2 keeps every box in that row and chooses the smallest fitting horizontal dimension independently, this bound is also its optimal width. If neither orientation fits, the input is infeasible. The solver uses a tighter integer feasibility tolerance to limit big-M effects on the box dimensions; the tables round coordinates only for display.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">shelf_width_upper_bound</span><span class="p">(</span><span class="n">boxes</span><span class="p">,</span> <span class="n">D</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Width of a feasible row, using an orientation that fits the shelf."""</span>
+    <span class="k">if</span> <span class="n">D</span> <span class="o">&lt;=</span> <span class="mi">0</span> <span class="ow">or</span> <span class="n">boxes</span><span class="o">.</span><span class="n">empty</span> <span class="ow">or</span> <span class="p">(</span><span class="n">boxes</span><span class="p">[[</span><span class="s2">"w"</span><span class="p">,</span> <span class="s2">"d"</span><span class="p">]]</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">any</span><span class="p">()</span><span class="o">.</span><span class="n">any</span><span class="p">():</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Use a positive shelf depth and positive box dimensions."</span><span class="p">)</span>
+    <span class="n">widths</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">box</span> <span class="ow">in</span> <span class="n">boxes</span><span class="o">.</span><span class="n">iterrows</span><span class="p">():</span>
+        <span class="n">choices</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="k">if</span> <span class="n">box</span><span class="p">[</span><span class="s2">"d"</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="n">D</span><span class="p">:</span>
+            <span class="n">choices</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">box</span><span class="p">[</span><span class="s2">"w"</span><span class="p">])</span>
+        <span class="k">if</span> <span class="n">box</span><span class="p">[</span><span class="s2">"w"</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="n">D</span><span class="p">:</span>
+            <span class="n">choices</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">box</span><span class="p">[</span><span class="s2">"d"</span><span class="p">])</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">choices</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Box </span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2"> cannot fit within shelf depth </span><span class="si">{</span><span class="n">D</span><span class="si">}</span><span class="s2">."</span><span class="p">)</span>
+        <span class="n">widths</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="nb">min</span><span class="p">(</span><span class="n">choices</span><span class="p">))</span>
+    <span class="k">return</span> <span class="nb">int</span><span class="p">(</span><span class="nb">sum</span><span class="p">(</span><span class="n">widths</span><span class="p">))</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">add_rotation</span><span class="p">(</span><span class="n">m</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Binary rotation variables r[i] and the reformulated rotation disjunction."""</span>
+    <span class="n">i</span><span class="p">,</span> <span class="n">w</span><span class="p">,</span> <span class="n">d</span> <span class="o">=</span> <span class="n">m</span><span class="p">[</span><span class="s2">"i"</span><span class="p">],</span> <span class="n">m</span><span class="p">[</span><span class="s2">"w"</span><span class="p">],</span> <span class="n">m</span><span class="p">[</span><span class="s2">"d"</span><span class="p">]</span>
+    <span class="n">x1</span><span class="p">,</span> <span class="n">x2</span><span class="p">,</span> <span class="n">y1</span><span class="p">,</span> <span class="n">y2</span> <span class="o">=</span> <span class="n">m</span><span class="p">[</span><span class="s2">"x1"</span><span class="p">],</span> <span class="n">m</span><span class="p">[</span><span class="s2">"x2"</span><span class="p">],</span> <span class="n">m</span><span class="p">[</span><span class="s2">"y1"</span><span class="p">],</span> <span class="n">m</span><span class="p">[</span><span class="s2">"y2"</span><span class="p">]</span>
+
+    <span class="n">r</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Variable</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"r"</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="s2">"binary"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="n">i</span><span class="p">,</span> <span class="n">description</span><span class="o">=</span><span class="s2">"1 if box i is rotated"</span><span class="p">)</span>
+
+    <span class="n">rotate_x</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Equation</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"rotate_x"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="n">i</span><span class="p">)</span>
+    <span class="n">rotate_x</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">x2</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">==</span> <span class="n">x1</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">+</span> <span class="n">w</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">+</span> <span class="p">(</span><span class="n">d</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">-</span> <span class="n">w</span><span class="p">[</span><span class="n">i</span><span class="p">])</span> <span class="o">*</span> <span class="n">r</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
+
+    <span class="n">rotate_y</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Equation</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"rotate_y"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="n">i</span><span class="p">)</span>
+    <span class="n">rotate_y</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">y2</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">==</span> <span class="n">y1</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">+</span> <span class="n">d</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">+</span> <span class="p">(</span><span class="n">w</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">-</span> <span class="n">d</span><span class="p">[</span><span class="n">i</span><span class="p">])</span> <span class="o">*</span> <span class="n">r</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">pack_boxes_V2</span><span class="p">(</span><span class="n">boxes</span><span class="p">,</span> <span class="n">D</span><span class="p">):</span>
+    <span class="n">W_ub</span> <span class="o">=</span> <span class="n">shelf_width_upper_bound</span><span class="p">(</span><span class="n">boxes</span><span class="p">,</span> <span class="n">D</span><span class="p">)</span>
+
+    <span class="n">m</span> <span class="o">=</span> <span class="n">box_model</span><span class="p">(</span><span class="n">boxes</span><span class="p">,</span> <span class="n">W_ub</span><span class="p">,</span> <span class="n">D</span><span class="p">)</span>
+    <span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">,</span> <span class="n">pairs</span> <span class="o">=</span> <span class="n">m</span><span class="p">[</span><span class="s2">"i"</span><span class="p">],</span> <span class="n">m</span><span class="p">[</span><span class="s2">"j"</span><span class="p">],</span> <span class="n">m</span><span class="p">[</span><span class="s2">"pairs"</span><span class="p">]</span>
+    <span class="n">W</span><span class="p">,</span> <span class="n">x1</span><span class="p">,</span> <span class="n">x2</span><span class="p">,</span> <span class="n">y1</span> <span class="o">=</span> <span class="n">m</span><span class="p">[</span><span class="s2">"shelf_width"</span><span class="p">],</span> <span class="n">m</span><span class="p">[</span><span class="s2">"x1"</span><span class="p">],</span> <span class="n">m</span><span class="p">[</span><span class="s2">"x2"</span><span class="p">],</span> <span class="n">m</span><span class="p">[</span><span class="s2">"y1"</span><span class="p">]</span>
+
+    <span class="n">width</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Equation</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"width"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="n">i</span><span class="p">)</span>
+    <span class="n">width</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">x2</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="n">W</span>
+
+    <span class="n">y1</span><span class="o">.</span><span class="n">fx</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="mi">0</span>
+
+    <span class="n">add_rotation</span><span class="p">(</span><span class="n">m</span><span class="p">)</span>
+
+    <span class="n">z</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Variable</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"z"</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="s2">"binary"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">],</span> <span class="n">description</span><span class="o">=</span><span class="s2">"1 if box i is left of box j"</span><span class="p">)</span>
+
+    <span class="n">i_left_of_j</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Equation</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"i_left_of_j"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">])</span>
+    <span class="n">i_left_of_j</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">]</span><span class="o">.</span><span class="n">where</span><span class="p">[</span><span class="n">pairs</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">]]</span> <span class="o">=</span> <span class="n">x2</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="n">x1</span><span class="p">[</span><span class="n">j</span><span class="p">]</span> <span class="o">+</span> <span class="n">W_ub</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">z</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">])</span>
+
+    <span class="n">j_left_of_i</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Equation</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"j_left_of_i"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">])</span>
+    <span class="n">j_left_of_i</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">]</span><span class="o">.</span><span class="n">where</span><span class="p">[</span><span class="n">pairs</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">]]</span> <span class="o">=</span> <span class="n">x2</span><span class="p">[</span><span class="n">j</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="n">x1</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">+</span> <span class="n">W_ub</span> <span class="o">*</span> <span class="n">z</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">]</span>
+
+    <span class="n">model</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Model</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"packing_V2"</span><span class="p">,</span> <span class="n">equations</span><span class="o">=</span><span class="n">m</span><span class="o">.</span><span class="n">getEquations</span><span class="p">(),</span> <span class="n">problem</span><span class="o">=</span><span class="s2">"MIP"</span><span class="p">,</span> <span class="n">sense</span><span class="o">=</span><span class="s2">"min"</span><span class="p">,</span> <span class="n">objective</span><span class="o">=</span><span class="n">W</span><span class="p">)</span>
+    <span class="n">soln</span> <span class="o">=</span> <span class="n">box_solution</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">boxes</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">model</span><span class="p">,</span> <span class="n">soln</span><span class="p">,</span> <span class="n">W_ub</span>
+
+
+<span class="n">model</span><span class="p">,</span> <span class="n">soln</span><span class="p">,</span> <span class="n">W_ub</span> <span class="o">=</span> <span class="n">pack_boxes_V2</span><span class="p">(</span><span class="n">boxes</span><span class="p">,</span> <span class="n">D</span><span class="p">)</span>
+<span class="n">display</span><span class="p">(</span><span class="n">soln</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">6</span><span class="p">))</span>
+<span class="n">show_boxes</span><span class="p">(</span><span class="n">soln</span><span class="p">,</span> <span class="n">D</span><span class="p">,</span> <span class="n">W_ub</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>w</th>
+      <th>d</th>
+      <th>x1</th>
+      <th>x2</th>
+      <th>y1</th>
+      <th>y2</th>
+      <th>r</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>138</td>
+      <td>71</td>
+      <td>99.0</td>
+      <td>170.0</td>
+      <td>0.0</td>
+      <td>138.0</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>154</td>
+      <td>117</td>
+      <td>558.0</td>
+      <td>675.0</td>
+      <td>0.0</td>
+      <td>154.0</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>139</td>
+      <td>176</td>
+      <td>675.0</td>
+      <td>814.0</td>
+      <td>0.0</td>
+      <td>176.0</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>121</td>
+      <td>175</td>
+      <td>170.0</td>
+      <td>291.0</td>
+      <td>0.0</td>
+      <td>175.0</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>196</td>
+      <td>117</td>
+      <td>376.0</td>
+      <td>493.0</td>
+      <td>0.0</td>
+      <td>196.0</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>5</th>
+      <td>186</td>
+      <td>85</td>
+      <td>291.0</td>
+      <td>376.0</td>
+      <td>0.0</td>
+      <td>186.0</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>6</th>
+      <td>126</td>
+      <td>99</td>
+      <td>-0.0</td>
+      <td>99.0</td>
+      <td>0.0</td>
+      <td>126.0</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>7</th>
+      <td>65</td>
+      <td>85</td>
+      <td>493.0</td>
+      <td>558.0</td>
+      <td>0.0</td>
+      <td>85.0</td>
+      <td>0</td>
+    </tr>
+  </tbody>
+</table>
+</div></div><div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Lower bound on shelf width = 369.875
+Upper bound on shelf width = 814
+Optimal shelf width = 814
+</pre></div>
+</div>
+<img alt="../../_images/d6aad336ee1007dd8ae459175bc7eff5e125379042b2bbab2010e602a87a6bdf.png" src="../../_images/d6aad336ee1007dd8ae459175bc7eff5e125379042b2bbab2010e602a87a6bdf.png" />
+</div>
+</div>
+</section>
+<section id="version-3-placing-and-rotating-boxes-in-two-dimensions">
+<h2>Version 3: Placing and rotating boxes in two dimensions<a class="headerlink" href="#version-3-placing-and-rotating-boxes-in-two-dimensions" title="Link to this heading">#</a></h2>
+<p>Obviously the boxes can be packed closer together by allowing boxes to be stacked deeper into the shelf. New constraints are needed to maintain the bounding boxes within the shelf depth, and to avoid overlaps in the <span class="math notranslate nohighlight">\(y\)</span> dimension.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{align*}
+\min \quad &amp; W \\
+\text{s.t.} \quad
+&amp; x_{i, 2}  \leq W &amp; \forall i\\
+&amp; y_{i, 2}  \leq D &amp; \forall i\\
+&amp; x_{i, 1}, x_{i, 2}  \geq 0  &amp; \forall i \\
+&amp; y_{i, 1}, y_{i, 2}  \geq 0 &amp; \forall i \\
+&amp; \begin{bmatrix}
+x_{i, 2} \leq x_{j,1} \\
+\end{bmatrix}
+\vee
+\begin{bmatrix}
+x_{j, 2} \leq x_{i, 1} \\
+\end{bmatrix}
+ \vee
+\begin{bmatrix}
+y_{i, 2} \leq y_{j, 1} \\
+\end{bmatrix}
+\vee
+\begin{bmatrix}
+y_{j, 2} \leq y_{i, 1} \\
+\end{bmatrix}
+&amp; \forall i &lt; j \\
+&amp; \begin{bmatrix}
+r_i = 0 \\
+x_{i,2} = x_{i,1} + w_i\\
+y_{i,2} = y_{i,1} + d_i\\
+\end{bmatrix}  \veebar
+\begin{bmatrix}
+r_i = 1 \\
+x_{i,2} = x_{i,1} + d_i\\
+y_{i,2} = y_{i,1} + w_i\\
+\end{bmatrix} &amp; \forall i\in\{0,\ldots,N-1\}
+\end{align*}
+\end{split}\]</div>
+<p>At least one of the four separation inequalities must hold; two can hold simultaneously. In the reformulation, each pair <span class="math notranslate nohighlight">\(i &lt; j\)</span> gets four binary variables <span class="math notranslate nohighlight">\(z_{i,j,k}\)</span>, one for each direction <span class="math notranslate nohighlight">\(k \in K = \{\text{left}, \text{right}, \text{below}, \text{above}\}\)</span> in which box <span class="math notranslate nohighlight">\(i\)</span> can be separated from box <span class="math notranslate nohighlight">\(j\)</span>. Exactly one of them is selected,</p>
+<div class="math notranslate nohighlight">
+\[
+\sum_{k \in K} z_{i,j,k} = 1 \qquad \forall \, i &lt; j,
+\]</div>
+<p>and the corresponding inequality is enforced with a big-M constraint:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{align*}
+x_{i,2} &amp; \leq x_{j,1} + W_{ub} (1 - z_{i,j,\text{left}}) &amp; \forall \, i &lt; j \\
+x_{j,2} &amp; \leq x_{i,1} + W_{ub} (1 - z_{i,j,\text{right}}) &amp; \forall \, i &lt; j \\
+y_{i,2} &amp; \leq y_{j,1} + D (1 - z_{i,j,\text{below}}) &amp; \forall \, i &lt; j \\
+y_{j,2} &amp; \leq y_{i,1} + D (1 - z_{i,j,\text{above}}) &amp; \forall \, i &lt; j.
+\end{align*}
+\end{split}\]</div>
+<p>The horizontal coordinates lie in <span class="math notranslate nohighlight">\([0, W_{ub}]\)</span> and the vertical coordinates in <span class="math notranslate nohighlight">\([0, D]\)</span>, so <span class="math notranslate nohighlight">\(W_{ub}\)</span> and <span class="math notranslate nohighlight">\(D\)</span> are valid big-M values for the horizontal and vertical separations, respectively. Selecting one term does not require the inequalities of the unselected terms to be false, so the reformulation represents the ordinary OR in the geometric formulation.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">pack_boxes_V3</span><span class="p">(</span><span class="n">boxes</span><span class="p">,</span> <span class="n">D</span><span class="p">):</span>
+    <span class="n">W_ub</span> <span class="o">=</span> <span class="n">shelf_width_upper_bound</span><span class="p">(</span><span class="n">boxes</span><span class="p">,</span> <span class="n">D</span><span class="p">)</span>
+
+    <span class="n">m</span> <span class="o">=</span> <span class="n">box_model</span><span class="p">(</span><span class="n">boxes</span><span class="p">,</span> <span class="n">W_ub</span><span class="p">,</span> <span class="n">D</span><span class="p">)</span>
+    <span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">,</span> <span class="n">pairs</span> <span class="o">=</span> <span class="n">m</span><span class="p">[</span><span class="s2">"i"</span><span class="p">],</span> <span class="n">m</span><span class="p">[</span><span class="s2">"j"</span><span class="p">],</span> <span class="n">m</span><span class="p">[</span><span class="s2">"pairs"</span><span class="p">]</span>
+    <span class="n">W</span><span class="p">,</span> <span class="n">x1</span><span class="p">,</span> <span class="n">x2</span><span class="p">,</span> <span class="n">y1</span><span class="p">,</span> <span class="n">y2</span> <span class="o">=</span> <span class="n">m</span><span class="p">[</span><span class="s2">"shelf_width"</span><span class="p">],</span> <span class="n">m</span><span class="p">[</span><span class="s2">"x1"</span><span class="p">],</span> <span class="n">m</span><span class="p">[</span><span class="s2">"x2"</span><span class="p">],</span> <span class="n">m</span><span class="p">[</span><span class="s2">"y1"</span><span class="p">],</span> <span class="n">m</span><span class="p">[</span><span class="s2">"y2"</span><span class="p">]</span>
+
+    <span class="n">width</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Equation</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"width"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="n">i</span><span class="p">)</span>
+    <span class="n">width</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">x2</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="n">W</span>
+
+    <span class="n">height</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Equation</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"height"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="n">i</span><span class="p">)</span>
+    <span class="n">height</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">y2</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="n">D</span>
+
+    <span class="n">add_rotation</span><span class="p">(</span><span class="n">m</span><span class="p">)</span>
+
+    <span class="n">K</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Set</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"K"</span><span class="p">,</span> <span class="n">records</span><span class="o">=</span><span class="p">[</span><span class="s2">"left"</span><span class="p">,</span> <span class="s2">"right"</span><span class="p">,</span> <span class="s2">"below"</span><span class="p">,</span> <span class="s2">"above"</span><span class="p">],</span> <span class="n">description</span><span class="o">=</span><span class="s2">"separation directions"</span><span class="p">)</span>
+    <span class="n">z</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Variable</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"z"</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="s2">"binary"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">,</span> <span class="n">K</span><span class="p">])</span>
+
+    <span class="n">select</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Equation</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"select"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">])</span>
+    <span class="n">select</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">]</span><span class="o">.</span><span class="n">where</span><span class="p">[</span><span class="n">pairs</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">]]</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Sum</span><span class="p">(</span><span class="n">K</span><span class="p">,</span> <span class="n">z</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">,</span> <span class="n">K</span><span class="p">])</span> <span class="o">==</span> <span class="mi">1</span>
+
+    <span class="n">left</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Equation</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"left"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">])</span>
+    <span class="n">left</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">]</span><span class="o">.</span><span class="n">where</span><span class="p">[</span><span class="n">pairs</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">]]</span> <span class="o">=</span> <span class="n">x2</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="n">x1</span><span class="p">[</span><span class="n">j</span><span class="p">]</span> <span class="o">+</span> <span class="n">W_ub</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">z</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">,</span> <span class="s2">"left"</span><span class="p">])</span>
+
+    <span class="n">right</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Equation</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"right"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">])</span>
+    <span class="n">right</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">]</span><span class="o">.</span><span class="n">where</span><span class="p">[</span><span class="n">pairs</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">]]</span> <span class="o">=</span> <span class="n">x2</span><span class="p">[</span><span class="n">j</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="n">x1</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">+</span> <span class="n">W_ub</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">z</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">,</span> <span class="s2">"right"</span><span class="p">])</span>
+
+    <span class="n">below</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Equation</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"below"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">])</span>
+    <span class="n">below</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">]</span><span class="o">.</span><span class="n">where</span><span class="p">[</span><span class="n">pairs</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">]]</span> <span class="o">=</span> <span class="n">y2</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="n">y1</span><span class="p">[</span><span class="n">j</span><span class="p">]</span> <span class="o">+</span> <span class="n">D</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">z</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">,</span> <span class="s2">"below"</span><span class="p">])</span>
+
+    <span class="n">above</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Equation</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"above"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">])</span>
+    <span class="n">above</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">]</span><span class="o">.</span><span class="n">where</span><span class="p">[</span><span class="n">pairs</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">]]</span> <span class="o">=</span> <span class="n">y2</span><span class="p">[</span><span class="n">j</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="n">y1</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">+</span> <span class="n">D</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">z</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">,</span> <span class="s2">"above"</span><span class="p">])</span>
+
+    <span class="n">model</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Model</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"packing_V3"</span><span class="p">,</span> <span class="n">equations</span><span class="o">=</span><span class="n">m</span><span class="o">.</span><span class="n">getEquations</span><span class="p">(),</span> <span class="n">problem</span><span class="o">=</span><span class="s2">"MIP"</span><span class="p">,</span> <span class="n">sense</span><span class="o">=</span><span class="s2">"min"</span><span class="p">,</span> <span class="n">objective</span><span class="o">=</span><span class="n">W</span><span class="p">)</span>
+    <span class="n">soln</span> <span class="o">=</span> <span class="n">box_solution</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">boxes</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">model</span><span class="p">,</span> <span class="n">soln</span><span class="p">,</span> <span class="n">W_ub</span>
+
+
+<span class="n">model</span><span class="p">,</span> <span class="n">soln</span><span class="p">,</span> <span class="n">W_ub</span> <span class="o">=</span> <span class="n">pack_boxes_V3</span><span class="p">(</span><span class="n">boxes</span><span class="p">,</span> <span class="n">D</span><span class="p">)</span>
+<span class="n">display</span><span class="p">(</span><span class="n">soln</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">6</span><span class="p">))</span>
+<span class="n">show_boxes</span><span class="p">(</span><span class="n">soln</span><span class="p">,</span> <span class="n">D</span><span class="p">,</span> <span class="n">W_ub</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>w</th>
+      <th>d</th>
+      <th>x1</th>
+      <th>x2</th>
+      <th>y1</th>
+      <th>y2</th>
+      <th>r</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>138</td>
+      <td>71</td>
+      <td>121.0</td>
+      <td>259.0</td>
+      <td>85.0</td>
+      <td>156.0</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>154</td>
+      <td>117</td>
+      <td>265.0</td>
+      <td>382.0</td>
+      <td>85.0</td>
+      <td>239.0</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>139</td>
+      <td>176</td>
+      <td>0.0</td>
+      <td>139.0</td>
+      <td>176.0</td>
+      <td>352.0</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>121</td>
+      <td>175</td>
+      <td>0.0</td>
+      <td>121.0</td>
+      <td>0.0</td>
+      <td>175.0</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>196</td>
+      <td>117</td>
+      <td>139.0</td>
+      <td>256.0</td>
+      <td>156.0</td>
+      <td>352.0</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>5</th>
+      <td>186</td>
+      <td>85</td>
+      <td>196.0</td>
+      <td>382.0</td>
+      <td>0.0</td>
+      <td>85.0</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>6</th>
+      <td>126</td>
+      <td>99</td>
+      <td>256.0</td>
+      <td>382.0</td>
+      <td>253.0</td>
+      <td>352.0</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>7</th>
+      <td>65</td>
+      <td>85</td>
+      <td>121.0</td>
+      <td>186.0</td>
+      <td>0.0</td>
+      <td>85.0</td>
+      <td>0</td>
+    </tr>
+  </tbody>
+</table>
+</div></div><div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Lower bound on shelf width = 369.875
+Upper bound on shelf width = 814
+Optimal shelf width = 382
+</pre></div>
+</div>
+<img alt="../../_images/c30c4ff1b6c4a58bc1b12f251ec4ddfa3cf7c73f6ac2bd1ab34320e31054f0c0.png" src="../../_images/c30c4ff1b6c4a58bc1b12f251ec4ddfa3cf7c73f6ac2bd1ab34320e31054f0c0.png" />
+</div>
+</div>
+</section>
+<section id="advanced-topic-symmetry-breaking">
+<h2>Advanced topic: Symmetry breaking<a class="headerlink" href="#advanced-topic-symmetry-breaking" title="Link to this heading">#</a></h2>
+<p>One of the issues in combinatorial problems is the challenge of symmetries. A symmetry is a situation where a change in solution configuration leaves the objective unchanged. Strip packing problems are especially susceptible to symmetries. Symmetries can significantly increase the effort needed to find and verify an optimal solution. In [1], Trespalacios and Grossmann introduced a modification to the strip packing problem to reduce the number of symmetries. We implement this new model formulation in GAMSPy in the following cell.</p>
+<p>[1] <em>Trespalacios, F., &amp; Grossmann, I. E. (2017). Symmetry breaking for generalized disjunctive programming formulation of the strip packing problem. Annals of Operations Research, 258(2), 747-759. DOI <a class="reference external" href="https://doi.org/10.1007/s10479-016-2112-9">10.1007/s10479-016-2112-9</a></em></p>
+<p>The vertical-separation terms of the disjunction additionally require the horizontal projections of the two boxes to overlap:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{bmatrix}
+x_{i, 2} \leq x_{j,1} \\
+\end{bmatrix}
+\vee
+\begin{bmatrix}
+x_{j, 2} \leq x_{i, 1} \\
+\end{bmatrix}
+ \vee
+\begin{bmatrix}
+y_{i, 2} \leq y_{j, 1} \\
+x_{i, 2} \geq x_{j, 1} \\
+x_{j, 2} \geq x_{i, 1} \\
+\end{bmatrix}
+\vee
+\begin{bmatrix}
+y_{j, 2} \leq y_{i, 1} \\
+x_{i, 2} \geq x_{j, 1} \\
+x_{j, 2} \geq x_{i, 1} \\
+\end{bmatrix}
+\qquad \forall i &lt; j
+\end{split}\]</div>
+<p>In the vertical-separation branches, the horizontal projections are allowed to overlap or touch at a boundary. The weak inequalities preserve valid packings with fractional dimensions; imposing a one-unit overlap would exclude some of them. Boundary ties can satisfy more than one branch, so this convention does not assign a unique branch to every packing.</p>
+<p>The two additional inequalities are shared by the “below” and “above” terms. Since exactly one direction is selected, <span class="math notranslate nohighlight">\(z_{i,j,\text{below}} + z_{i,j,\text{above}}\)</span> is 1 if one of these terms is selected and 0 otherwise. The big-M constraints</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{align*}
+x_{j,1} - x_{i,2} &amp; \leq W_{ub} (1 - z_{i,j,\text{below}} - z_{i,j,\text{above}}) &amp; \forall \, i &lt; j \\
+x_{i,1} - x_{j,2} &amp; \leq W_{ub} (1 - z_{i,j,\text{below}} - z_{i,j,\text{above}}) &amp; \forall \, i &lt; j
+\end{align*}
+\end{split}\]</div>
+<p>therefore enforce the overlap exactly in the vertical-separation terms, again with the valid big-M value <span class="math notranslate nohighlight">\(W_{ub}\)</span>.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">pack_boxes_V4</span><span class="p">(</span><span class="n">boxes</span><span class="p">,</span> <span class="n">D</span><span class="p">):</span>
+    <span class="n">W_ub</span> <span class="o">=</span> <span class="n">shelf_width_upper_bound</span><span class="p">(</span><span class="n">boxes</span><span class="p">,</span> <span class="n">D</span><span class="p">)</span>
+
+    <span class="n">m</span> <span class="o">=</span> <span class="n">box_model</span><span class="p">(</span><span class="n">boxes</span><span class="p">,</span> <span class="n">W_ub</span><span class="p">,</span> <span class="n">D</span><span class="p">)</span>
+    <span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">,</span> <span class="n">pairs</span> <span class="o">=</span> <span class="n">m</span><span class="p">[</span><span class="s2">"i"</span><span class="p">],</span> <span class="n">m</span><span class="p">[</span><span class="s2">"j"</span><span class="p">],</span> <span class="n">m</span><span class="p">[</span><span class="s2">"pairs"</span><span class="p">]</span>
+    <span class="n">W</span><span class="p">,</span> <span class="n">x1</span><span class="p">,</span> <span class="n">x2</span><span class="p">,</span> <span class="n">y1</span><span class="p">,</span> <span class="n">y2</span> <span class="o">=</span> <span class="n">m</span><span class="p">[</span><span class="s2">"shelf_width"</span><span class="p">],</span> <span class="n">m</span><span class="p">[</span><span class="s2">"x1"</span><span class="p">],</span> <span class="n">m</span><span class="p">[</span><span class="s2">"x2"</span><span class="p">],</span> <span class="n">m</span><span class="p">[</span><span class="s2">"y1"</span><span class="p">],</span> <span class="n">m</span><span class="p">[</span><span class="s2">"y2"</span><span class="p">]</span>
+
+    <span class="n">width</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Equation</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"width"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="n">i</span><span class="p">)</span>
+    <span class="n">width</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">x2</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="n">W</span>
+
+    <span class="n">height</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Equation</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"height"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="n">i</span><span class="p">)</span>
+    <span class="n">height</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">y2</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="n">D</span>
+
+    <span class="n">add_rotation</span><span class="p">(</span><span class="n">m</span><span class="p">)</span>
+
+    <span class="n">K</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Set</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"K"</span><span class="p">,</span> <span class="n">records</span><span class="o">=</span><span class="p">[</span><span class="s2">"left"</span><span class="p">,</span> <span class="s2">"right"</span><span class="p">,</span> <span class="s2">"below"</span><span class="p">,</span> <span class="s2">"above"</span><span class="p">],</span> <span class="n">description</span><span class="o">=</span><span class="s2">"separation directions"</span><span class="p">)</span>
+    <span class="n">z</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Variable</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"z"</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="s2">"binary"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">,</span> <span class="n">K</span><span class="p">])</span>
+
+    <span class="n">select</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Equation</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"select"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">])</span>
+    <span class="n">select</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">]</span><span class="o">.</span><span class="n">where</span><span class="p">[</span><span class="n">pairs</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">]]</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Sum</span><span class="p">(</span><span class="n">K</span><span class="p">,</span> <span class="n">z</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">,</span> <span class="n">K</span><span class="p">])</span> <span class="o">==</span> <span class="mi">1</span>
+
+    <span class="n">left</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Equation</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"left"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">])</span>
+    <span class="n">left</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">]</span><span class="o">.</span><span class="n">where</span><span class="p">[</span><span class="n">pairs</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">]]</span> <span class="o">=</span> <span class="n">x2</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="n">x1</span><span class="p">[</span><span class="n">j</span><span class="p">]</span> <span class="o">+</span> <span class="n">W_ub</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">z</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">,</span> <span class="s2">"left"</span><span class="p">])</span>
+
+    <span class="n">right</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Equation</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"right"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">])</span>
+    <span class="n">right</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">]</span><span class="o">.</span><span class="n">where</span><span class="p">[</span><span class="n">pairs</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">]]</span> <span class="o">=</span> <span class="n">x2</span><span class="p">[</span><span class="n">j</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="n">x1</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">+</span> <span class="n">W_ub</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">z</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">,</span> <span class="s2">"right"</span><span class="p">])</span>
+
+    <span class="n">below</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Equation</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"below"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">])</span>
+    <span class="n">below</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">]</span><span class="o">.</span><span class="n">where</span><span class="p">[</span><span class="n">pairs</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">]]</span> <span class="o">=</span> <span class="n">y2</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="n">y1</span><span class="p">[</span><span class="n">j</span><span class="p">]</span> <span class="o">+</span> <span class="n">D</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">z</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">,</span> <span class="s2">"below"</span><span class="p">])</span>
+
+    <span class="n">above</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Equation</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"above"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">])</span>
+    <span class="n">above</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">]</span><span class="o">.</span><span class="n">where</span><span class="p">[</span><span class="n">pairs</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">]]</span> <span class="o">=</span> <span class="n">y2</span><span class="p">[</span><span class="n">j</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="n">y1</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">+</span> <span class="n">D</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">z</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">,</span> <span class="s2">"above"</span><span class="p">])</span>
+
+    <span class="c1"># horizontal projections overlap if box i is below or above box j</span>
+    <span class="n">vertical</span> <span class="o">=</span> <span class="mi">1</span> <span class="o">-</span> <span class="n">z</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">,</span> <span class="s2">"below"</span><span class="p">]</span> <span class="o">-</span> <span class="n">z</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">,</span> <span class="s2">"above"</span><span class="p">]</span>
+
+    <span class="n">overlap_i</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Equation</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"overlap_i"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">])</span>
+    <span class="n">overlap_i</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">]</span><span class="o">.</span><span class="n">where</span><span class="p">[</span><span class="n">pairs</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">]]</span> <span class="o">=</span> <span class="n">x1</span><span class="p">[</span><span class="n">j</span><span class="p">]</span> <span class="o">-</span> <span class="n">x2</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="n">W_ub</span> <span class="o">*</span> <span class="n">vertical</span>
+
+    <span class="n">overlap_j</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Equation</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"overlap_j"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">])</span>
+    <span class="n">overlap_j</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">]</span><span class="o">.</span><span class="n">where</span><span class="p">[</span><span class="n">pairs</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">]]</span> <span class="o">=</span> <span class="n">x1</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">-</span> <span class="n">x2</span><span class="p">[</span><span class="n">j</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="n">W_ub</span> <span class="o">*</span> <span class="n">vertical</span>
+
+    <span class="n">model</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Model</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"packing_V4"</span><span class="p">,</span> <span class="n">equations</span><span class="o">=</span><span class="n">m</span><span class="o">.</span><span class="n">getEquations</span><span class="p">(),</span> <span class="n">problem</span><span class="o">=</span><span class="s2">"MIP"</span><span class="p">,</span> <span class="n">sense</span><span class="o">=</span><span class="s2">"min"</span><span class="p">,</span> <span class="n">objective</span><span class="o">=</span><span class="n">W</span><span class="p">)</span>
+    <span class="n">soln</span> <span class="o">=</span> <span class="n">box_solution</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">boxes</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">model</span><span class="p">,</span> <span class="n">soln</span><span class="p">,</span> <span class="n">W_ub</span>
+
+
+<span class="n">model</span><span class="p">,</span> <span class="n">soln</span><span class="p">,</span> <span class="n">W_ub</span> <span class="o">=</span> <span class="n">pack_boxes_V4</span><span class="p">(</span><span class="n">boxes</span><span class="p">,</span> <span class="n">D</span><span class="p">)</span>
+<span class="n">display</span><span class="p">(</span><span class="n">soln</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">6</span><span class="p">))</span>
+<span class="n">show_boxes</span><span class="p">(</span><span class="n">soln</span><span class="p">,</span> <span class="n">D</span><span class="p">,</span> <span class="n">W_ub</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>w</th>
+      <th>d</th>
+      <th>x1</th>
+      <th>x2</th>
+      <th>y1</th>
+      <th>y2</th>
+      <th>r</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>138</td>
+      <td>71</td>
+      <td>117.0</td>
+      <td>255.0</td>
+      <td>85.0</td>
+      <td>156.0</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>154</td>
+      <td>117</td>
+      <td>0.0</td>
+      <td>117.0</td>
+      <td>85.0</td>
+      <td>239.0</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>139</td>
+      <td>176</td>
+      <td>243.0</td>
+      <td>382.0</td>
+      <td>176.0</td>
+      <td>352.0</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>121</td>
+      <td>175</td>
+      <td>255.0</td>
+      <td>376.0</td>
+      <td>0.0</td>
+      <td>175.0</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>196</td>
+      <td>117</td>
+      <td>126.0</td>
+      <td>243.0</td>
+      <td>156.0</td>
+      <td>352.0</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>5</th>
+      <td>186</td>
+      <td>85</td>
+      <td>0.0</td>
+      <td>186.0</td>
+      <td>0.0</td>
+      <td>85.0</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>6</th>
+      <td>126</td>
+      <td>99</td>
+      <td>-0.0</td>
+      <td>126.0</td>
+      <td>239.0</td>
+      <td>338.0</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>7</th>
+      <td>65</td>
+      <td>85</td>
+      <td>186.0</td>
+      <td>251.0</td>
+      <td>0.0</td>
+      <td>85.0</td>
+      <td>0</td>
+    </tr>
+  </tbody>
+</table>
+</div></div><div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Lower bound on shelf width = 369.875
+Upper bound on shelf width = 814
+Optimal shelf width = 382
+</pre></div>
+</div>
+<img alt="../../_images/cd0cbed31a227a6653c9b0cbde474467210d1c5442daec6c4d152ed683342cb7.png" src="../../_images/cd0cbed31a227a6653c9b0cbde474467210d1c5442daec6c4d152ed683342cb7.png" />
+</div>
+</div>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./notebooks/03"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="08-cryptarithms.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Extra material: Cryptarithms puzzle</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="10-job-shop-scheduling.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Extra material: Job shop scheduling</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#preamble-install-gamspy-and-a-solver">Preamble: Install GAMSPy and a solver</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#problem-statement">Problem statement</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#lower-and-upper-bounds-on-shelf-width">Lower and upper bounds on shelf width</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#modeling-strategy">Modeling strategy</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#version-1-a-gamspy-model-to-line-up-the-boxes">Version 1: A GAMSPy model to line up the boxes</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#version-2-rotating-boxes">Version 2: Rotating boxes</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#version-3-placing-and-rotating-boxes-in-two-dimensions">Version 3: Placing and rotating boxes in two dimensions</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#advanced-topic-symmetry-breaking">Advanced topic: Symmetry breaking</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Adapted from the companion notebooks of the MO Book Group
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2022–2026.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

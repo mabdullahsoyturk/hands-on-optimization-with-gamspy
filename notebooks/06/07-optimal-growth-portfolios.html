@@ -1,0 +1,1326 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Extra material: Optimal growth portfolios with risk aversion &#8212; Hands-On Mathematical Optimization with GAMSPy</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="../../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=f281be69"></script>
+    <script src="../../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../../_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'notebooks/06/07-optimal-growth-portfolios';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="7. Accounting for uncertainty: Optimization meets reality" href="../07/07.00.html" />
+    <link rel="prev" title="Extra material: Luenberger’s investment wheel" href="06-investment-wheel.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../intro.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">Hands-On Mathematical Optimization with GAMSPy</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../../intro.html">
+                    Hands-On Mathematical Optimization with GAMSPy
+                </a>
+            </li>
+        </ul>
+        <ul class="current nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../01/01.00.html">1. Mathematical optimization</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../01/01-production-planning.html">1.1 A first production planning problem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../01/02-production-planning-basic.html">1.2 A basic GAMSPy model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../01/03-production-planning-advanced.html">1.3 A data-driven GAMSPy model</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../02/02.00.html">2. Linear optimization</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../02/01-bim.html">2.1 BIM production planning using linear optimization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../02/02-lad-regression.html">2.2 Least absolute deviation (LAD) regression</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../02/03-mad-portfolio-optimization.html">2.3 Mean absolute deviation (MAD) portfolio optimization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../02/04-bim-maxmin.html">2.4 BIM production for worst case</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../02/05-bim-fractional.html">2.5 BIM production variants</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../02/06-bim-dual.html">2.6 Dual of the BIM production problem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../02/07-bim-demand-forecast.html">2.7 BIM production using demand forecasts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../02/08-L1-regression-wine-quality.html">Extra material: Wine quality prediction with <span class="math notranslate nohighlight">\(L_1\)</span> regression</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../02/09-production-facility-worst-case.html">Extra material: Multi-product facility production</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../03/03.00.html">3. Mixed-integer linear optimization</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../03/01-bim-perturbed.html">3.1 BIM production with perturbed data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../03/02-shift-scheduling.html">3.2 Workforce shift scheduling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../03/03-recharging-electric-vehicle.html">3.3 Recharging strategy for an electric vehicle</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../03/04-simple-production-model-gdp.html">3.4 Production model using disjunctions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../03/05-machine-scheduling.html">3.5 Machine scheduling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../03/06-facility-location.html">3.6 Facility location problem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../03/07-bim-production-revisited.html">3.7 BIM production revisited</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../03/08-cryptarithms.html">Extra material: Cryptarithms puzzle</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../03/09-strip-packing.html">Extra material: Strip packing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../03/10-job-shop-scheduling.html">Extra material: Job shop scheduling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../03/11-maintenance-planning.html">Extra material: Maintenance planning</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../04/04.00.html">4. Network optimization</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../04/01-dinner-seat-allocation.html">4.1 Dinner seating arrangement</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../04/02-mincost-flow.html">4.2 Minimum-cost flow problem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../04/03-gasoline-distribution.html">4.3 Gasoline distribution</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../04/04-exam-room-scheduling.html">4.4 Exam room scheduling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../04/05-cryptocurrency-arbitrage.html">4.5 Cryptocurrency arbitrage search</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../04/06-power-network.html">Extra material: Energy dispatch problem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../04/07-forex-arbitrage.html">Extra material: Forex arbitrage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../04/08-traveling-salesman-problem.html">Extra material: Traveling salesman problem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../04/09-shortest-path-road-networks.html">Extra material: Shortest path problem in real life</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../05/05.00.html">5. Convex optimization</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../05/01-milk-pooling.html">5.1 Milk pooling and blending</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../05/02-ols-regression.html">5.2 Ordinary least squares (OLS) regression</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../05/03-markowitz-portfolio.html">5.3 Markowitz portfolio optimization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../05/04-svm-binary-classification.html">5.4 Support vector machines for binary classification</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../05/05-refinery-production.html">Extra material: Refinery production and shadow pricing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../05/06-cutting-stock.html">Extra material: Cutting stock</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="06.00.html">6. Conic optimization</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="01-economic-order-quantity.html">6.1 Economic order quantity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="02-kelly-criterion.html">6.2 The Kelly criterion</a></li>
+<li class="toctree-l2"><a class="reference internal" href="03-markowitz-portfolio-revisited.html">6.3 Markowitz portfolio optimization revisited</a></li>
+<li class="toctree-l2"><a class="reference internal" href="04-building-insulation.html">6.4 Optimal design of multilayered building insulation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="05-svm-conic.html">Extra material: Support vector machines with conic optimization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="06-investment-wheel.html">Extra material: Luenberger’s investment wheel</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">Extra material: Optimal growth portfolios with risk aversion</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../07/07.00.html">7. Accounting for uncertainty: Optimization meets reality</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../07/01-fleet-assignment.html">7.1 Fleet assignment problem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../07/02-bim-robustness-analysis.html">7.2 Robustness analysis of BIM production plan via simulations</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../08/08.00.html">8. Robust optimization: Single-stage problems</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../08/01-bim-robust-optimization.html">8.1 Robust BIM microchip production problem</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../09/09.00.html">9. Stochastic optimization: Single-stage problems</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../09/01-markowitz-portfolio-with-chance-constraint.html">9.1 Markowitz portfolio optimization with chance constraints</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../09/02-pop-up-shop.html">9.2 Pop-up shop</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../09/03-seafood-distribution-center.html">9.3 Stock optimization for seafood distribution center</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../09/04-economic-dispatch.html">9.4 Economic dispatch in renewable energy systems using chance constraints</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../10/10.00.html">10. Two-stage problems</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../10/01-aircraft-seat-allocation.html">10.1 Aircraft seat allocation problem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../10/02-two-stage-production-planning.html">10.2 Two-stage production planning using column-and-constraint generation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../10/03-opf-linear-decision-rule.html">10.3 Optimal power flow problem with recourse actions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../10/04-farmer-problem.html">Extra material: The farmer’s problem and its variants</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../10/05-opf-wind-curtailment.html">Extra material: Two-stage energy dispatch optimization with wind curtailment</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../appendix/appendix.html">Appendix: Working with GAMSPy</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../appendix/installing-gamspy-and-solvers.html">Solvers used in this book</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../appendix/gamspy-style-guide.html">GAMSPy style guide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../appendix/functional-programming-gamspy.html">Functional programming with GAMSPy</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../genindex.html">Index</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../../_sources/notebooks/06/07-optimal-growth-portfolios.ipynb" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Extra material: Optimal growth portfolios with risk aversion</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#financial-data">Financial data</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#portfolio-design-for-optimal-growth">Portfolio design for optimal growth</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#model">Model</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gamspy-implementation">GAMSPy implementation</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#effects-of-the-risk-aversion-parameter">Effects of the risk-aversion parameter</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#effects-of-the-equity-multiplier-parameter">Effects of the equity multiplier parameter</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#effect-of-risk-free-interest-rate">Effect of risk-free interest rate</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#extensions">Extensions</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#bibliographic-notes">Bibliographic notes</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="extra-material-optimal-growth-portfolios-with-risk-aversion">
+<span id="index-4"></span><span id="index-3"></span><span id="index-2"></span><span id="index-1"></span><span id="index-0"></span><h1>Extra material: Optimal growth portfolios with risk aversion<a class="headerlink" href="#extra-material-optimal-growth-portfolios-with-risk-aversion" title="Link to this heading">#</a></h1>
+<p>Among the reasons why Kelly was neglected by investors were high profile critiques by the most famous economist of the 20th Century, Paul Samuelson. Samuelson objected on several grounds, among them is a lack of risk aversion that results in large bets and risky short term behavior, and that Kelly’s result is applicable to only one of many utility functions that describe investor preferences. The controversy didn’t end there, however, as other academic economists, including Harry Markowitz, and practitioners found ways to adapt the Kelly criterion to investment funds.</p>
+<p>This notebook presents solutions to Kelly’s problem for optimal growth portfolios using exponential cones. A significant feature of this notebook is the inclusion of risk constraints recently proposed by Boyd and coworkers. These notes are based on recent papers such as Cajas (2021), Busseti, Ryu and Boyd (2016), Fu, Narasimhan, and Boyd (2017). Additional bibliographic notes are provided at the end of the notebook.</p>
+<p>GAMSPy has no exponential cone component. The exponential cone constraints are written with the exponential function they describe, and the models are solved as nonlinear optimization problems (<code class="docutils literal notranslate"><span class="pre">problem=&quot;NLP&quot;</span></code>) with the interior point solver IPOPT. The models are convex, so the locally optimal solutions found by IPOPT are globally optimal. We set the IPOPT option <code class="docutils literal notranslate"><span class="pre">bound_relax_factor</span></code> to zero so that the portfolio weights satisfy their bounds <span class="math notranslate nohighlight">\(w_n \geq 0\)</span> exactly.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+
+<span class="k">if</span> <span class="s2">"google.colab"</span> <span class="ow">in</span> <span class="n">sys</span><span class="o">.</span><span class="n">modules</span><span class="p">:</span>
+    <span class="o">%</span><span class="k">pip</span> install gamspy yfinance &gt;/dev/null 2&gt;/dev/null
+    <span class="o">!</span>gamspy<span class="w"> </span>install<span class="w"> </span>solver<span class="w"> </span>ipopt<span class="w"> </span>&gt;/dev/null<span class="w"> </span><span class="m">2</span>&gt;/dev/null
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">gamspy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">gp</span>
+
+<span class="n">SOLVER</span> <span class="o">=</span> <span class="s2">"ipopt"</span>
+<span class="n">SOLVER_OPTIONS</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"bound_relax_factor"</span><span class="p">:</span> <span class="mi">0</span><span class="p">}</span>  <span class="c1"># keep the bounds w &gt;= 0 exact</span>
+</pre></div>
+</div>
+</div>
+</div>
+<section id="financial-data">
+<h2>Financial data<a class="headerlink" href="#financial-data" title="Link to this heading">#</a></h2>
+<p>We begin by reading historical prices for a selected set of trading symbols using <a class="reference external" href="https://github.com/ranaroussi/yfinance">yfinance</a>.</p>
+<p>While it would be interesting to include an international selection of financial indices and assets, differences in trading and bank holidays would involve more elaborate coding. For that reason, the following cell has been restricted to indices and assets trading in U.S. markets.</p>
+<p>The four price indices in the data are idealized investment proxies. They provide price-index histories that exclude dividends, whereas adjusted stock prices include dividend adjustments. The indices are not directly tradable assets; an implementable investment would require suitable instruments and their own returns and costs.</p>
+<p>For the saved example we use 1 January 2023 through 31 December 2025; the download’s end date is exclusive. Set <code class="docutils literal notranslate"><span class="pre">USE_CURRENT_WINDOW</span></code> to <code class="docutils literal notranslate"><span class="pre">True</span></code> to use the most recent three years instead. These are in-sample portfolio calculations, not an out-of-sample performance test. Even for fixed dates, adjusted historical prices can change at the provider.</p>
+<p>We request <code class="docutils literal notranslate"><span class="pre">Adj</span> <span class="pre">Close</span></code> explicitly with <code class="docutils literal notranslate"><span class="pre">auto_adjust=False</span></code>, validate every requested series, and stop on missing or invalid prices rather than filling gaps or silently dropping dates. The price table remains in memory and its provenance is printed below. The normal route downloads prices from Yahoo Finance; to reproduce a recorded table, set <code class="docutils literal notranslate"><span class="pre">RECORDED_PRICE_FILE</span></code> to the path of a CSV with dates in its first column and one column per requested ticker. This route prints the SHA-256 of the exact input bytes and uses round-trip float parsing. Install <code class="docutils literal notranslate"><span class="pre">yfinance</span></code> locally with <code class="docutils literal notranslate"><span class="pre">%pip</span> <span class="pre">install</span> <span class="pre">yfinance</span></code> if needed; the Colab preamble installs it automatically.</p>
+<p>The saved outputs of this notebook come from a fresh download with <code class="docutils literal notranslate"><span class="pre">RECORDED_PRICE_FILE</span> <span class="pre">=</span> <span class="pre">None</span></code>; the input cell prints the retrieval time. Because adjusted prices can change at the provider, the computed weights can differ slightly from those of an earlier or later download, even for the same dates. The outputs of the original notebook were produced from a recorded table retrieved on 27 October 2026, which is not bundled with this notebook. Its exact-byte SHA-256 is</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>dde1d317bca300190a19b25adbd0ea745a6d61ea264e979a2b6abeed660e7570
+</pre></div>
+</div>
+<p>If you have that file, set <code class="docutils literal notranslate"><span class="pre">RECORDED_PRICE_FILE</span></code> to its path and compare this value with the CSV checksum printed by the input cell. A matching checksum identifies the recorded file.</p>
+<p>See <a class="reference internal" href="../appendix/installing-gamspy-and-solvers.html"><span class="std std-doc">Solvers used in this book</span></a> for installation, licensing and the available solvers.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">datetime</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">hashlib</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">yfinance</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">yf</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">validate_prices</span><span class="p">(</span><span class="n">prices</span><span class="p">,</span> <span class="n">tickers</span><span class="p">,</span> <span class="n">start</span><span class="p">,</span> <span class="n">end</span><span class="p">,</span> <span class="n">min_observations</span><span class="o">=</span><span class="mi">60</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Check the common price table before calculating returns; never fill gaps."""</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">tickers</span> <span class="ow">or</span> <span class="nb">len</span><span class="p">(</span><span class="n">tickers</span><span class="p">)</span> <span class="o">!=</span> <span class="nb">len</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">tickers</span><span class="p">)):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Request a nonempty list of distinct tickers."</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">prices</span><span class="p">,</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">)</span> <span class="ow">or</span> <span class="n">prices</span><span class="o">.</span><span class="n">empty</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"No prices returned. Check the dates, tickers and connection."</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">prices</span><span class="o">.</span><span class="n">columns</span><span class="o">.</span><span class="n">has_duplicates</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"The price table has duplicate ticker columns."</span><span class="p">)</span>
+    <span class="n">missing</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">tickers</span><span class="p">)</span> <span class="o">-</span> <span class="nb">set</span><span class="p">(</span><span class="n">prices</span><span class="o">.</span><span class="n">columns</span><span class="p">))</span>
+    <span class="k">if</span> <span class="n">missing</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Missing requested tickers: </span><span class="si">{</span><span class="n">missing</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">prices</span><span class="o">.</span><span class="n">index</span><span class="p">,</span> <span class="n">pd</span><span class="o">.</span><span class="n">DatetimeIndex</span><span class="p">)</span> <span class="ow">or</span> <span class="n">prices</span><span class="o">.</span><span class="n">index</span><span class="o">.</span><span class="n">hasnans</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Prices need valid trading dates as a DatetimeIndex."</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">prices</span><span class="o">.</span><span class="n">index</span><span class="o">.</span><span class="n">has_duplicates</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">prices</span><span class="o">.</span><span class="n">index</span><span class="o">.</span><span class="n">is_monotonic_increasing</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Trading dates must be unique and in increasing order."</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">prices</span><span class="o">.</span><span class="n">index</span><span class="o">.</span><span class="n">tz</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Use daily trading dates without a time zone."</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">Timestamp</span><span class="p">(</span><span class="n">start</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="n">prices</span><span class="o">.</span><span class="n">index</span><span class="o">.</span><span class="n">min</span><span class="p">()</span> <span class="o">&lt;=</span> <span class="n">prices</span><span class="o">.</span><span class="n">index</span><span class="o">.</span><span class="n">max</span><span class="p">()</span> <span class="o">&lt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">Timestamp</span><span class="p">(</span><span class="n">end</span><span class="p">)):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Prices fall outside the requested [start, end) window."</span><span class="p">)</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">prices</span><span class="p">)</span> <span class="o">&lt;</span> <span class="n">min_observations</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"Need at least </span><span class="si">{</span><span class="n">min_observations</span><span class="si">}</span><span class="s2"> price observations; received </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">prices</span><span class="p">)</span><span class="si">}</span><span class="s2">. Choose a longer window."</span>
+        <span class="p">)</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">prices</span> <span class="o">=</span> <span class="n">prices</span><span class="o">.</span><span class="n">loc</span><span class="p">[:,</span> <span class="n">tickers</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">float</span><span class="p">)</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+    <span class="k">except</span> <span class="p">(</span><span class="ne">TypeError</span><span class="p">,</span> <span class="ne">ValueError</span><span class="p">)</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Every requested price must be numeric."</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">exc</span>
+    <span class="n">invalid</span> <span class="o">=</span> <span class="o">~</span><span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">prices</span><span class="p">)</span> <span class="o">|</span> <span class="p">(</span><span class="n">prices</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">invalid</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()</span><span class="o">.</span><span class="n">any</span><span class="p">():</span>
+        <span class="n">counts</span> <span class="o">=</span> <span class="n">invalid</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
+        <span class="n">dates</span> <span class="o">=</span> <span class="n">prices</span><span class="o">.</span><span class="n">index</span><span class="p">[</span><span class="n">invalid</span><span class="o">.</span><span class="n">any</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)]</span><span class="o">.</span><span class="n">strftime</span><span class="p">(</span><span class="s2">"%Y-%m-</span><span class="si">%d</span><span class="s2">"</span><span class="p">)</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"Missing or invalid prices by ticker: "</span>
+            <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">counts</span><span class="p">[</span><span class="n">counts</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">to_dict</span><span class="p">()</span><span class="si">}</span><span class="s2">; "</span>
+            <span class="sa">f</span><span class="s2">"first affected dates: </span><span class="si">{</span><span class="n">dates</span><span class="p">[:</span><span class="mi">5</span><span class="p">]</span><span class="si">}</span><span class="s2">. No gaps were filled."</span>
+        <span class="p">)</span>
+    <span class="k">return</span> <span class="n">prices</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">download_prices</span><span class="p">(</span><span class="n">tickers</span><span class="p">,</span> <span class="n">start</span><span class="p">,</span> <span class="n">end</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Download adjusted closes into memory and validate the result."""</span>
+    <span class="n">raw</span> <span class="o">=</span> <span class="n">yf</span><span class="o">.</span><span class="n">download</span><span class="p">(</span>
+        <span class="n">tickers</span><span class="p">,</span>
+        <span class="n">start</span><span class="o">=</span><span class="n">start</span><span class="p">,</span>
+        <span class="n">end</span><span class="o">=</span><span class="n">end</span><span class="p">,</span>
+        <span class="n">progress</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+        <span class="n">auto_adjust</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+        <span class="n">keepna</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+        <span class="n">threads</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+        <span class="n">group_by</span><span class="o">=</span><span class="s2">"column"</span><span class="p">,</span>
+        <span class="n">multi_level_index</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="k">if</span> <span class="n">raw</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">raw</span><span class="o">.</span><span class="n">empty</span> <span class="ow">or</span> <span class="s2">"Adj Close"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">raw</span><span class="o">.</span><span class="n">columns</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"No adjusted closing prices returned. Check the connection, dates and tickers, then retry."</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">validate_prices</span><span class="p">(</span><span class="n">raw</span><span class="p">[</span><span class="s2">"Adj Close"</span><span class="p">],</span> <span class="n">tickers</span><span class="p">,</span> <span class="n">start</span><span class="p">,</span> <span class="n">end</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># symbols as used by Yahoo Finance</span>
+<span class="n">symbols</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="c1"># selected indices</span>
+    <span class="s2">"^GSPC"</span><span class="p">:</span> <span class="s2">"S&amp;P 500"</span><span class="p">,</span>
+    <span class="s2">"^IXIC"</span><span class="p">:</span> <span class="s2">"Nasdaq"</span><span class="p">,</span>
+    <span class="s2">"^DJI"</span><span class="p">:</span> <span class="s2">"Dow Jones Industrial"</span><span class="p">,</span>
+    <span class="s2">"^RUT"</span><span class="p">:</span> <span class="s2">"Russell 2000"</span><span class="p">,</span>
+    <span class="c1"># selected stocks</span>
+    <span class="s2">"AXP"</span><span class="p">:</span> <span class="s2">"American Express"</span><span class="p">,</span>
+    <span class="s2">"AMGN"</span><span class="p">:</span> <span class="s2">"Amgen"</span><span class="p">,</span>
+    <span class="s2">"AAPL"</span><span class="p">:</span> <span class="s2">"Apple"</span><span class="p">,</span>
+    <span class="s2">"BA"</span><span class="p">:</span> <span class="s2">"Boeing"</span><span class="p">,</span>
+    <span class="s2">"CAT"</span><span class="p">:</span> <span class="s2">"Caterpillar"</span><span class="p">,</span>
+    <span class="s2">"CVX"</span><span class="p">:</span> <span class="s2">"Chevron"</span><span class="p">,</span>
+    <span class="s2">"JPM"</span><span class="p">:</span> <span class="s2">"JPMorgan Chase"</span><span class="p">,</span>
+    <span class="s2">"MCD"</span><span class="p">:</span> <span class="s2">"McDonald's"</span><span class="p">,</span>
+    <span class="s2">"MMM"</span><span class="p">:</span> <span class="s2">"3M"</span><span class="p">,</span>
+    <span class="s2">"MSFT"</span><span class="p">:</span> <span class="s2">"Microsoft"</span><span class="p">,</span>
+    <span class="s2">"PG"</span><span class="p">:</span> <span class="s2">"Procter &amp; Gamble"</span><span class="p">,</span>
+    <span class="s2">"XOM"</span><span class="p">:</span> <span class="s2">"ExxonMobil"</span><span class="p">,</span>
+<span class="p">}</span>
+
+<span class="n">USE_CURRENT_WINDOW</span> <span class="o">=</span> <span class="kc">False</span>
+<span class="n">start</span><span class="p">,</span> <span class="n">end</span> <span class="o">=</span> <span class="n">datetime</span><span class="o">.</span><span class="n">date</span><span class="p">(</span><span class="mi">2023</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="n">datetime</span><span class="o">.</span><span class="n">date</span><span class="p">(</span><span class="mi">2026</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+<span class="k">if</span> <span class="n">USE_CURRENT_WINDOW</span><span class="p">:</span>
+    <span class="n">end</span> <span class="o">=</span> <span class="n">datetime</span><span class="o">.</span><span class="n">date</span><span class="o">.</span><span class="n">today</span><span class="p">()</span>
+    <span class="n">start</span> <span class="o">=</span> <span class="n">end</span> <span class="o">-</span> <span class="n">datetime</span><span class="o">.</span><span class="n">timedelta</span><span class="p">(</span><span class="n">days</span><span class="o">=</span><span class="mi">3</span> <span class="o">*</span> <span class="mi">365</span><span class="p">)</span>
+
+<span class="c1"># Leave as None for a fresh download, or supply a recorded price CSV.</span>
+<span class="n">RECORDED_PRICE_FILE</span> <span class="o">=</span> <span class="kc">None</span>
+<span class="k">if</span> <span class="n">RECORDED_PRICE_FILE</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="n">S</span> <span class="o">=</span> <span class="n">download_prices</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="n">symbols</span><span class="p">),</span> <span class="n">start</span><span class="p">,</span> <span class="n">end</span><span class="p">)</span>
+    <span class="n">retrieved_at</span> <span class="o">=</span> <span class="n">datetime</span><span class="o">.</span><span class="n">datetime</span><span class="o">.</span><span class="n">now</span><span class="p">(</span><span class="n">datetime</span><span class="o">.</span><span class="n">timezone</span><span class="o">.</span><span class="n">utc</span><span class="p">)</span><span class="o">.</span><span class="n">isoformat</span><span class="p">(</span><span class="n">timespec</span><span class="o">=</span><span class="s2">"seconds"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Yahoo Finance via yfinance </span><span class="si">{</span><span class="n">yf</span><span class="o">.</span><span class="n">__version__</span><span class="si">}</span><span class="s2">; retrieved </span><span class="si">{</span><span class="n">retrieved_at</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="n">price_file</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">RECORDED_PRICE_FILE</span><span class="p">)</span>
+    <span class="n">S</span> <span class="o">=</span> <span class="n">validate_prices</span><span class="p">(</span>
+        <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">price_file</span><span class="p">,</span> <span class="n">index_col</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">parse_dates</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">float_precision</span><span class="o">=</span><span class="s2">"round_trip"</span><span class="p">),</span> <span class="nb">list</span><span class="p">(</span><span class="n">symbols</span><span class="p">),</span> <span class="n">start</span><span class="p">,</span> <span class="n">end</span>
+    <span class="p">)</span>
+    <span class="n">retrieved_at</span> <span class="o">=</span> <span class="kc">None</span>  <span class="c1"># A CSV does not itself record when prices were downloaded.</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Recorded adjusted-close CSV: </span><span class="si">{</span><span class="n">price_file</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">; no new download"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"CSV SHA-256: </span><span class="si">{</span><span class="n">hashlib</span><span class="o">.</span><span class="n">sha256</span><span class="p">(</span><span class="n">price_file</span><span class="o">.</span><span class="n">read_bytes</span><span class="p">())</span><span class="o">.</span><span class="n">hexdigest</span><span class="p">()</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Requested window: </span><span class="si">{</span><span class="n">start</span><span class="si">}</span><span class="s2"> &lt;= date &lt; </span><span class="si">{</span><span class="n">end</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Returned window: </span><span class="si">{</span><span class="n">S</span><span class="o">.</span><span class="n">index</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">date</span><span class="p">()</span><span class="si">}</span><span class="s2"> to </span><span class="si">{</span><span class="n">S</span><span class="o">.</span><span class="n">index</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">date</span><span class="p">()</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Series (</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">S</span><span class="o">.</span><span class="n">columns</span><span class="p">)</span><span class="si">}</span><span class="s2">): </span><span class="si">{</span><span class="s1">', '</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">S</span><span class="o">.</span><span class="n">columns</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Price field: Adj Close; auto_adjust=False; no missing prices filled or removed"</span><span class="p">)</span>
+
+<span class="c1"># The first date has no preceding observation; all subsequent gross returns are retained.</span>
+<span class="n">R</span> <span class="o">=</span> <span class="p">(</span><span class="n">S</span> <span class="o">/</span> <span class="n">S</span><span class="o">.</span><span class="n">shift</span><span class="p">(</span><span class="mi">1</span><span class="p">))</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="mi">1</span><span class="p">:]</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Observations: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">S</span><span class="p">)</span><span class="si">}</span><span class="s2"> prices and </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">R</span><span class="p">)</span><span class="si">}</span><span class="s2"> gross returns per series"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Yahoo Finance via yfinance 1.7.0; retrieved 2026-12-03T07:07:33+00:00
+Requested window: 2023-01-01 &lt;= date &lt; 2026-01-01
+Returned window: 2023-01-03 to 2025-12-31
+Series (16): ^GSPC, ^IXIC, ^DJI, ^RUT, AXP, AMGN, AAPL, BA, CAT, CVX, JPM, MCD, MMM, MSFT, PG, XOM
+Price field: Adj Close; auto_adjust=False; no missing prices filled or removed
+Observations: 752 prices and 751 gross returns per series
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mi">6</span><span class="p">),</span> <span class="n">sharex</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">asset_colors</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">get_cmap</span><span class="p">(</span><span class="s2">"tab20"</span><span class="p">)</span><span class="o">.</span><span class="n">colors</span><span class="p">[:</span> <span class="nb">len</span><span class="p">(</span><span class="n">S</span><span class="o">.</span><span class="n">columns</span><span class="p">)]</span>
+<span class="n">S</span><span class="o">.</span><span class="n">divide</span><span class="p">(</span><span class="n">S</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">/</span> <span class="mi">100</span><span class="p">)</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">grid</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="s2">"Normalized Prices"</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">asset_colors</span><span class="p">)</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">loc</span><span class="o">=</span><span class="s2">"center left"</span><span class="p">,</span> <span class="n">bbox_to_anchor</span><span class="o">=</span><span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">),</span> <span class="n">prop</span><span class="o">=</span><span class="p">{</span><span class="s2">"size"</span><span class="p">:</span> <span class="mi">8</span><span class="p">})</span>
+<span class="n">R</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">grid</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="s2">"Gross Returns"</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">asset_colors</span><span class="p">)</span><span class="o">.</span><span class="n">legend</span><span class="p">([])</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../../_images/0678f287db7d78fe2b73a9bc43787f9d0bfc02716b869f859284405a13e0eb25.png" src="../../_images/0678f287db7d78fe2b73a9bc43787f9d0bfc02716b869f859284405a13e0eb25.png" />
+</div>
+</div>
+</section>
+<section id="portfolio-design-for-optimal-growth">
+<h2>Portfolio design for optimal growth<a class="headerlink" href="#portfolio-design-for-optimal-growth" title="Link to this heading">#</a></h2>
+<section id="model">
+<h3>Model<a class="headerlink" href="#model" title="Link to this heading">#</a></h3>
+<p>Here we are examining a set <span class="math notranslate nohighlight">\(N\)</span> of financial assets trading in efficient markets. The historical record consists of a matrix <span class="math notranslate nohighlight">\(R \in \mathbb{R}^{T\times N}\)</span> of gross returns where <span class="math notranslate nohighlight">\(T\)</span> is the number of observations.</p>
+<p>The weights <span class="math notranslate nohighlight">\(w_n \geq 0\)</span> for <span class="math notranslate nohighlight">\(n\in N\)</span> denote the fraction of the portfolio invested in asset <span class="math notranslate nohighlight">\(n\)</span>. Any portion of the portfolio not invested in traded assets is assumed to have a gross risk-free return <span class="math notranslate nohighlight">\(R_f = 1 + r_f\)</span>, where <span class="math notranslate nohighlight">\(r_f\)</span> is the return on a risk-free asset.</p>
+<p>Assuming the gross returns are independent and identically distributed random variables, and the historical data set is representative of future returns, the investment model becomes</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{align}
+\max_{w_n \geq 0}\quad &amp; \frac{1}{T} \sum_{t\in T} \log(R_t) \\
+\text{s.t.}\quad \\
+&amp; R_t = R_f + \sum_{n\in N} w_n (R_{t, n} - R_f) &amp; \forall t\in T\\
+\end{align}
+\end{split}\]</div>
+<p>Note this formulation allows the sum of weights <span class="math notranslate nohighlight">\(\sum_{n\in N} w_n\)</span> to be greater than one. In that case the investor would be investing more than the value of the portfolio in traded assets. In other words the investor would be creating a leveraged portfolio by borrowing money at a rate <span class="math notranslate nohighlight">\(R_f\)</span>. To incorporate a constraint on the degree of leveraging, we introduce a constraint</p>
+<div class="math notranslate nohighlight">
+\[\sum_{n\in N} w_n \leq E_M\]</div>
+<p>where <span class="math notranslate nohighlight">\(E_M\)</span> is the “equity multiplier.” A value <span class="math notranslate nohighlight">\(E_M \leq 1\)</span> restricts the total investment to be less than or equal to the equity available to the investor. A value <span class="math notranslate nohighlight">\(E_M &gt; 1\)</span> allows the investor to leverage the available equity by borrowing money at a gross rate <span class="math notranslate nohighlight">\(R_f = 1 + r_f\)</span>.</p>
+<p>Using techniques demonstrated in other examples, this model can be reformulated with exponential cones.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{align}
+\max_{w_n}\quad &amp; \frac{1}{T} \sum_{t\in T} q_t \\
+\text{s.t.}\quad
+&amp; (R_f + \sum_{n\in N}w_n (R_{t,n} - R_f), 1, q_t) \in K_{exp} &amp; \forall t \in T \\
+&amp; \sum_{n\in N} w_n \leq E_M \\
+&amp; w_n \geq 0  &amp; \forall n\in N \\
+\end{align}
+\end{split}\]</div>
+<p>For the risk-constrained case, we consider a constraint</p>
+<div class="math notranslate nohighlight">
+\[\mathbb{E}[R^{-\lambda}] \leq R_f^{-\lambda}\]</div>
+<p>where <span class="math notranslate nohighlight">\(\lambda\)</span> is a risk aversion parameter. Assuming the historical returns are equiprobable</p>
+<div class="math notranslate nohighlight">
+\[\frac{1}{T} \sum_{t\in T} R_t^{-\lambda} \leq R_f^{-\lambda}\]</div>
+<p>The risk constraint is satisfied for any <span class="math notranslate nohighlight">\(w_n\)</span> if the risk aversion parameter <span class="math notranslate nohighlight">\(\lambda=0\)</span>. For any value <span class="math notranslate nohighlight">\(\lambda &gt; 0\)</span> the risk constraint has a feasible solution <span class="math notranslate nohighlight">\(w_n=0\)</span> for all <span class="math notranslate nohighlight">\(n \in N\)</span>. Recasting as a sum of exponentials,</p>
+<div class="math notranslate nohighlight">
+\[\frac{1}{T} \sum_{t\in T} e^{- \lambda\log(R_t)} \leq R_f^{-\lambda}\]</div>
+<p>Using the <span class="math notranslate nohighlight">\(q_t \leq \log(R_t)\)</span> as used in the examples above, and <span class="math notranslate nohighlight">\(u_t \geq e^{- \lambda q_t}\)</span>, we obtain the risk-constrained model for optimal log growth.</p>
+<p>Given a risk-free rate of return <span class="math notranslate nohighlight">\(R_f\)</span>, a maximum equity multiplier <span class="math notranslate nohighlight">\(E_M\)</span>, and value <span class="math notranslate nohighlight">\(\lambda \geq 0\)</span> for the risk aversion, the risk-constrained Kelly portfolio is given by the solution to</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{align}
+\max_{w_n, q_t, u_t}\quad &amp; \frac{1}{T} \sum_{t\in T} q_t \\
+\text{s.t.}\quad
+&amp; \frac{1}{T} \sum_{t\in T} u_t \leq R_f^{-\lambda} \\
+&amp; (u_t, 1, -\lambda q_t) \in K_{exp} &amp; \forall t\in T \\
+&amp; (R_f + \sum_{n\in N}w_n (R_{t,n} - R_f), 1, q_t) \in K_{exp} &amp; \forall t \in T \\
+&amp; \sum_{n\in N} w_n \leq E_M \\
+&amp; w_n \geq 0 &amp; \forall n \in N \\
+\end{align}
+\end{split}\]</div>
+<p>The following cells demonstrate an implementation of the model with GAMSPy and the IPOPT solver. Each exponential cone constraint <span class="math notranslate nohighlight">\((r, 1, y) \in K_{exp}\)</span> is written as <span class="math notranslate nohighlight">\(\exp(y) \leq r\)</span>, an inequality between smooth functions that is defined for every value of the variables. At the starting point <span class="math notranslate nohighlight">\(w_n = q_t = 0\)</span>, <span class="math notranslate nohighlight">\(u_t = 1\)</span>, all constraints are satisfied.</p>
+</section>
+<section id="gamspy-implementation">
+<h3>GAMSPy implementation<a class="headerlink" href="#gamspy-implementation" title="Link to this heading">#</a></h3>
+<p>The GAMSPy implementation for the risk-constrained Kelly portfolio accepts three parameters, the risk-free gross returns <span class="math notranslate nohighlight">\(R_f\)</span>, the maximum equity multiplier, and the risk-aversion parameter. They are stored as scalar parameters in the model’s container, together with the set <code class="docutils literal notranslate"><span class="pre">T</span></code> of observations, the set <code class="docutils literal notranslate"><span class="pre">N</span></code> of assets, and the parameter <code class="docutils literal notranslate"><span class="pre">R</span></code> of historical gross returns. The function returns the solved model; the parameters and the optimal weights can be retrieved from <code class="docutils literal notranslate"><span class="pre">model.container</span></code>, and the optimal expected log return is <code class="docutils literal notranslate"><span class="pre">model.objective_value</span></code>.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">kelly_portfolio</span><span class="p">(</span><span class="n">R</span><span class="p">,</span> <span class="n">Rf</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">EM</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">lambd</span><span class="o">=</span><span class="mi">0</span><span class="p">):</span>
+    <span class="n">m</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Container</span><span class="p">()</span>
+
+    <span class="c1"># sets and parameters</span>
+    <span class="n">T</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Set</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"T"</span><span class="p">,</span> <span class="n">records</span><span class="o">=</span><span class="n">R</span><span class="o">.</span><span class="n">index</span><span class="o">.</span><span class="n">strftime</span><span class="p">(</span><span class="s2">"%Y-%m-</span><span class="si">%d</span><span class="s2">"</span><span class="p">),</span> <span class="n">description</span><span class="o">=</span><span class="s2">"observations"</span><span class="p">)</span>
+    <span class="n">N</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Set</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"N"</span><span class="p">,</span> <span class="n">records</span><span class="o">=</span><span class="n">R</span><span class="o">.</span><span class="n">columns</span><span class="p">,</span> <span class="n">description</span><span class="o">=</span><span class="s2">"assets"</span><span class="p">)</span>
+    <span class="n">R_tn</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Parameter</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"R"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="p">[</span><span class="n">T</span><span class="p">,</span> <span class="n">N</span><span class="p">],</span> <span class="n">records</span><span class="o">=</span><span class="n">R</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">())</span>
+    <span class="n">Rf</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Parameter</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"Rf"</span><span class="p">,</span> <span class="n">records</span><span class="o">=</span><span class="n">Rf</span><span class="p">)</span>
+    <span class="n">EM</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Parameter</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"EM"</span><span class="p">,</span> <span class="n">records</span><span class="o">=</span><span class="n">EM</span><span class="p">)</span>
+    <span class="n">lambd</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Parameter</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"lambd"</span><span class="p">,</span> <span class="n">records</span><span class="o">=</span><span class="n">lambd</span><span class="p">)</span>
+
+    <span class="c1"># decision variables</span>
+    <span class="n">q</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Variable</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"q"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="n">T</span><span class="p">)</span>
+    <span class="n">w</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Variable</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"w"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="n">N</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="s2">"positive"</span><span class="p">)</span>
+
+    <span class="c1"># conic constraints on return</span>
+    <span class="n">R_t</span> <span class="o">=</span> <span class="n">Rf</span> <span class="o">+</span> <span class="n">gp</span><span class="o">.</span><span class="n">Sum</span><span class="p">(</span><span class="n">N</span><span class="p">,</span> <span class="n">w</span><span class="p">[</span><span class="n">N</span><span class="p">]</span> <span class="o">*</span> <span class="p">(</span><span class="n">R_tn</span><span class="p">[</span><span class="n">T</span><span class="p">,</span> <span class="n">N</span><span class="p">]</span> <span class="o">-</span> <span class="n">Rf</span><span class="p">))</span>
+    <span class="n">c</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Equation</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"c"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="n">T</span><span class="p">)</span>
+    <span class="n">c</span><span class="p">[</span><span class="n">T</span><span class="p">]</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">math</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">q</span><span class="p">[</span><span class="n">T</span><span class="p">])</span> <span class="o">&lt;=</span> <span class="n">R_t</span>
+
+    <span class="c1"># risk constraints</span>
+    <span class="n">u</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Variable</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"u"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="n">T</span><span class="p">)</span>
+    <span class="n">u</span><span class="o">.</span><span class="n">l</span><span class="p">[</span><span class="n">T</span><span class="p">]</span> <span class="o">=</span> <span class="mi">1</span>
+    <span class="n">u_sum</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Equation</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"u_sum"</span><span class="p">,</span> <span class="n">definition</span><span class="o">=</span><span class="n">gp</span><span class="o">.</span><span class="n">Sum</span><span class="p">(</span><span class="n">T</span><span class="p">,</span> <span class="n">u</span><span class="p">[</span><span class="n">T</span><span class="p">])</span> <span class="o">/</span> <span class="n">gp</span><span class="o">.</span><span class="n">Card</span><span class="p">(</span><span class="n">T</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="n">Rf</span> <span class="o">**</span> <span class="p">(</span><span class="o">-</span><span class="n">lambd</span><span class="p">))</span>
+    <span class="n">risk</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Equation</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"risk"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="n">T</span><span class="p">)</span>
+    <span class="n">risk</span><span class="p">[</span><span class="n">T</span><span class="p">]</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">math</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="n">lambd</span> <span class="o">*</span> <span class="n">q</span><span class="p">[</span><span class="n">T</span><span class="p">])</span> <span class="o">&lt;=</span> <span class="n">u</span><span class="p">[</span><span class="n">T</span><span class="p">]</span>
+
+    <span class="c1"># equity multiplier constraint</span>
+    <span class="n">w_sum</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Equation</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"w_sum"</span><span class="p">,</span> <span class="n">definition</span><span class="o">=</span><span class="n">gp</span><span class="o">.</span><span class="n">Sum</span><span class="p">(</span><span class="n">N</span><span class="p">,</span> <span class="n">w</span><span class="p">[</span><span class="n">N</span><span class="p">])</span> <span class="o">&lt;=</span> <span class="n">EM</span><span class="p">)</span>
+
+    <span class="c1"># objective</span>
+    <span class="n">model</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Model</span><span class="p">(</span>
+        <span class="n">m</span><span class="p">,</span>
+        <span class="s2">"kelly_portfolio"</span><span class="p">,</span>
+        <span class="n">equations</span><span class="o">=</span><span class="p">[</span><span class="n">c</span><span class="p">,</span> <span class="n">u_sum</span><span class="p">,</span> <span class="n">risk</span><span class="p">,</span> <span class="n">w_sum</span><span class="p">],</span>
+        <span class="n">problem</span><span class="o">=</span><span class="s2">"NLP"</span><span class="p">,</span>
+        <span class="n">sense</span><span class="o">=</span><span class="s2">"max"</span><span class="p">,</span>
+        <span class="n">objective</span><span class="o">=</span><span class="n">gp</span><span class="o">.</span><span class="n">Sum</span><span class="p">(</span><span class="n">T</span><span class="p">,</span> <span class="n">q</span><span class="p">[</span><span class="n">T</span><span class="p">])</span> <span class="o">/</span> <span class="n">gp</span><span class="o">.</span><span class="n">Card</span><span class="p">(</span><span class="n">T</span><span class="p">),</span>
+    <span class="p">)</span>
+    <span class="n">model</span><span class="o">.</span><span class="n">solve</span><span class="p">(</span><span class="n">solver</span><span class="o">=</span><span class="n">SOLVER</span><span class="p">,</span> <span class="n">solver_options</span><span class="o">=</span><span class="n">SOLVER_OPTIONS</span><span class="p">)</span>
+    <span class="k">assert</span> <span class="n">model</span><span class="o">.</span><span class="n">status</span> <span class="ow">in</span> <span class="p">[</span><span class="n">gp</span><span class="o">.</span><span class="n">ModelStatus</span><span class="o">.</span><span class="n">OptimalGlobal</span><span class="p">,</span> <span class="n">gp</span><span class="o">.</span><span class="n">ModelStatus</span><span class="o">.</span><span class="n">OptimalLocal</span><span class="p">]</span>
+
+    <span class="k">return</span> <span class="n">model</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">kelly_report</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">prices</span><span class="p">,</span> <span class="n">labels</span><span class="p">):</span>
+    <span class="n">Rf</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">container</span><span class="p">[</span><span class="s2">"Rf"</span><span class="p">]</span><span class="o">.</span><span class="n">toValue</span><span class="p">()</span>
+    <span class="n">EM</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">container</span><span class="p">[</span><span class="s2">"EM"</span><span class="p">]</span><span class="o">.</span><span class="n">toValue</span><span class="p">()</span>
+    <span class="n">lambd</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">container</span><span class="p">[</span><span class="s2">"lambd"</span><span class="p">]</span><span class="o">.</span><span class="n">toValue</span><span class="p">()</span>
+    <span class="n">w</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">container</span><span class="p">[</span><span class="s2">"w"</span><span class="p">]</span><span class="o">.</span><span class="n">toDense</span><span class="p">(),</span> <span class="n">index</span><span class="o">=</span><span class="n">model</span><span class="o">.</span><span class="n">container</span><span class="p">[</span><span class="s2">"N"</span><span class="p">]</span><span class="o">.</span><span class="n">toList</span><span class="p">())</span>
+    <span class="n">N</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">w</span><span class="o">.</span><span class="n">index</span><span class="p">)</span>
+    <span class="n">prices</span> <span class="o">=</span> <span class="n">prices</span><span class="o">.</span><span class="n">loc</span><span class="p">[:,</span> <span class="n">N</span><span class="p">]</span>
+    <span class="n">asset_colors</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">get_cmap</span><span class="p">(</span><span class="s2">"tab20"</span><span class="p">)</span><span class="o">.</span><span class="n">colors</span><span class="p">[:</span> <span class="nb">len</span><span class="p">(</span><span class="n">N</span><span class="p">)]</span>
+    <span class="n">s</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"""</span>
+<span class="s2">Risk Free Return = </span><span class="si">{</span><span class="mi">100</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="mi">252</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">Rf</span><span class="p">))</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="si">:</span><span class="s2">0.2f</span><span class="si">}</span><span class="s2"> %</span>
+<span class="s2">Equity Multiplier Limit = </span><span class="si">{</span><span class="n">EM</span><span class="si">:</span><span class="s2">0.5f</span><span class="si">}</span>
+<span class="s2">Risk Aversion = </span><span class="si">{</span><span class="n">lambd</span><span class="si">:</span><span class="s2">0.5f</span><span class="si">}</span>
+
+<span class="s2">Portfolio</span>
+<span class="s2">"""</span>
+    <span class="n">s</span> <span class="o">+=</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="o">.</span><span class="n">join</span><span class="p">([</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">n</span><span class="si">:</span><span class="s2">8s</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">labels</span><span class="p">[</span><span class="n">n</span><span class="p">]</span><span class="si">:</span><span class="s2">20s</span><span class="si">}</span><span class="s2">  </span><span class="si">{</span><span class="mi">100</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">w</span><span class="p">[</span><span class="n">n</span><span class="p">]</span><span class="si">:</span><span class="s2">7.2f</span><span class="si">}</span><span class="s2"> %"</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">N</span><span class="p">])</span>
+    <span class="n">s</span> <span class="o">+=</span> <span class="sa">f</span><span class="s2">"""</span>
+<span class="si">{</span><span class="s2">""</span><span class="si">:</span><span class="s2">8s</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="s2">"Risk Free"</span><span class="si">:</span><span class="s2">20s</span><span class="si">}</span><span class="s2">  </span><span class="si">{</span><span class="mi">100</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="mi">1</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">w</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span><span class="si">:</span><span class="s2">7.2f</span><span class="si">}</span><span class="s2"> %</span>
+
+<span class="s2">Annualized return = </span><span class="si">{</span><span class="mi">100</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="mi">252</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">model</span><span class="o">.</span><span class="n">objective_value</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="si">:</span><span class="s2">0.2f</span><span class="si">}</span><span class="s2"> %</span>
+<span class="s2">"""</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">s</span><span class="p">)</span>
+
+    <span class="c1"># gross returns of the portfolio</span>
+    <span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">Rf</span> <span class="o">+</span> <span class="p">(</span><span class="n">R</span><span class="p">[</span><span class="n">N</span><span class="p">]</span> <span class="o">-</span> <span class="n">Rf</span><span class="p">)</span> <span class="o">@</span> <span class="n">w</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">"Kelly Portfolio"</span><span class="p">])</span>
+
+    <span class="n">_</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mi">8</span><span class="p">))</span>
+    <span class="n">prices</span><span class="o">.</span><span class="n">divide</span><span class="p">(</span><span class="n">prices</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">/</span> <span class="mi">100</span><span class="p">)</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span>
+        <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">,</span> <span class="n">logy</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">grid</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="s2">"Normalized Prices"</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.6</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">1.4</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">asset_colors</span>
+    <span class="p">)</span>
+    <span class="n">df</span><span class="o">.</span><span class="n">cumprod</span><span class="p">()</span><span class="o">.</span><span class="n">multiply</span><span class="p">(</span><span class="mi">100</span><span class="p">)</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">grid</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"black"</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">([</span><span class="n">labels</span><span class="p">[</span><span class="n">n</span><span class="p">]</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">N</span><span class="p">]</span> <span class="o">+</span> <span class="p">[</span><span class="s2">"Kelly Portfolio"</span><span class="p">],</span> <span class="n">bbox_to_anchor</span><span class="o">=</span><span class="p">(</span><span class="mf">1.05</span><span class="p">,</span> <span class="mf">1.05</span><span class="p">))</span>
+
+    <span class="n">d</span> <span class="o">=</span> <span class="n">prices</span><span class="o">.</span><span class="n">index</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
+
+    <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">N</span><span class="p">:</span>
+        <span class="n">y</span> <span class="o">=</span> <span class="mi">100</span> <span class="o">*</span> <span class="n">prices</span><span class="p">[</span><span class="n">n</span><span class="p">]</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">/</span> <span class="n">prices</span><span class="p">[</span><span class="n">n</span><span class="p">]</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">n</span><span class="si">:</span><span class="s2">5</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="mi">100</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">prices</span><span class="p">[</span><span class="n">n</span><span class="p">]</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">prices</span><span class="p">[</span><span class="n">n</span><span class="p">]</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">:</span><span class="s2">8.6f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span>
+
+
+<span class="c1"># parameter values</span>
+<span class="n">Rf</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="mf">1.0</span><span class="p">)</span> <span class="o">/</span> <span class="mi">252</span><span class="p">)</span>
+<span class="n">EM</span> <span class="o">=</span> <span class="mi">1</span>
+<span class="n">lambd</span> <span class="o">=</span> <span class="mi">10</span>
+
+<span class="n">model</span> <span class="o">=</span> <span class="n">kelly_portfolio</span><span class="p">(</span><span class="n">R</span><span class="p">,</span> <span class="n">Rf</span><span class="p">,</span> <span class="n">EM</span><span class="p">,</span> <span class="n">lambd</span><span class="p">)</span>
+<span class="n">kelly_report</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">S</span><span class="p">,</span> <span class="n">symbols</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Risk Free Return = 0.00 %
+Equity Multiplier Limit = 1.00000
+Risk Aversion = 10.00000
+
+Portfolio
+^GSPC    S&amp;P 500                  0.00 %
+^IXIC    Nasdaq                   0.00 %
+^DJI     Dow Jones Industrial     0.00 %
+^RUT     Russell 2000             0.00 %
+AXP      American Express        49.53 %
+AMGN     Amgen                    0.00 %
+AAPL     Apple                    0.00 %
+BA       Boeing                   0.00 %
+CAT      Caterpillar             26.61 %
+CVX      Chevron                  0.00 %
+JPM      JPMorgan Chase          23.85 %
+MCD      McDonald's               0.00 %
+MMM      3M                       0.00 %
+MSFT     Microsoft                0.00 %
+PG       Procter &amp; Gamble         0.00 %
+XOM      ExxonMobil               0.00 %
+         Risk Free                0.00 %
+
+Annualized return = 38.73 %
+
+2025-12-31 00:00:00 
+
+^GSPC 179.007573
+^IXIC 223.760797
+^DJI  145.046930
+^RUT  141.764289
+AXP   261.017821
+AMGN  137.681489
+AAPL  220.645475
+BA    111.121345
+CAT   252.404337
+CVX   99.362898
+JPM   256.764922
+MCD   123.932344
+MMM   174.786042
+MSFT  206.687868
+PG    101.989483
+XOM   125.262428
+</pre></div>
+</div>
+<img alt="../../_images/46822e8e38b4e1bb32f998cd5aeac8b10e0986f922de30e4ba19101f0df85ece.png" src="../../_images/46822e8e38b4e1bb32f998cd5aeac8b10e0986f922de30e4ba19101f0df85ece.png" />
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">S</span><span class="o">.</span><span class="n">head</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Ticker</th>
+      <th>^GSPC</th>
+      <th>^IXIC</th>
+      <th>^DJI</th>
+      <th>^RUT</th>
+      <th>AXP</th>
+      <th>AMGN</th>
+      <th>AAPL</th>
+      <th>BA</th>
+      <th>CAT</th>
+      <th>CVX</th>
+      <th>JPM</th>
+      <th>MCD</th>
+      <th>MMM</th>
+      <th>MSFT</th>
+      <th>PG</th>
+      <th>XOM</th>
+    </tr>
+    <tr>
+      <th>Date</th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>2023-01-03</th>
+      <td>3824.139893</td>
+      <td>10386.980469</td>
+      <td>33136.371094</td>
+      <td>1750.729980</td>
+      <td>140.155457</td>
+      <td>231.625137</td>
+      <td>122.783455</td>
+      <td>195.389999</td>
+      <td>225.051422</td>
+      <td>147.991394</td>
+      <td>123.120949</td>
+      <td>240.192535</td>
+      <td>89.945671</td>
+      <td>232.062302</td>
+      <td>136.551025</td>
+      <td>93.590233</td>
+    </tr>
+    <tr>
+      <th>2023-01-04</th>
+      <td>3852.969971</td>
+      <td>10458.759766</td>
+      <td>33269.769531</td>
+      <td>1772.540039</td>
+      <td>143.413559</td>
+      <td>234.050766</td>
+      <td>124.049858</td>
+      <td>203.639999</td>
+      <td>227.387848</td>
+      <td>146.417816</td>
+      <td>124.269043</td>
+      <td>240.247070</td>
+      <td>91.913940</td>
+      <td>221.911118</td>
+      <td>137.145554</td>
+      <td>93.862640</td>
+    </tr>
+    <tr>
+      <th>2023-01-05</th>
+      <td>3808.100098</td>
+      <td>10305.240234</td>
+      <td>32930.078125</td>
+      <td>1753.189941</td>
+      <td>139.981628</td>
+      <td>236.237320</td>
+      <td>122.734367</td>
+      <td>204.990005</td>
+      <td>226.370346</td>
+      <td>149.054611</td>
+      <td>124.241539</td>
+      <td>238.220688</td>
+      <td>90.305534</td>
+      <td>215.334198</td>
+      <td>135.442886</td>
+      <td>95.962723</td>
+    </tr>
+    <tr>
+      <th>2023-01-06</th>
+      <td>3895.080078</td>
+      <td>10569.290039</td>
+      <td>33630.609375</td>
+      <td>1792.800049</td>
+      <td>143.556946</td>
+      <td>243.620331</td>
+      <td>127.250275</td>
+      <td>213.000000</td>
+      <td>234.453659</td>
+      <td>150.177368</td>
+      <td>126.618965</td>
+      <td>244.863205</td>
+      <td>93.066994</td>
+      <td>217.871979</td>
+      <td>138.668121</td>
+      <td>97.122604</td>
+    </tr>
+    <tr>
+      <th>2023-01-09</th>
+      <td>3892.090088</td>
+      <td>10635.650391</td>
+      <td>33517.648438</td>
+      <td>1795.910034</td>
+      <td>143.776840</td>
+      <td>239.123215</td>
+      <td>127.770592</td>
+      <td>208.570007</td>
+      <td>232.343307</td>
+      <td>149.003601</td>
+      <td>126.095734</td>
+      <td>242.845917</td>
+      <td>93.118393</td>
+      <td>219.993240</td>
+      <td>136.974396</td>
+      <td>95.312485</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+</section>
+<section id="effects-of-the-risk-aversion-parameter">
+<h3>Effects of the risk-aversion parameter<a class="headerlink" href="#effects-of-the-risk-aversion-parameter" title="Link to this heading">#</a></h3>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">lambd</span> <span class="o">=</span> <span class="mi">10</span> <span class="o">**</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>
+<span class="n">results</span> <span class="o">=</span> <span class="p">[</span><span class="n">kelly_portfolio</span><span class="p">(</span><span class="n">R</span><span class="p">,</span> <span class="n">Rf</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">EM</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">lambd</span><span class="o">=</span><span class="n">_</span><span class="p">)</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="n">lambd</span><span class="p">]</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">11</span><span class="p">,</span> <span class="mi">7</span><span class="p">),</span> <span class="n">sharex</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">semilogx</span><span class="p">(</span><span class="n">lambd</span><span class="p">,</span> <span class="p">[</span><span class="mi">100</span> <span class="o">*</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="mi">252</span> <span class="o">*</span> <span class="n">model</span><span class="o">.</span><span class="n">objective_value</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="k">for</span> <span class="n">model</span> <span class="ow">in</span> <span class="n">results</span><span class="p">],</span> <span class="n">color</span><span class="o">=</span><span class="s2">"black"</span><span class="p">)</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">"Portfolio Return vs Risk Aversion"</span><span class="p">)</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">"annual %"</span><span class="p">)</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">grid</span><span class="p">(</span><span class="kc">True</span><span class="p">)</span>
+
+<span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_prop_cycle</span><span class="p">(</span><span class="n">color</span><span class="o">=</span><span class="n">plt</span><span class="o">.</span><span class="n">get_cmap</span><span class="p">(</span><span class="s2">"tab20"</span><span class="p">)</span><span class="o">.</span><span class="n">colors</span><span class="p">[:</span> <span class="nb">len</span><span class="p">(</span><span class="n">R</span><span class="o">.</span><span class="n">columns</span><span class="p">)])</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">semilogx</span><span class="p">(</span><span class="n">lambd</span><span class="p">,</span> <span class="p">[</span><span class="n">model</span><span class="o">.</span><span class="n">container</span><span class="p">[</span><span class="s2">"w"</span><span class="p">]</span><span class="o">.</span><span class="n">toDense</span><span class="p">()</span> <span class="k">for</span> <span class="n">model</span> <span class="ow">in</span> <span class="n">results</span><span class="p">])</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">"weights"</span><span class="p">)</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="sa">r</span><span class="s2">"risk aversion $\lambda$"</span><span class="p">)</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span>
+    <span class="p">[</span><span class="n">symbols</span><span class="p">[</span><span class="n">n</span><span class="p">]</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">R</span><span class="o">.</span><span class="n">columns</span><span class="p">],</span> <span class="n">loc</span><span class="o">=</span><span class="s2">"center left"</span><span class="p">,</span> <span class="n">bbox_to_anchor</span><span class="o">=</span><span class="p">(</span><span class="mf">1.04</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">),</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">9</span><span class="p">,</span> <span class="n">borderaxespad</span><span class="o">=</span><span class="mi">0</span>
+<span class="p">)</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">grid</span><span class="p">(</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylim</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">EM</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">subplots_adjust</span><span class="p">(</span><span class="n">left</span><span class="o">=</span><span class="mf">0.1</span><span class="p">,</span> <span class="n">right</span><span class="o">=</span><span class="mf">0.7</span><span class="p">,</span> <span class="n">bottom</span><span class="o">=</span><span class="mf">0.1</span><span class="p">,</span> <span class="n">top</span><span class="o">=</span><span class="mf">0.94</span><span class="p">,</span> <span class="n">hspace</span><span class="o">=</span><span class="mf">0.28</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../../_images/3840c5ebfd05657ddc5bc130c94e2b340a05122757d8ea2005ee6d82f8649c09.png" src="../../_images/3840c5ebfd05657ddc5bc130c94e2b340a05122757d8ea2005ee6d82f8649c09.png" />
+</div>
+</div>
+</section>
+<section id="effects-of-the-equity-multiplier-parameter">
+<h3>Effects of the equity multiplier parameter<a class="headerlink" href="#effects-of-the-equity-multiplier-parameter" title="Link to this heading">#</a></h3>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">EM</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">)</span>
+<span class="n">results</span> <span class="o">=</span> <span class="p">[</span><span class="n">kelly_portfolio</span><span class="p">(</span><span class="n">R</span><span class="p">,</span> <span class="n">Rf</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">EM</span><span class="o">=</span><span class="n">_</span><span class="p">,</span> <span class="n">lambd</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="n">EM</span><span class="p">]</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">11</span><span class="p">,</span> <span class="mi">7</span><span class="p">),</span> <span class="n">sharex</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">EM</span><span class="p">,</span> <span class="p">[</span><span class="mi">100</span> <span class="o">*</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="mi">252</span> <span class="o">*</span> <span class="n">model</span><span class="o">.</span><span class="n">objective_value</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="k">for</span> <span class="n">model</span> <span class="ow">in</span> <span class="n">results</span><span class="p">],</span> <span class="n">color</span><span class="o">=</span><span class="s2">"black"</span><span class="p">)</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">"Portfolio Return vs Equity Multiplier"</span><span class="p">)</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">"annual return %"</span><span class="p">)</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">grid</span><span class="p">(</span><span class="kc">True</span><span class="p">)</span>
+
+<span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_prop_cycle</span><span class="p">(</span><span class="n">color</span><span class="o">=</span><span class="n">plt</span><span class="o">.</span><span class="n">get_cmap</span><span class="p">(</span><span class="s2">"tab20"</span><span class="p">)</span><span class="o">.</span><span class="n">colors</span><span class="p">[:</span> <span class="nb">len</span><span class="p">(</span><span class="n">R</span><span class="o">.</span><span class="n">columns</span><span class="p">)])</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">EM</span><span class="p">,</span> <span class="p">[</span><span class="n">model</span><span class="o">.</span><span class="n">container</span><span class="p">[</span><span class="s2">"w"</span><span class="p">]</span><span class="o">.</span><span class="n">toDense</span><span class="p">()</span> <span class="k">for</span> <span class="n">model</span> <span class="ow">in</span> <span class="n">results</span><span class="p">])</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">"weights"</span><span class="p">)</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">"Equity Multiplier"</span><span class="p">)</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span>
+    <span class="p">[</span><span class="n">symbols</span><span class="p">[</span><span class="n">n</span><span class="p">]</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">R</span><span class="o">.</span><span class="n">columns</span><span class="p">],</span> <span class="n">loc</span><span class="o">=</span><span class="s2">"center left"</span><span class="p">,</span> <span class="n">bbox_to_anchor</span><span class="o">=</span><span class="p">(</span><span class="mf">1.04</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">),</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">9</span><span class="p">,</span> <span class="n">borderaxespad</span><span class="o">=</span><span class="mi">0</span>
+<span class="p">)</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">grid</span><span class="p">(</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylim</span><span class="p">(</span>
+    <span class="mi">0</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">subplots_adjust</span><span class="p">(</span><span class="n">left</span><span class="o">=</span><span class="mf">0.1</span><span class="p">,</span> <span class="n">right</span><span class="o">=</span><span class="mf">0.7</span><span class="p">,</span> <span class="n">bottom</span><span class="o">=</span><span class="mf">0.1</span><span class="p">,</span> <span class="n">top</span><span class="o">=</span><span class="mf">0.94</span><span class="p">,</span> <span class="n">hspace</span><span class="o">=</span><span class="mf">0.28</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../../_images/91c29776acce4b4b575a514ae82f7da959fc5f7632917933c45970b910052214.png" src="../../_images/91c29776acce4b4b575a514ae82f7da959fc5f7632917933c45970b910052214.png" />
+</div>
+</div>
+</section>
+<section id="effect-of-risk-free-interest-rate">
+<h3>Effect of risk-free interest rate<a class="headerlink" href="#effect-of-risk-free-interest-rate" title="Link to this heading">#</a></h3>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">Rf</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mf">0.20</span><span class="p">))</span> <span class="o">/</span> <span class="mi">252</span><span class="p">)</span>
+<span class="n">results</span> <span class="o">=</span> <span class="p">[</span><span class="n">kelly_portfolio</span><span class="p">(</span><span class="n">R</span><span class="p">,</span> <span class="n">Rf</span><span class="o">=</span><span class="n">_</span><span class="p">,</span> <span class="n">EM</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">lambd</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="n">Rf</span><span class="p">]</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">11</span><span class="p">,</span> <span class="mi">7</span><span class="p">),</span> <span class="n">sharex</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">Rf</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="mi">252</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">model</span><span class="o">.</span><span class="n">container</span><span class="p">[</span><span class="s2">"Rf"</span><span class="p">]</span><span class="o">.</span><span class="n">toValue</span><span class="p">()</span> <span class="k">for</span> <span class="n">model</span> <span class="ow">in</span> <span class="n">results</span><span class="p">])))</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">Rf</span><span class="p">,</span> <span class="p">[</span><span class="mi">100</span> <span class="o">*</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="mi">252</span> <span class="o">*</span> <span class="n">model</span><span class="o">.</span><span class="n">objective_value</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="k">for</span> <span class="n">model</span> <span class="ow">in</span> <span class="n">results</span><span class="p">],</span> <span class="n">color</span><span class="o">=</span><span class="s2">"black"</span><span class="p">)</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">"Portfolio Return vs Risk-free Gross Return"</span><span class="p">)</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">"annual return %"</span><span class="p">)</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">grid</span><span class="p">(</span><span class="kc">True</span><span class="p">)</span>
+
+<span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_prop_cycle</span><span class="p">(</span><span class="n">color</span><span class="o">=</span><span class="n">plt</span><span class="o">.</span><span class="n">get_cmap</span><span class="p">(</span><span class="s2">"tab20"</span><span class="p">)</span><span class="o">.</span><span class="n">colors</span><span class="p">[:</span> <span class="nb">len</span><span class="p">(</span><span class="n">R</span><span class="o">.</span><span class="n">columns</span><span class="p">)])</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">Rf</span><span class="p">,</span> <span class="p">[</span><span class="n">model</span><span class="o">.</span><span class="n">container</span><span class="p">[</span><span class="s2">"w"</span><span class="p">]</span><span class="o">.</span><span class="n">toDense</span><span class="p">()</span> <span class="k">for</span> <span class="n">model</span> <span class="ow">in</span> <span class="n">results</span><span class="p">])</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">"weights"</span><span class="p">)</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">"Annual risk-free gross return"</span><span class="p">)</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span>
+    <span class="p">[</span><span class="n">symbols</span><span class="p">[</span><span class="n">n</span><span class="p">]</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">R</span><span class="o">.</span><span class="n">columns</span><span class="p">],</span> <span class="n">loc</span><span class="o">=</span><span class="s2">"center left"</span><span class="p">,</span> <span class="n">bbox_to_anchor</span><span class="o">=</span><span class="p">(</span><span class="mf">1.04</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">),</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">9</span><span class="p">,</span> <span class="n">borderaxespad</span><span class="o">=</span><span class="mi">0</span>
+<span class="p">)</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">grid</span><span class="p">(</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylim</span><span class="p">(</span>
+    <span class="mi">0</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">subplots_adjust</span><span class="p">(</span><span class="n">left</span><span class="o">=</span><span class="mf">0.1</span><span class="p">,</span> <span class="n">right</span><span class="o">=</span><span class="mf">0.7</span><span class="p">,</span> <span class="n">bottom</span><span class="o">=</span><span class="mf">0.1</span><span class="p">,</span> <span class="n">top</span><span class="o">=</span><span class="mf">0.94</span><span class="p">,</span> <span class="n">hspace</span><span class="o">=</span><span class="mf">0.28</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../../_images/447d6a2987630f3966f9c0e1e590865de15508df4b453320342f687dc5385025.png" src="../../_images/447d6a2987630f3966f9c0e1e590865de15508df4b453320342f687dc5385025.png" />
+</div>
+</div>
+</section>
+</section>
+<section id="extensions">
+<h2>Extensions<a class="headerlink" href="#extensions" title="Link to this heading">#</a></h2>
+<ol class="arabic simple">
+<li><p>The examples cited in this notebook assume knowledge of the probability mass distribution. Recent work by Sun and Boyd (2018) and Hsieh (2022) suggests models for finding investment strategies for cases where the distributions are not perfectly known. This setting is known as distributionally robust Kelly gambling. A useful extension to this notebook would be to demonstrate a robust solution to one or more of the examples.</p></li>
+</ol>
+</section>
+<section id="bibliographic-notes">
+<h2>Bibliographic notes<a class="headerlink" href="#bibliographic-notes" title="Link to this heading">#</a></h2>
+<blockquote>
+<div><p>Thorp, E. O. (2017). A man for all markets: From Las Vegas to wall street, how i beat the dealer and the market. Random House.</p>
+</div></blockquote>
+<blockquote>
+<div><p>Thorp, E. O. (2008). The Kelly criterion in blackjack sports betting, and the stock market. In Handbook of asset and liability management (pp. 385-428). North-Holland. <a class="reference external" href="https://doi.org/10.1016/B978-044453248-0.50015-0">Published chapter (2008)</a>. <a class="reference external" href="https://sites.oxy.edu/lengyel/M330/thorp/paper.htm">Earlier version (revised May 1998), freely available from Occidental College</a>.</p>
+</div></blockquote>
+<blockquote>
+<div><p>MacLean, L. C., Thorp, E. O., &amp; Ziemba, W. T. (2010). Good and bad properties of the Kelly criterion. Risk, 20(2), 1.  <a class="reference external" href="https://www.stat.berkeley.edu/~aldous/157/Papers/Good_Bad_Kelly.pdf">https://www.stat.berkeley.edu/~aldous/157/Papers/Good_Bad_Kelly.pdf</a></p>
+</div></blockquote>
+<blockquote>
+<div><p>MacLean, L. C., Thorp, E. O., &amp; Ziemba, W. T. (2011). The Kelly capital growth investment criterion: Theory and practice (Vol. 3). world scientific. <a class="reference external" href="https://www.worldscientific.com/worldscibooks/10.1142/7598">https://www.worldscientific.com/worldscibooks/10.1142/7598</a></p>
+</div></blockquote>
+<blockquote>
+<div><p>Carta, A., &amp; Conversano, C. (2020). Practical Implementation of the Kelly Criterion: Optimal Growth Rate, Number of Trades, and Rebalancing Frequency for Equity Portfolios. Frontiers in Applied Mathematics and Statistics, 6, 577050. <a class="reference external" href="https://www.frontiersin.org/articles/10.3389/fams.2020.577050/full">https://www.frontiersin.org/articles/10.3389/fams.2020.577050/full</a></p>
+</div></blockquote>
+<p>The utility of conic optimization to solve problems involving log growth is more recent. Here are some representative papers.</p>
+<blockquote>
+<div><p>Cajas, D. (2021). Kelly Portfolio Optimization: A Disciplined Convex Programming Framework. Available at SSRN 3833617. <a class="reference external" href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3833617">https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3833617</a></p>
+</div></blockquote>
+<blockquote>
+<div><p>Busseti, E., Ryu, E. K., &amp; Boyd, S. (2016). Risk-constrained Kelly gambling. The Journal of Investing, 25(3), 118-134. <a class="reference external" href="https://arxiv.org/pdf/1603.06183.pdf">https://arxiv.org/pdf/1603.06183.pdf</a></p>
+</div></blockquote>
+<blockquote>
+<div><p>Fu, A., Narasimhan, B., &amp; Boyd, S. (2017). CVXR: An R package for disciplined convex optimization. arXiv preprint arXiv:1711.07582. <a class="reference external" href="https://arxiv.org/abs/1711.07582">https://arxiv.org/abs/1711.07582</a></p>
+</div></blockquote>
+<blockquote>
+<div><p>Sun, Q., &amp; Boyd, S. (2018). Distributional robust Kelly gambling. arXiv preprint arXiv: 1812.10371. <a class="reference external" href="https://web.stanford.edu/~boyd/papers/pdf/robust_kelly.pdf">https://web.stanford.edu/~boyd/papers/pdf/robust_kelly.pdf</a></p>
+</div></blockquote>
+<p>The recent work by CH Hsieh extends these concepts in important ways for real-world implementation.</p>
+<blockquote>
+<div><p>Hsieh, C. H. (2022). On Solving Robust Log-Optimal Portfolio: A Supporting Hyperplane Approximation Approach. arXiv preprint arXiv:2202.03858. <a class="reference external" href="https://arxiv.org/pdf/2202.03858">https://arxiv.org/pdf/2202.03858</a></p>
+</div></blockquote>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./notebooks/06"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="06-investment-wheel.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Extra material: Luenberger’s investment wheel</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="../07/07.00.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">7. Accounting for uncertainty: Optimization meets reality</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#financial-data">Financial data</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#portfolio-design-for-optimal-growth">Portfolio design for optimal growth</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#model">Model</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gamspy-implementation">GAMSPy implementation</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#effects-of-the-risk-aversion-parameter">Effects of the risk-aversion parameter</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#effects-of-the-equity-multiplier-parameter">Effects of the equity multiplier parameter</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#effect-of-risk-free-interest-rate">Effect of risk-free interest rate</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#extensions">Extensions</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#bibliographic-notes">Bibliographic notes</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Adapted from the companion notebooks of the MO Book Group
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2022–2026.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

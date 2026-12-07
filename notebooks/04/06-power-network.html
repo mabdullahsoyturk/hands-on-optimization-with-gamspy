@@ -1,0 +1,1915 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Extra material: Energy dispatch problem &#8212; Hands-On Mathematical Optimization with GAMSPy</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="../../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=f281be69"></script>
+    <script src="../../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../../_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'notebooks/04/06-power-network';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Extra material: Forex arbitrage" href="07-forex-arbitrage.html" />
+    <link rel="prev" title="4.5 Cryptocurrency arbitrage search" href="05-cryptocurrency-arbitrage.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../intro.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">Hands-On Mathematical Optimization with GAMSPy</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../../intro.html">
+                    Hands-On Mathematical Optimization with GAMSPy
+                </a>
+            </li>
+        </ul>
+        <ul class="current nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../01/01.00.html">1. Mathematical optimization</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../01/01-production-planning.html">1.1 A first production planning problem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../01/02-production-planning-basic.html">1.2 A basic GAMSPy model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../01/03-production-planning-advanced.html">1.3 A data-driven GAMSPy model</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../02/02.00.html">2. Linear optimization</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../02/01-bim.html">2.1 BIM production planning using linear optimization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../02/02-lad-regression.html">2.2 Least absolute deviation (LAD) regression</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../02/03-mad-portfolio-optimization.html">2.3 Mean absolute deviation (MAD) portfolio optimization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../02/04-bim-maxmin.html">2.4 BIM production for worst case</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../02/05-bim-fractional.html">2.5 BIM production variants</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../02/06-bim-dual.html">2.6 Dual of the BIM production problem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../02/07-bim-demand-forecast.html">2.7 BIM production using demand forecasts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../02/08-L1-regression-wine-quality.html">Extra material: Wine quality prediction with <span class="math notranslate nohighlight">\(L_1\)</span> regression</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../02/09-production-facility-worst-case.html">Extra material: Multi-product facility production</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../03/03.00.html">3. Mixed-integer linear optimization</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../03/01-bim-perturbed.html">3.1 BIM production with perturbed data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../03/02-shift-scheduling.html">3.2 Workforce shift scheduling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../03/03-recharging-electric-vehicle.html">3.3 Recharging strategy for an electric vehicle</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../03/04-simple-production-model-gdp.html">3.4 Production model using disjunctions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../03/05-machine-scheduling.html">3.5 Machine scheduling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../03/06-facility-location.html">3.6 Facility location problem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../03/07-bim-production-revisited.html">3.7 BIM production revisited</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../03/08-cryptarithms.html">Extra material: Cryptarithms puzzle</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../03/09-strip-packing.html">Extra material: Strip packing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../03/10-job-shop-scheduling.html">Extra material: Job shop scheduling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../03/11-maintenance-planning.html">Extra material: Maintenance planning</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="04.00.html">4. Network optimization</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="01-dinner-seat-allocation.html">4.1 Dinner seating arrangement</a></li>
+<li class="toctree-l2"><a class="reference internal" href="02-mincost-flow.html">4.2 Minimum-cost flow problem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="03-gasoline-distribution.html">4.3 Gasoline distribution</a></li>
+<li class="toctree-l2"><a class="reference internal" href="04-exam-room-scheduling.html">4.4 Exam room scheduling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="05-cryptocurrency-arbitrage.html">4.5 Cryptocurrency arbitrage search</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">Extra material: Energy dispatch problem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="07-forex-arbitrage.html">Extra material: Forex arbitrage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="08-traveling-salesman-problem.html">Extra material: Traveling salesman problem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="09-shortest-path-road-networks.html">Extra material: Shortest path problem in real life</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../05/05.00.html">5. Convex optimization</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../05/01-milk-pooling.html">5.1 Milk pooling and blending</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../05/02-ols-regression.html">5.2 Ordinary least squares (OLS) regression</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../05/03-markowitz-portfolio.html">5.3 Markowitz portfolio optimization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../05/04-svm-binary-classification.html">5.4 Support vector machines for binary classification</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../05/05-refinery-production.html">Extra material: Refinery production and shadow pricing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../05/06-cutting-stock.html">Extra material: Cutting stock</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../06/06.00.html">6. Conic optimization</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../06/01-economic-order-quantity.html">6.1 Economic order quantity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../06/02-kelly-criterion.html">6.2 The Kelly criterion</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../06/03-markowitz-portfolio-revisited.html">6.3 Markowitz portfolio optimization revisited</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../06/04-building-insulation.html">6.4 Optimal design of multilayered building insulation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../06/05-svm-conic.html">Extra material: Support vector machines with conic optimization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../06/06-investment-wheel.html">Extra material: Luenberger’s investment wheel</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../06/07-optimal-growth-portfolios.html">Extra material: Optimal growth portfolios with risk aversion</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../07/07.00.html">7. Accounting for uncertainty: Optimization meets reality</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../07/01-fleet-assignment.html">7.1 Fleet assignment problem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../07/02-bim-robustness-analysis.html">7.2 Robustness analysis of BIM production plan via simulations</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../08/08.00.html">8. Robust optimization: Single-stage problems</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../08/01-bim-robust-optimization.html">8.1 Robust BIM microchip production problem</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../09/09.00.html">9. Stochastic optimization: Single-stage problems</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../09/01-markowitz-portfolio-with-chance-constraint.html">9.1 Markowitz portfolio optimization with chance constraints</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../09/02-pop-up-shop.html">9.2 Pop-up shop</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../09/03-seafood-distribution-center.html">9.3 Stock optimization for seafood distribution center</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../09/04-economic-dispatch.html">9.4 Economic dispatch in renewable energy systems using chance constraints</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../10/10.00.html">10. Two-stage problems</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../10/01-aircraft-seat-allocation.html">10.1 Aircraft seat allocation problem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../10/02-two-stage-production-planning.html">10.2 Two-stage production planning using column-and-constraint generation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../10/03-opf-linear-decision-rule.html">10.3 Optimal power flow problem with recourse actions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../10/04-farmer-problem.html">Extra material: The farmer’s problem and its variants</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../10/05-opf-wind-curtailment.html">Extra material: Two-stage energy dispatch optimization with wind curtailment</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../appendix/appendix.html">Appendix: Working with GAMSPy</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../appendix/installing-gamspy-and-solvers.html">Solvers used in this book</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../appendix/gamspy-style-guide.html">GAMSPy style guide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../appendix/functional-programming-gamspy.html">Functional programming with GAMSPy</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../genindex.html">Index</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../../_sources/notebooks/04/06-power-network.ipynb" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Extra material: Energy dispatch problem</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#preamble-install-gamspy-and-a-solver">Preamble: Install GAMSPy and a solver</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#problem-description">Problem description</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#background-power-networks-and-power-flow-physics">Background: Power networks and power flow physics</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#optimal-power-flow-problem">Optimal power flow problem</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#data">Data</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#setup-code-and-data-import">Setup code and data import</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#network-data">Network data</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#edges">Edges</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#network-data-structure">Network data structure</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#instances">Instances</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#solving-the-opf-problem">Solving the OPF problem</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#strict-fossil-fuel-policy-part-1">Strict fossil fuel policy, part 1</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#strict-fossil-fuel-policy-part-2">Strict fossil fuel policy, part 2</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#comparing-the-three-models">Comparing the three models</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-line-switching-variant">A line-switching variant</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#a-small-network">A small network</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#why-opening-a-line-can-help">Why opening a line can help</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#using-the-118-bus-data">Using the 118-bus data</a></li>
+</ul>
+</li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="extra-material-energy-dispatch-problem">
+<span id="index-6"></span><span id="index-5"></span><span id="index-4"></span><span id="index-3"></span><span id="index-2"></span><span id="index-1"></span><span id="index-0"></span><h1>Extra material: Energy dispatch problem<a class="headerlink" href="#extra-material-energy-dispatch-problem" title="Link to this heading">#</a></h1>
+<section id="preamble-install-gamspy-and-a-solver">
+<h2>Preamble: Install GAMSPy and a solver<a class="headerlink" href="#preamble-install-gamspy-and-a-solver" title="Link to this heading">#</a></h2>
+<p>The following cell sets a global <code class="docutils literal notranslate"><span class="pre">SOLVER</span></code> for the notebook. If run on Google Colab, the cell installs GAMSPy and the HiGHS solver, while, if run elsewhere, it assumes GAMSPy and HiGHS have been previously installed. See <a class="reference internal" href="../appendix/installing-gamspy-and-solvers.html"><span class="std std-doc">Solvers used in this book</span></a> for installation, licensing and the available solvers.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+
+<span class="k">if</span> <span class="s2">"google.colab"</span> <span class="ow">in</span> <span class="n">sys</span><span class="o">.</span><span class="n">modules</span><span class="p">:</span>
+    <span class="o">%</span><span class="k">pip</span> install gamspy &gt;/dev/null 2&gt;/dev/null
+    <span class="o">!</span>gamspy<span class="w"> </span>install<span class="w"> </span>solver<span class="w"> </span>highs<span class="w"> </span>&gt;/dev/null<span class="w"> </span><span class="m">2</span>&gt;/dev/null
+
+<span class="n">SOLVER</span> <span class="o">=</span> <span class="s2">"highs"</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="problem-description">
+<h2>Problem description<a class="headerlink" href="#problem-description" title="Link to this heading">#</a></h2>
+<p>Optimal Power Flow (OPF) minimizes electricity dispatch costs while meeting demand and respecting generation and transmission limits. We solve 96 independent 15-minute instances, then compare two policies that restrict fossil-fuel generation.</p>
+<p>The final section adds a line-switching variant, allowing a limited number of existing lines to be opened while retaining a connected fixed backbone.</p>
+</section>
+<section id="background-power-networks-and-power-flow-physics">
+<h2>Background: Power networks and power flow physics<a class="headerlink" href="#background-power-networks-and-power-flow-physics" title="Link to this heading">#</a></h2>
+<p>We represent the transmission network by a directed graph <span class="math notranslate nohighlight">\(G=(V, E)\)</span>, with nodes <span class="math notranslate nohighlight">\(V\)</span> for generators and loads and edges <span class="math notranslate nohighlight">\(E\)</span> for physical transmission lines.</p>
+<p>Each node <span class="math notranslate nohighlight">\(i \in V\)</span> has injection <span class="math notranslate nohighlight">\(p_i\)</span> and demand <span class="math notranslate nohighlight">\(d_i\)</span>. Generators <span class="math notranslate nohighlight">\(\mathcal{G} \subseteq V\)</span> are nodes <span class="math notranslate nohighlight">\(i \in V\)</span> with <span class="math notranslate nohighlight">\(p_i \geq 0\)</span> and <span class="math notranslate nohighlight">\(d_i = 0\)</span>; each <span class="math notranslate nohighlight">\(i \in \mathcal{G}\)</span> has output bounds <span class="math notranslate nohighlight">\(p_i^{\min}\)</span> and <span class="math notranslate nohighlight">\(p_i^{\max}\)</span>. Load nodes <span class="math notranslate nohighlight">\(\mathcal{D} \subseteq V\)</span> have <span class="math notranslate nohighlight">\(p_i = 0\)</span> and <span class="math notranslate nohighlight">\(d_i \geq 0\)</span>. Supply and demand match when <span class="math notranslate nohighlight">\(\sum_{i \in V}(p_i-d_i)=0\)</span>.</p>
+<p>Each line <span class="math notranslate nohighlight">\((i, j) \in E\)</span> has signed flow <span class="math notranslate nohighlight">\(f_{ij} \in \mathbb{R}\)</span> and capacity <span class="math notranslate nohighlight">\(f_{ij}^{\max} \geq 0\)</span>. Its orientation <span class="math notranslate nohighlight">\((i,j)\)</span> is a reference: <span class="math notranslate nohighlight">\(f_{ij} &lt; 0\)</span> means flow from <span class="math notranslate nohighlight">\(j\)</span> to <span class="math notranslate nohighlight">\(i\)</span>, with <span class="math notranslate nohighlight">\(f_{ji} = -f_{ij}\)</span>. Capacity applies in either direction: <span class="math notranslate nohighlight">\(|f_{ij}| = |f_{ji}| \leq f_{ij}^{\max}\)</span>.</p>
+<p>Unlike generic network flows, power flows must also satisfy physical equations. Ignoring capacity limits for the moment, let <span class="math notranslate nohighlight">\(\theta_{i} \in \mathbb{R}\)</span> be the phase angle at node <span class="math notranslate nohighlight">\(i\)</span> and, for each line <span class="math notranslate nohighlight">\((i,j)\)</span>, let <span class="math notranslate nohighlight">\(b_{ij} &gt; 0\)</span> be its susceptance. Given balanced injections, <span class="math notranslate nohighlight">\(\sum_{i \in V}(p_i-d_i)=0\)</span>, the flows <span class="math notranslate nohighlight">\(\mathbf{f} \in \mathbb{R}^{m}\)</span> and angles <span class="math notranslate nohighlight">\(\mathbf{\theta} \in \mathbb{R}^{n}\)</span> solve</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{align}
+p_i - d_i &amp;= \sum_{j: (i, j) \in E} f_{ij} - \sum_{j: (j, i) \in E} f_{ji}, &amp; \forall \, i \in V,\\
+  f_{ij} &amp;=  b_{ij}(\theta_i - \theta_j), &amp; \forall \, (i, j) \in E.
+\end{align}\end{split}\]</div>
+<p>The first set of constraints ensures flow conservation, and the second relates flows to susceptances and angle differences. For a connected physical network with positive susceptances, matched injections and demand give a unique flow vector. Phase angles are unique up to an additive constant, which can be fixed by choosing one reference angle.</p>
+<p>The weighted network Laplacian with edge weights <span class="math notranslate nohighlight">\(b_{ij}\)</span> has rank <span class="math notranslate nohighlight">\(|V|-1\)</span> in a connected network. If the network is disconnected, supply and demand must balance separately in each connected component, and one reference angle is needed per component. Global balance alone is then insufficient.</p>
+</section>
+<section id="optimal-power-flow-problem">
+<h2>Optimal power flow problem<a class="headerlink" href="#optimal-power-flow-problem" title="Link to this heading">#</a></h2>
+<p>We now choose the injections <span class="math notranslate nohighlight">\(\mathbf{p}\)</span> instead of treating them as given. OPF finds a minimum-cost solution <span class="math notranslate nohighlight">\((\mathbf{p}, \mathbf{f}, \mathbf{\theta})\)</span> satisfying demand, line capacities and generator limits.</p>
+<p>Let <span class="math notranslate nohighlight">\(c_i \geq 0\)</span> be the unit production cost of generator <span class="math notranslate nohighlight">\(i\)</span>. The model is</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{align*}
+\min        \, &amp; \sum_{i \in V} c_i p_i \\
+\text{s.t.} \, &amp; \sum_{j: (i, j) \in E} f_{ij} - \sum_{j: (j, i) \in E} f_{ji} = p_i - d_i &amp; \forall \, i \in V\\
+            &amp; f_{ij} =  b_{ij}(\theta_i - \theta_j)                                    &amp; \forall \, (i, j) \in E \\
+            &amp; |f_{ij}| \leq  f_{ij}^{\max}                                              &amp; \forall \,(i, j) \in E\\
+            &amp; p_{i}^{\min } \leq p_{i} \leq p_{i}^{\max }                               &amp; \forall \,i \in V \\
+            &amp; p_i \geq 0                                                                &amp; \forall \,i \in V \\
+            &amp; \theta_i \in \mathbb{R}                                                   &amp; \forall \,i \in V \\
+            &amp; f_{ij} \in \mathbb{R}                                                     &amp; \forall \,(i, j) \in E.
+\end{align*}
+\end{split}\]</div>
+<p>Load nodes have <span class="math notranslate nohighlight">\(p_i = p_i^{\min} = p_i^{\max} = 0\)</span> for all <span class="math notranslate nohighlight">\(i \in \mathcal{D}\)</span>, so we can define <span class="math notranslate nohighlight">\(p_i\)</span> for every node. Generators have <span class="math notranslate nohighlight">\(d_i = 0\)</span> for all <span class="math notranslate nohighlight">\(i \in \mathcal{G}\)</span>.</p>
+<p>The decision variables are:</p>
+<ul class="simple">
+<li><p><span class="math notranslate nohighlight">\(p_i\)</span>: injections</p></li>
+<li><p><span class="math notranslate nohighlight">\(\theta_i\)</span>: phase angles</p></li>
+<li><p><span class="math notranslate nohighlight">\(f_{ij}\)</span>: line flows</p></li>
+</ul>
+<p>All other quantities are instance parameters. Demand and renewable generation vary between time intervals.</p>
+</section>
+<section id="data">
+<h2>Data<a class="headerlink" href="#data" title="Link to this heading">#</a></h2>
+<p>We use an IEEE-118 instance with 118 nodes and 179 lines. The data are loaded as <code class="docutils literal notranslate"><span class="pre">pandas.DataFrames</span></code> and then converted to a nested dictionary, from which the GAMSPy models below take their sets and parameters.</p>
+<section id="setup-code-and-data-import">
+<h3>Setup code and data import<a class="headerlink" href="#setup-code-and-data-import" title="Link to this heading">#</a></h3>
+<p>The repository includes <code class="docutils literal notranslate"><span class="pre">data/nodes.csv</span></code> and <code class="docutils literal notranslate"><span class="pre">data/edges.csv</span></code> alongside this notebook. The cell below reads these local files, whether you run from the notebook’s folder or the repository root. If neither local file is present, as when opening the notebook on Colab without the data folder, it downloads both files from a fixed repository snapshot. Keep the two local CSV files together; an incomplete local pair raises an error rather than mixing local and downloaded data.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">ast</span><span class="w"> </span><span class="kn">import</span> <span class="n">literal_eval</span> <span class="k">as</span> <span class="n">make_tuple</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">gamspy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">gp</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">networkx</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">nx</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+
+<span class="c1"># Use the bundled data when available; otherwise download the same snapshot.</span>
+<span class="n">data_files</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"nodes.csv"</span><span class="p">,</span> <span class="s2">"edges.csv"</span><span class="p">)</span>
+<span class="n">data_dir</span> <span class="o">=</span> <span class="nb">next</span><span class="p">(</span>
+    <span class="p">(</span>
+        <span class="n">folder</span>
+        <span class="k">for</span> <span class="n">folder</span> <span class="ow">in</span> <span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="s2">"data"</span><span class="p">),</span> <span class="n">Path</span><span class="p">(</span><span class="s2">"notebooks/04/data"</span><span class="p">))</span>
+        <span class="k">if</span> <span class="nb">any</span><span class="p">((</span><span class="n">folder</span> <span class="o">/</span> <span class="n">name</span><span class="p">)</span><span class="o">.</span><span class="n">is_file</span><span class="p">()</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">data_files</span><span class="p">)</span>
+    <span class="p">),</span>
+    <span class="kc">None</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="k">if</span> <span class="n">data_dir</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="nb">all</span><span class="p">((</span><span class="n">data_dir</span> <span class="o">/</span> <span class="n">name</span><span class="p">)</span><span class="o">.</span><span class="n">is_file</span><span class="p">()</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">data_files</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">FileNotFoundError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Keep nodes.csv and edges.csv together in </span><span class="si">{</span><span class="n">data_dir</span><span class="si">}</span><span class="s2">."</span><span class="p">)</span>
+    <span class="n">data_source</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">data_dir</span><span class="p">)</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="n">data_source</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="s2">"https://raw.githubusercontent.com/mobook/MO-book/58832cc0eb3c59c1c013451eaf4ccc0e5e12aae9/notebooks/04/data"</span>
+    <span class="p">)</span>
+<span class="n">nodes_df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">data_source</span><span class="si">}</span><span class="s2">/nodes.csv"</span><span class="p">,</span> <span class="n">index_col</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<span class="n">edges_df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">data_source</span><span class="si">}</span><span class="s2">/edges.csv"</span><span class="p">,</span> <span class="n">index_col</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+
+<span class="c1"># Read all instances</span>
+<span class="n">nodes</span> <span class="o">=</span> <span class="n">nodes_df</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">"instance"</span><span class="p">)</span><span class="o">.</span><span class="n">apply</span><span class="p">(</span><span class="k">lambda</span> <span class="n">data</span><span class="p">:</span> <span class="n">data</span><span class="o">.</span><span class="n">set_index</span><span class="p">(</span><span class="s2">"node_id"</span><span class="p">)</span><span class="o">.</span><span class="n">T</span><span class="o">.</span><span class="n">to_dict</span><span class="p">())</span>
+<span class="n">edges</span> <span class="o">=</span> <span class="n">edges_df</span><span class="o">.</span><span class="n">set_index</span><span class="p">(</span><span class="n">edges_df</span><span class="p">[</span><span class="s2">"edge_id"</span><span class="p">]</span><span class="o">.</span><span class="n">apply</span><span class="p">(</span><span class="n">make_tuple</span><span class="p">))</span><span class="o">.</span><span class="n">T</span><span class="o">.</span><span class="n">to_dict</span><span class="p">()</span>
+<span class="n">I</span> <span class="o">=</span> <span class="p">[{</span><span class="s2">"nodes"</span><span class="p">:</span> <span class="n">n</span><span class="p">,</span> <span class="s2">"edges"</span><span class="p">:</span> <span class="n">edges</span><span class="p">}</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">nodes</span><span class="p">]</span>
+
+<span class="c1"># Initialize a network for demonstration purposes</span>
+<span class="n">network</span> <span class="o">=</span> <span class="n">I</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+<span class="n">example_nodes</span> <span class="o">=</span> <span class="n">nodes_df</span><span class="p">[</span><span class="n">nodes_df</span><span class="o">.</span><span class="n">instance</span> <span class="o">==</span> <span class="mi">0</span><span class="p">]</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="network-data">
+<h3>Network data<a class="headerlink" href="#network-data" title="Link to this heading">#</a></h3>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">visualize_network</span><span class="p">(</span><span class="n">network</span><span class="p">,</span> <span class="n">edge_flows</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Visualize a network with technology-dependent generator colors and gray loads."""</span>
+    <span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="mi">10</span><span class="p">))</span>
+    <span class="n">g</span> <span class="o">=</span> <span class="n">nx</span><span class="o">.</span><span class="n">DiGraph</span><span class="p">(</span><span class="n">network</span><span class="p">[</span><span class="s2">"edges"</span><span class="p">]</span><span class="o">.</span><span class="n">keys</span><span class="p">())</span>
+    <span class="n">pos</span> <span class="o">=</span> <span class="n">nx</span><span class="o">.</span><span class="n">layout</span><span class="o">.</span><span class="n">kamada_kawai_layout</span><span class="p">(</span><span class="n">g</span><span class="p">,</span> <span class="n">weight</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+
+    <span class="n">color_mapping</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="s2">"solar"</span><span class="p">:</span> <span class="s2">"#ffcb36"</span><span class="p">,</span>
+        <span class="s2">"wind"</span><span class="p">:</span> <span class="s2">"white"</span><span class="p">,</span>
+        <span class="s2">"hydro"</span><span class="p">:</span> <span class="s2">"#a5efff"</span><span class="p">,</span>
+        <span class="s2">"coal"</span><span class="p">:</span> <span class="s2">"#686868"</span><span class="p">,</span>
+        <span class="s2">"gas"</span><span class="p">:</span> <span class="s2">"#00ab4e"</span><span class="p">,</span>
+        <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">:</span> <span class="s2">"#b6b6b6"</span><span class="p">,</span>
+    <span class="p">}</span>
+
+    <span class="n">vertex2color</span> <span class="o">=</span> <span class="p">{</span><span class="n">i</span><span class="p">:</span> <span class="n">color_mapping</span><span class="p">[</span><span class="n">data</span><span class="p">[</span><span class="s2">"energy_type"</span><span class="p">]]</span> <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">data</span> <span class="ow">in</span> <span class="n">network</span><span class="p">[</span><span class="s2">"nodes"</span><span class="p">]</span><span class="o">.</span><span class="n">items</span><span class="p">()}</span>
+    <span class="n">v2c_list</span> <span class="o">=</span> <span class="p">[</span><span class="n">vertex2color</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">g</span><span class="o">.</span><span class="n">nodes</span><span class="p">]</span>  <span class="c1"># Order based on networkx</span>
+
+    <span class="n">nx</span><span class="o">.</span><span class="n">draw_networkx_nodes</span><span class="p">(</span>
+        <span class="n">g</span><span class="p">,</span>
+        <span class="n">pos</span><span class="p">,</span>
+        <span class="n">node_size</span><span class="o">=</span><span class="mi">250</span><span class="p">,</span>
+        <span class="n">node_color</span><span class="o">=</span><span class="n">v2c_list</span><span class="p">,</span>
+        <span class="n">linewidths</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">nx</span><span class="o">.</span><span class="n">draw_networkx_edges</span><span class="p">(</span>
+        <span class="n">g</span><span class="p">,</span>
+        <span class="n">pos</span><span class="p">,</span>
+        <span class="n">width</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>
+        <span class="n">edge_color</span><span class="o">=</span><span class="s2">"#595959"</span><span class="p">,</span>
+    <span class="p">)</span>
+
+    <span class="c1"># Gives node colors</span>
+    <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">gca</span><span class="p">()</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">collections</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_edgecolor</span><span class="p">(</span><span class="s2">"#595959"</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_axis_off</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">visualize_network</span><span class="p">(</span><span class="n">network</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../../_images/72a828782f742210b1c871422223a7a41834d1a1b44686b98b7ed5f3c1b41b75.png" src="../../_images/72a828782f742210b1c871422223a7a41834d1a1b44686b98b7ed5f3c1b41b75.png" />
+</div>
+</div>
+<p>The network has 18 generators: 2 hydro (cyan), 4 coal (dark gray), 4 solar (yellow), 2 wind (white) and 6 gas (green), plus 100 load nodes (gray).</p>
+<p>Each node has these attributes:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">node_id</span></code>: identifier</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">d</span></code>: demand</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">p_min</span></code>, <code class="docutils literal notranslate"><span class="pre">p_max</span></code>: production bounds</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">c_var</span></code>: variable production cost</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">is_generator</span></code>: whether the node is a generator</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">energy_type</span></code>: generation technology</p></li>
+</ul>
+<p>Filter generators using <code class="docutils literal notranslate"><span class="pre">is_generator</span></code>. They have <span class="math notranslate nohighlight">\(d_i=0\)</span>. Hydro, solar and wind have zero <code class="docutils literal notranslate"><span class="pre">c_var</span></code>; solar and wind have <code class="docutils literal notranslate"><span class="pre">p_min</span> <span class="pre">=</span> <span class="pre">p_max</span></code>, so their available production is fixed.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">example_nodes</span><span class="p">[</span><span class="n">example_nodes</span><span class="o">.</span><span class="n">is_generator</span><span class="p">]</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>node_id</th>
+      <th>d</th>
+      <th>p_min</th>
+      <th>p_max</th>
+      <th>c_var</th>
+      <th>is_generator</th>
+      <th>energy_type</th>
+      <th>instance</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>9</th>
+      <td>9</td>
+      <td>0.0</td>
+      <td>0.000000</td>
+      <td>400.000000</td>
+      <td>0.000000</td>
+      <td>True</td>
+      <td>hydro</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>11</th>
+      <td>11</td>
+      <td>0.0</td>
+      <td>0.000000</td>
+      <td>200.000000</td>
+      <td>0.000000</td>
+      <td>True</td>
+      <td>hydro</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>24</th>
+      <td>24</td>
+      <td>0.0</td>
+      <td>0.000000</td>
+      <td>397.800000</td>
+      <td>28.948321</td>
+      <td>True</td>
+      <td>coal</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>25</th>
+      <td>25</td>
+      <td>0.0</td>
+      <td>0.000000</td>
+      <td>873.000000</td>
+      <td>22.220980</td>
+      <td>True</td>
+      <td>coal</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>30</th>
+      <td>30</td>
+      <td>0.0</td>
+      <td>0.000000</td>
+      <td>612.000000</td>
+      <td>25.993982</td>
+      <td>True</td>
+      <td>coal</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>45</th>
+      <td>45</td>
+      <td>0.0</td>
+      <td>0.000000</td>
+      <td>720.000000</td>
+      <td>24.202306</td>
+      <td>True</td>
+      <td>coal</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>48</th>
+      <td>48</td>
+      <td>0.0</td>
+      <td>0.000000</td>
+      <td>0.000000</td>
+      <td>0.000000</td>
+      <td>True</td>
+      <td>solar</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>53</th>
+      <td>53</td>
+      <td>0.0</td>
+      <td>0.000000</td>
+      <td>0.000000</td>
+      <td>0.000000</td>
+      <td>True</td>
+      <td>solar</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>58</th>
+      <td>58</td>
+      <td>0.0</td>
+      <td>0.000000</td>
+      <td>0.000000</td>
+      <td>0.000000</td>
+      <td>True</td>
+      <td>solar</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>60</th>
+      <td>60</td>
+      <td>0.0</td>
+      <td>0.000000</td>
+      <td>0.000000</td>
+      <td>0.000000</td>
+      <td>True</td>
+      <td>solar</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>64</th>
+      <td>64</td>
+      <td>0.0</td>
+      <td>38.484861</td>
+      <td>38.484861</td>
+      <td>0.000000</td>
+      <td>True</td>
+      <td>wind</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>65</th>
+      <td>65</td>
+      <td>0.0</td>
+      <td>180.602933</td>
+      <td>180.602933</td>
+      <td>0.000000</td>
+      <td>True</td>
+      <td>wind</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>79</th>
+      <td>79</td>
+      <td>0.0</td>
+      <td>0.000000</td>
+      <td>916.200000</td>
+      <td>50.330000</td>
+      <td>True</td>
+      <td>gas</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>86</th>
+      <td>86</td>
+      <td>0.0</td>
+      <td>0.000000</td>
+      <td>360.000000</td>
+      <td>50.330000</td>
+      <td>True</td>
+      <td>gas</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>88</th>
+      <td>88</td>
+      <td>0.0</td>
+      <td>0.000000</td>
+      <td>1146.600000</td>
+      <td>50.330000</td>
+      <td>True</td>
+      <td>gas</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>99</th>
+      <td>99</td>
+      <td>0.0</td>
+      <td>0.000000</td>
+      <td>1175.400000</td>
+      <td>50.330000</td>
+      <td>True</td>
+      <td>gas</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>102</th>
+      <td>102</td>
+      <td>0.0</td>
+      <td>0.000000</td>
+      <td>194.400000</td>
+      <td>50.330000</td>
+      <td>True</td>
+      <td>gas</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>110</th>
+      <td>110</td>
+      <td>0.0</td>
+      <td>0.000000</td>
+      <td>142.200000</td>
+      <td>50.330000</td>
+      <td>True</td>
+      <td>gas</td>
+      <td>0</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+<p>For the load nodes, the only important parameter is the demand <span class="math notranslate nohighlight">\(d_i \geq 0\)</span>. All other parameters are either zero, <code class="docutils literal notranslate"><span class="pre">False</span></code>, or <code class="docutils literal notranslate"><span class="pre">NaN</span></code>.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">example_nodes</span><span class="p">[</span><span class="o">~</span><span class="n">example_nodes</span><span class="o">.</span><span class="n">is_generator</span><span class="p">]</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>node_id</th>
+      <th>d</th>
+      <th>p_min</th>
+      <th>p_max</th>
+      <th>c_var</th>
+      <th>is_generator</th>
+      <th>energy_type</th>
+      <th>instance</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>0</td>
+      <td>28.186145</td>
+      <td>0.0</td>
+      <td>0.0</td>
+      <td>0.0</td>
+      <td>False</td>
+      <td>NaN</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>1</td>
+      <td>10.921628</td>
+      <td>0.0</td>
+      <td>0.0</td>
+      <td>0.0</td>
+      <td>False</td>
+      <td>NaN</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>2</td>
+      <td>22.884795</td>
+      <td>0.0</td>
+      <td>0.0</td>
+      <td>0.0</td>
+      <td>False</td>
+      <td>NaN</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>3</td>
+      <td>21.961682</td>
+      <td>0.0</td>
+      <td>0.0</td>
+      <td>0.0</td>
+      <td>False</td>
+      <td>NaN</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>4</td>
+      <td>0.000000</td>
+      <td>0.0</td>
+      <td>0.0</td>
+      <td>0.0</td>
+      <td>False</td>
+      <td>NaN</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>...</th>
+      <td>...</td>
+      <td>...</td>
+      <td>...</td>
+      <td>...</td>
+      <td>...</td>
+      <td>...</td>
+      <td>...</td>
+      <td>...</td>
+    </tr>
+    <tr>
+      <th>113</th>
+      <td>113</td>
+      <td>4.396000</td>
+      <td>0.0</td>
+      <td>0.0</td>
+      <td>0.0</td>
+      <td>False</td>
+      <td>NaN</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>114</th>
+      <td>114</td>
+      <td>11.864042</td>
+      <td>0.0</td>
+      <td>0.0</td>
+      <td>0.0</td>
+      <td>False</td>
+      <td>NaN</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>115</th>
+      <td>115</td>
+      <td>108.311328</td>
+      <td>0.0</td>
+      <td>0.0</td>
+      <td>0.0</td>
+      <td>False</td>
+      <td>NaN</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>116</th>
+      <td>116</td>
+      <td>10.703998</td>
+      <td>0.0</td>
+      <td>0.0</td>
+      <td>0.0</td>
+      <td>False</td>
+      <td>NaN</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>117</th>
+      <td>117</td>
+      <td>18.242759</td>
+      <td>0.0</td>
+      <td>0.0</td>
+      <td>0.0</td>
+      <td>False</td>
+      <td>NaN</td>
+      <td>0</td>
+    </tr>
+  </tbody>
+</table>
+<p>100 rows × 8 columns</p>
+</div></div></div>
+</div>
+</section>
+<section id="edges">
+<h3>Edges<a class="headerlink" href="#edges" title="Link to this heading">#</a></h3>
+<p>Each of the 179 lines has <code class="docutils literal notranslate"><span class="pre">edge_id</span></code> (its node pair), <code class="docutils literal notranslate"><span class="pre">b</span></code> (susceptance) and <code class="docutils literal notranslate"><span class="pre">f_max</span></code> (capacity).</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">edges_df</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>edge_id</th>
+      <th>b</th>
+      <th>f_max</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>(0, 1)</td>
+      <td>10.0100</td>
+      <td>271</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>(0, 2)</td>
+      <td>23.5849</td>
+      <td>271</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>(3, 4)</td>
+      <td>125.3133</td>
+      <td>316</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>(2, 4)</td>
+      <td>9.2593</td>
+      <td>315</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>(4, 5)</td>
+      <td>18.5185</td>
+      <td>316</td>
+    </tr>
+    <tr>
+      <th>...</th>
+      <td>...</td>
+      <td>...</td>
+      <td>...</td>
+    </tr>
+    <tr>
+      <th>174</th>
+      <td>(64, 65)</td>
+      <td>28.9059</td>
+      <td>1427</td>
+    </tr>
+    <tr>
+      <th>175</th>
+      <td>(67, 68)</td>
+      <td>28.9059</td>
+      <td>1427</td>
+    </tr>
+    <tr>
+      <th>176</th>
+      <td>(80, 79)</td>
+      <td>28.9059</td>
+      <td>1427</td>
+    </tr>
+    <tr>
+      <th>177</th>
+      <td>(86, 85)</td>
+      <td>4.8216</td>
+      <td>253</td>
+    </tr>
+    <tr>
+      <th>178</th>
+      <td>(67, 115)</td>
+      <td>246.9136</td>
+      <td>12992</td>
+    </tr>
+  </tbody>
+</table>
+<p>179 rows × 3 columns</p>
+</div></div></div>
+</div>
+</section>
+<section id="network-data-structure">
+<h3>Network data structure<a class="headerlink" href="#network-data-structure" title="Link to this heading">#</a></h3>
+<p>The data of an instance are stored in nested dictionaries:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">network</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"nodes"</span><span class="p">:</span> <span class="p">{</span><span class="n">i</span><span class="p">:</span> <span class="p">{</span><span class="s2">"attr1"</span><span class="p">:</span>  <span class="mi">1</span><span class="p">,</span> <span class="o">...</span><span class="p">},</span>
+                       <span class="o">...</span>
+                      <span class="p">},</span>
+             <span class="s2">"edges"</span><span class="p">:</span> <span class="p">{(</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">):</span> <span class="p">{</span><span class="s2">"attr1"</span><span class="p">:</span>  <span class="mi">4</span><span class="p">,</span> <span class="s2">"attr2"</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="o">...</span><span class="p">},</span>
+                      <span class="o">...</span>
+                      <span class="p">}</span>
+            <span class="p">}</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">network[&quot;nodes&quot;][i]</span></code> and <code class="docutils literal notranslate"><span class="pre">network[&quot;edges&quot;][i,</span> <span class="pre">j]</span></code> contain the attributes of a node and line. For example,</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">network</span><span class="p">[</span><span class="s2">"nodes"</span><span class="p">][</span><span class="mi">1</span><span class="p">][</span><span class="s2">"d"</span><span class="p">]</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>10.921627803299574
+</pre></div>
+</div>
+</div>
+</div>
+<p>returns demand at node <code class="docutils literal notranslate"><span class="pre">1</span></code>. To list generators:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="p">[</span><span class="n">i</span> <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">data</span> <span class="ow">in</span> <span class="n">network</span><span class="p">[</span><span class="s2">"nodes"</span><span class="p">]</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">if</span> <span class="n">data</span><span class="p">[</span><span class="s2">"is_generator"</span><span class="p">]]</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>[9, 11, 24, 25, 30, 45, 48, 53, 58, 60, 64, 65, 79, 86, 88, 99, 102, 110]
+</pre></div>
+</div>
+</div>
+</div>
+<p>GAMSPy sets and parameters take their records from lists or from pandas DataFrames in long format, with one column per index and a final column for the value. The function <code class="docutils literal notranslate"><span class="pre">network_container</span></code> below creates a GAMSPy container for a network dictionary with these symbols:</p>
+<ul class="simple">
+<li><p>the set <code class="docutils literal notranslate"><span class="pre">V</span></code> of nodes, with alias <code class="docutils literal notranslate"><span class="pre">j</span></code>, and the two-dimensional set <code class="docutils literal notranslate"><span class="pre">E</span></code> of lines <span class="math notranslate nohighlight">\((i, j)\)</span>;</p></li>
+<li><p>the subset <code class="docutils literal notranslate"><span class="pre">G</span></code> of generators, and the set <code class="docutils literal notranslate"><span class="pre">tech_of[i,</span> <span class="pre">k]</span></code> that assigns each generator <span class="math notranslate nohighlight">\(i\)</span> its technology <span class="math notranslate nohighlight">\(k\)</span> (for example <code class="docutils literal notranslate"><span class="pre">gas</span></code> or <code class="docutils literal notranslate"><span class="pre">solar</span></code>);</p></li>
+<li><p>the parameters <code class="docutils literal notranslate"><span class="pre">d</span></code>, <code class="docutils literal notranslate"><span class="pre">p_min</span></code>, <code class="docutils literal notranslate"><span class="pre">p_max</span></code> and <code class="docutils literal notranslate"><span class="pre">c</span></code> indexed by nodes, and <code class="docutils literal notranslate"><span class="pre">b</span></code> and <code class="docutils literal notranslate"><span class="pre">f_max</span></code> indexed by lines.</p></li>
+</ul>
+<p>Set elements in GAMSPy are strings, so the integer node identifiers are converted to strings.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">network_container</span><span class="p">(</span><span class="n">network</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Create a container with the sets and parameters of a network dictionary."""</span>
+    <span class="n">nodes</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="o">.</span><span class="n">from_dict</span><span class="p">(</span><span class="n">network</span><span class="p">[</span><span class="s2">"nodes"</span><span class="p">],</span> <span class="n">orient</span><span class="o">=</span><span class="s2">"index"</span><span class="p">)</span>
+    <span class="n">nodes</span><span class="o">.</span><span class="n">index</span> <span class="o">=</span> <span class="n">nodes</span><span class="o">.</span><span class="n">index</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">str</span><span class="p">)</span>
+    <span class="n">edges</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="o">.</span><span class="n">from_dict</span><span class="p">(</span><span class="n">network</span><span class="p">[</span><span class="s2">"edges"</span><span class="p">],</span> <span class="n">orient</span><span class="o">=</span><span class="s2">"index"</span><span class="p">)</span>
+    <span class="n">edges</span><span class="o">.</span><span class="n">index</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">MultiIndex</span><span class="o">.</span><span class="n">from_tuples</span><span class="p">([(</span><span class="nb">str</span><span class="p">(</span><span class="n">i</span><span class="p">),</span> <span class="nb">str</span><span class="p">(</span><span class="n">j</span><span class="p">))</span> <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">j</span> <span class="ow">in</span> <span class="n">edges</span><span class="o">.</span><span class="n">index</span><span class="p">])</span>
+    <span class="n">technology</span> <span class="o">=</span> <span class="n">nodes</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"energy_type"</span><span class="p">,</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="n">dtype</span><span class="o">=</span><span class="nb">object</span><span class="p">))</span><span class="o">.</span><span class="n">dropna</span><span class="p">()</span>
+
+    <span class="n">m</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Container</span><span class="p">()</span>
+    <span class="n">V</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Set</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"V"</span><span class="p">,</span> <span class="n">records</span><span class="o">=</span><span class="n">nodes</span><span class="o">.</span><span class="n">index</span><span class="p">,</span> <span class="n">description</span><span class="o">=</span><span class="s2">"nodes"</span><span class="p">)</span>
+    <span class="n">j</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Alias</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"j"</span><span class="p">,</span> <span class="n">V</span><span class="p">)</span>
+    <span class="n">gp</span><span class="o">.</span><span class="n">Set</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"E"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="p">[</span><span class="n">V</span><span class="p">,</span> <span class="n">j</span><span class="p">],</span> <span class="n">records</span><span class="o">=</span><span class="n">edges</span><span class="o">.</span><span class="n">index</span><span class="o">.</span><span class="n">to_frame</span><span class="p">(</span><span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">),</span> <span class="n">description</span><span class="o">=</span><span class="s2">"lines"</span><span class="p">)</span>
+    <span class="n">gp</span><span class="o">.</span><span class="n">Set</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"G"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="n">V</span><span class="p">,</span> <span class="n">records</span><span class="o">=</span><span class="n">nodes</span><span class="o">.</span><span class="n">index</span><span class="p">[</span><span class="n">nodes</span><span class="p">[</span><span class="s2">"is_generator"</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">bool</span><span class="p">)],</span> <span class="n">description</span><span class="o">=</span><span class="s2">"generators"</span><span class="p">)</span>
+    <span class="n">k</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Set</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"k"</span><span class="p">,</span> <span class="n">records</span><span class="o">=</span><span class="p">[</span><span class="s2">"solar"</span><span class="p">,</span> <span class="s2">"wind"</span><span class="p">,</span> <span class="s2">"hydro"</span><span class="p">,</span> <span class="s2">"coal"</span><span class="p">,</span> <span class="s2">"gas"</span><span class="p">],</span> <span class="n">description</span><span class="o">=</span><span class="s2">"technologies"</span><span class="p">)</span>
+    <span class="n">gp</span><span class="o">.</span><span class="n">Set</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"tech_of"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="p">[</span><span class="n">V</span><span class="p">,</span> <span class="n">k</span><span class="p">],</span> <span class="n">records</span><span class="o">=</span><span class="n">technology</span><span class="o">.</span><span class="n">reset_index</span><span class="p">(),</span> <span class="n">description</span><span class="o">=</span><span class="s2">"generator technology"</span><span class="p">)</span>
+
+    <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"d"</span><span class="p">,</span> <span class="s2">"p_min"</span><span class="p">,</span> <span class="s2">"p_max"</span><span class="p">]:</span>
+        <span class="n">gp</span><span class="o">.</span><span class="n">Parameter</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="n">V</span><span class="p">,</span> <span class="n">records</span><span class="o">=</span><span class="n">nodes</span><span class="p">[</span><span class="n">name</span><span class="p">]</span><span class="o">.</span><span class="n">reset_index</span><span class="p">())</span>
+    <span class="n">gp</span><span class="o">.</span><span class="n">Parameter</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"c"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="n">V</span><span class="p">,</span> <span class="n">records</span><span class="o">=</span><span class="n">nodes</span><span class="p">[</span><span class="s2">"c_var"</span><span class="p">]</span><span class="o">.</span><span class="n">reset_index</span><span class="p">(),</span> <span class="n">description</span><span class="o">=</span><span class="s2">"unit production cost"</span><span class="p">)</span>
+    <span class="n">gp</span><span class="o">.</span><span class="n">Parameter</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"b"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="p">[</span><span class="n">V</span><span class="p">,</span> <span class="n">j</span><span class="p">],</span> <span class="n">records</span><span class="o">=</span><span class="n">edges</span><span class="p">[</span><span class="s2">"b"</span><span class="p">]</span><span class="o">.</span><span class="n">reset_index</span><span class="p">(),</span> <span class="n">description</span><span class="o">=</span><span class="s2">"susceptance"</span><span class="p">)</span>
+    <span class="n">gp</span><span class="o">.</span><span class="n">Parameter</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"f_max"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="p">[</span><span class="n">V</span><span class="p">,</span> <span class="n">j</span><span class="p">],</span> <span class="n">records</span><span class="o">=</span><span class="n">edges</span><span class="p">[</span><span class="s2">"f_max"</span><span class="p">]</span><span class="o">.</span><span class="n">reset_index</span><span class="p">(),</span> <span class="n">description</span><span class="o">=</span><span class="s2">"line capacity"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">m</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="instances">
+<h3>Instances<a class="headerlink" href="#instances" title="Link to this heading">#</a></h3>
+<p>The list <code class="docutils literal notranslate"><span class="pre">I</span></code> contains 96 independent 15-minute instances spanning one day, with varying demand and renewable generation. <code class="docutils literal notranslate"><span class="pre">I[0]</span></code> covers <code class="docutils literal notranslate"><span class="pre">[00:00,</span> <span class="pre">00:15]</span></code>, and <code class="docutils literal notranslate"><span class="pre">I[95]</span></code> is the last interval. Decisions are not coupled across intervals.</p>
+<p>All instances share the same network, technologies and costs; only <code class="docutils literal notranslate"><span class="pre">d</span></code>, <code class="docutils literal notranslate"><span class="pre">p_min</span></code> and <code class="docutils literal notranslate"><span class="pre">p_max</span></code> change. We therefore build each model once and solve the instances one after the other: the function <code class="docutils literal notranslate"><span class="pre">solve_instances</span></code> replaces the records of these three parameters with the data of an instance and solves the model again. GAMSPy regenerates the model from the current data at each <code class="docutils literal notranslate"><span class="pre">solve()</span></code>.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">solve_instances</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">instances</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Solve a model for each instance by updating the node parameters; return the optimal costs."""</span>
+    <span class="n">m</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">container</span>
+    <span class="n">costs</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">instance</span> <span class="ow">in</span> <span class="n">instances</span><span class="p">:</span>
+        <span class="n">nodes</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="o">.</span><span class="n">from_dict</span><span class="p">(</span><span class="n">instance</span><span class="p">[</span><span class="s2">"nodes"</span><span class="p">],</span> <span class="n">orient</span><span class="o">=</span><span class="s2">"index"</span><span class="p">)</span>
+        <span class="n">nodes</span><span class="o">.</span><span class="n">index</span> <span class="o">=</span> <span class="n">nodes</span><span class="o">.</span><span class="n">index</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">str</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"d"</span><span class="p">,</span> <span class="s2">"p_min"</span><span class="p">,</span> <span class="s2">"p_max"</span><span class="p">]:</span>
+            <span class="n">m</span><span class="p">[</span><span class="n">name</span><span class="p">]</span><span class="o">.</span><span class="n">setRecords</span><span class="p">(</span><span class="n">nodes</span><span class="p">[</span><span class="n">name</span><span class="p">]</span><span class="o">.</span><span class="n">reset_index</span><span class="p">())</span>
+        <span class="n">model</span><span class="o">.</span><span class="n">solve</span><span class="p">(</span><span class="n">solver</span><span class="o">=</span><span class="n">SOLVER</span><span class="p">)</span>
+        <span class="c1"># MIP solves that stop within HiGHS's default relative gap report the status Integer</span>
+        <span class="k">assert</span> <span class="n">model</span><span class="o">.</span><span class="n">status</span> <span class="ow">in</span> <span class="p">(</span><span class="n">gp</span><span class="o">.</span><span class="n">ModelStatus</span><span class="o">.</span><span class="n">OptimalGlobal</span><span class="p">,</span> <span class="n">gp</span><span class="o">.</span><span class="n">ModelStatus</span><span class="o">.</span><span class="n">Integer</span><span class="p">)</span>
+        <span class="n">costs</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">objective_value</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">costs</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="solving-the-opf-problem">
+<h2>Solving the OPF problem<a class="headerlink" href="#solving-the-opf-problem" title="Link to this heading">#</a></h2>
+<p>We split each flow into nonnegative parts <span class="math notranslate nohighlight">\(f^+_{ij}\)</span> and <span class="math notranslate nohighlight">\(f^-_{ij}\)</span> to express the absolute-flow limits linearly.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{align*}
+\min       \, &amp; \sum_{i \in V} c_i p_i \\
+\text{s.t.} \, &amp; \sum_{j: (i, j) \in E} (f^+_{ij} - f^-_{ij}) - \sum_{j: (j, i) \in E} (f^+_{ji} - f^-_{ji}) = p_i - d_i &amp; \forall \, i \in V,\\
+            &amp; f^+_{ij} - f^-_{ij} =  b_{ij}(\theta_i - \theta_j), &amp; \forall \, (i, j) \in E\\
+            &amp; f^+_{ij} + f^-_{ij} \leq  f_{ij}^{\max} &amp; \forall \,(i, j) \in E\\
+            &amp; p_{i}^{\min } \leq p_{i} \leq p_{i}^{\max } &amp; \forall \,i \in V \\
+            &amp; p_i \geq 0  &amp; \forall \,i \in V\\
+            &amp; \theta_i \in \mathbb{R} &amp; \forall \,i \in V\\
+            &amp; f_{ij}^+, f_{ij}^- \geq 0 &amp; \forall \,(i, j) \in E.
+\end{align*}
+\end{split}\]</div>
+<p>We implement this model in GAMSPy, solve all 96 instances and report their average objective value. The variables and the flow equations are shared by the three models of this notebook, so the function <code class="docutils literal notranslate"><span class="pre">opf_flow_model</span></code> adds them to a container created by <code class="docutils literal notranslate"><span class="pre">network_container</span></code>. In the sums, a condition such as <code class="docutils literal notranslate"><span class="pre">E[i,</span> <span class="pre">j]</span></code> restricts the summation to the lines that leave node <span class="math notranslate nohighlight">\(i\)</span>.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">opf_flow_model</span><span class="p">(</span><span class="n">network</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Create a container with the network data, the variables and the flow equations."""</span>
+    <span class="n">m</span> <span class="o">=</span> <span class="n">network_container</span><span class="p">(</span><span class="n">network</span><span class="p">)</span>
+    <span class="n">V</span><span class="p">,</span> <span class="n">j</span><span class="p">,</span> <span class="n">E</span><span class="p">,</span> <span class="n">d</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">f_max</span> <span class="o">=</span> <span class="n">m</span><span class="p">[</span><span class="s2">"V"</span><span class="p">],</span> <span class="n">m</span><span class="p">[</span><span class="s2">"j"</span><span class="p">],</span> <span class="n">m</span><span class="p">[</span><span class="s2">"E"</span><span class="p">],</span> <span class="n">m</span><span class="p">[</span><span class="s2">"d"</span><span class="p">],</span> <span class="n">m</span><span class="p">[</span><span class="s2">"b"</span><span class="p">],</span> <span class="n">m</span><span class="p">[</span><span class="s2">"f_max"</span><span class="p">]</span>
+    <span class="n">i</span> <span class="o">=</span> <span class="n">V</span>
+
+    <span class="c1"># Declare decision variables</span>
+    <span class="n">p</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Variable</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"p"</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="s2">"positive"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="n">V</span><span class="p">)</span>
+    <span class="n">theta</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Variable</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"theta"</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="s2">"free"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="n">V</span><span class="p">)</span>
+    <span class="n">fabs</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Variable</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"fabs"</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="s2">"positive"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="p">[</span><span class="n">V</span><span class="p">,</span> <span class="n">j</span><span class="p">])</span>
+    <span class="n">fp</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Variable</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"fp"</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="s2">"positive"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="p">[</span><span class="n">V</span><span class="p">,</span> <span class="n">j</span><span class="p">])</span>
+    <span class="n">fm</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Variable</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"fm"</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="s2">"positive"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="p">[</span><span class="n">V</span><span class="p">,</span> <span class="n">j</span><span class="p">])</span>
+
+    <span class="c1"># Declare constraints</span>
+    <span class="n">outgoing_flow</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Sum</span><span class="p">(</span><span class="n">E</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">],</span> <span class="n">fp</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">]</span> <span class="o">-</span> <span class="n">fm</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">])</span>
+    <span class="n">incoming_flow</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Sum</span><span class="p">(</span><span class="n">E</span><span class="p">[</span><span class="n">j</span><span class="p">,</span> <span class="n">i</span><span class="p">],</span> <span class="n">fp</span><span class="p">[</span><span class="n">j</span><span class="p">,</span> <span class="n">i</span><span class="p">]</span> <span class="o">-</span> <span class="n">fm</span><span class="p">[</span><span class="n">j</span><span class="p">,</span> <span class="n">i</span><span class="p">])</span>
+
+    <span class="n">flow_conservation</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Equation</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"flow_conservation"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="n">V</span><span class="p">)</span>
+    <span class="n">flow_conservation</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">outgoing_flow</span> <span class="o">-</span> <span class="n">incoming_flow</span> <span class="o">==</span> <span class="n">p</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">-</span> <span class="n">d</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
+
+    <span class="n">susceptance</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Equation</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"susceptance"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="p">[</span><span class="n">V</span><span class="p">,</span> <span class="n">j</span><span class="p">])</span>
+    <span class="n">susceptance</span><span class="p">[</span><span class="n">E</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">]]</span> <span class="o">=</span> <span class="n">fp</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">]</span> <span class="o">-</span> <span class="n">fm</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">]</span> <span class="o">==</span> <span class="n">b</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">]</span> <span class="o">*</span> <span class="p">(</span><span class="n">theta</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">-</span> <span class="n">theta</span><span class="p">[</span><span class="n">j</span><span class="p">])</span>
+
+    <span class="n">abs_flow</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Equation</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"abs_flow"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="p">[</span><span class="n">V</span><span class="p">,</span> <span class="n">j</span><span class="p">])</span>
+    <span class="n">abs_flow</span><span class="p">[</span><span class="n">E</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">]]</span> <span class="o">=</span> <span class="n">fabs</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">]</span> <span class="o">==</span> <span class="n">fp</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">]</span> <span class="o">+</span> <span class="n">fm</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">]</span>
+
+    <span class="n">flows_upper_bound</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Equation</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"flows_upper_bound"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="p">[</span><span class="n">V</span><span class="p">,</span> <span class="n">j</span><span class="p">])</span>
+    <span class="n">flows_upper_bound</span><span class="p">[</span><span class="n">E</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">]]</span> <span class="o">=</span> <span class="n">fabs</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="n">f_max</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">]</span>
+
+    <span class="k">return</span> <span class="n">m</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">OPF1</span><span class="p">(</span><span class="n">network</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Build the optimal power flow model for a network dictionary."""</span>
+    <span class="n">m</span> <span class="o">=</span> <span class="n">opf_flow_model</span><span class="p">(</span><span class="n">network</span><span class="p">)</span>
+    <span class="n">i</span><span class="p">,</span> <span class="n">G</span><span class="p">,</span> <span class="n">p</span><span class="p">,</span> <span class="n">c</span><span class="p">,</span> <span class="n">p_min</span><span class="p">,</span> <span class="n">p_max</span> <span class="o">=</span> <span class="n">m</span><span class="p">[</span><span class="s2">"V"</span><span class="p">],</span> <span class="n">m</span><span class="p">[</span><span class="s2">"G"</span><span class="p">],</span> <span class="n">m</span><span class="p">[</span><span class="s2">"p"</span><span class="p">],</span> <span class="n">m</span><span class="p">[</span><span class="s2">"c"</span><span class="p">],</span> <span class="n">m</span><span class="p">[</span><span class="s2">"p_min"</span><span class="p">],</span> <span class="n">m</span><span class="p">[</span><span class="s2">"p_max"</span><span class="p">]</span>
+
+    <span class="n">generation_upper_bound</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Equation</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"generation_upper_bound"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="n">i</span><span class="p">)</span>
+    <span class="n">generation_upper_bound</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">p</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="n">p_max</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
+
+    <span class="n">generation_lower_bound</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Equation</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"generation_lower_bound"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="n">i</span><span class="p">)</span>
+    <span class="n">generation_lower_bound</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">p_min</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="n">p</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
+
+    <span class="k">return</span> <span class="n">gp</span><span class="o">.</span><span class="n">Model</span><span class="p">(</span>
+        <span class="n">m</span><span class="p">,</span>
+        <span class="s2">"OPF1"</span><span class="p">,</span>
+        <span class="n">equations</span><span class="o">=</span><span class="n">m</span><span class="o">.</span><span class="n">getEquations</span><span class="p">(),</span>
+        <span class="n">problem</span><span class="o">=</span><span class="s2">"LP"</span><span class="p">,</span>
+        <span class="n">sense</span><span class="o">=</span><span class="s2">"min"</span><span class="p">,</span>
+        <span class="n">objective</span><span class="o">=</span><span class="n">gp</span><span class="o">.</span><span class="n">Sum</span><span class="p">(</span><span class="n">G</span><span class="p">,</span> <span class="n">c</span><span class="p">[</span><span class="n">G</span><span class="p">]</span> <span class="o">*</span> <span class="n">p</span><span class="p">[</span><span class="n">G</span><span class="p">]),</span>
+    <span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">sol1</span> <span class="o">=</span> <span class="n">solve_instances</span><span class="p">(</span><span class="n">OPF1</span><span class="p">(</span><span class="n">network</span><span class="p">),</span> <span class="n">I</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"The average objective value over all instances is: </span><span class="si">{</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">sol1</span><span class="p">)</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>The average objective value over all instances is: 38507.23
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="strict-fossil-fuel-policy-part-1">
+<span id="strict-fossil-fuel-policy-pt-1"></span><h2>Strict fossil fuel policy, part 1<a class="headerlink" href="#strict-fossil-fuel-policy-part-1" title="Link to this heading">#</a></h2>
+<p>In this policy scenario, at most 2 gas plants and 1 coal plant may be active in each interval; inactive plants cannot produce electricity. The variables <span class="math notranslate nohighlight">\(x_i\)</span>, <span class="math notranslate nohighlight">\(i\in V\)</span>, indicate whether generator <span class="math notranslate nohighlight">\(i\)</span> is active:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{align*}
+\min        \, &amp; \sum_{i \in V} c_i p_i \\
+\text{s.t.} \, &amp; \sum_{j: (i, j) \in E} (f^+_{ij} - f^-_{ij}) - \sum_{j: (j, i) \in E} (f^+_{ji} - f^-_{ji}) = p_i - d_i &amp; \forall \, i \in V\\
+            &amp; f^+_{ij} - f^-_{ij} =  b_{ij}(\theta_i - \theta_j) &amp; \forall \, (i, j) \in E \\
+            &amp; f^{abs}_{ij} = f^+_{ij} + f^-_{ij} &amp; \forall \, (i, j) \in E \\
+            &amp; f_{ij}^{abs} \leq  f_{ij}^{\max}    &amp; \forall \, (i, j) \in E\\
+            &amp; p_{i}^{\min } x_i \leq p_{i} \leq p_{i}^{\max } x_i        &amp; \forall \, i \in V \\
+            &amp; \sum_{i \in \mathcal{G}_{\text{gas}}} x_i \leq 2 &amp; \\
+            &amp; \sum_{i \in \mathcal{G}_{\text{coal}}} x_i \leq 1 &amp;  \\
+            &amp; p_i \geq 0        &amp; \forall \, i \in V\\
+            &amp; \theta_i \in \mathbb{R} &amp; \forall \,i \in V \\
+            &amp; f_{ij}^+, f_{ij}^-, f_{ij}^{abs} \geq 0                 &amp; \forall \,(i, j) \in E\\
+            &amp; x_i  \in \{0, 1\} &amp; \forall \,i \in V.
+\end{align*}
+\end{split}\]</div>
+<p>As before, we solve all 96 instances and report the average objective value. The sum over the gas plants <span class="math notranslate nohighlight">\(\mathcal{G}_{\text{gas}}\)</span> is written <code class="docutils literal notranslate"><span class="pre">gp.Sum(tech_of[i,</span> <span class="pre">&quot;gas&quot;],</span> <span class="pre">x[i])</span></code>, which sums over the nodes <span class="math notranslate nohighlight">\(i\)</span> whose technology is gas.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">OPF2</span><span class="p">(</span><span class="n">network</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Build the optimal power flow model with the strict fossil fuel policy."""</span>
+    <span class="n">m</span> <span class="o">=</span> <span class="n">opf_flow_model</span><span class="p">(</span><span class="n">network</span><span class="p">)</span>
+    <span class="n">i</span><span class="p">,</span> <span class="n">G</span><span class="p">,</span> <span class="n">tech_of</span><span class="p">,</span> <span class="n">p</span><span class="p">,</span> <span class="n">c</span><span class="p">,</span> <span class="n">p_min</span><span class="p">,</span> <span class="n">p_max</span> <span class="o">=</span> <span class="n">m</span><span class="p">[</span><span class="s2">"V"</span><span class="p">],</span> <span class="n">m</span><span class="p">[</span><span class="s2">"G"</span><span class="p">],</span> <span class="n">m</span><span class="p">[</span><span class="s2">"tech_of"</span><span class="p">],</span> <span class="n">m</span><span class="p">[</span><span class="s2">"p"</span><span class="p">],</span> <span class="n">m</span><span class="p">[</span><span class="s2">"c"</span><span class="p">],</span> <span class="n">m</span><span class="p">[</span><span class="s2">"p_min"</span><span class="p">],</span> <span class="n">m</span><span class="p">[</span><span class="s2">"p_max"</span><span class="p">]</span>
+
+    <span class="n">x</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Variable</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"x"</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="s2">"binary"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="n">i</span><span class="p">)</span>
+
+    <span class="n">generation_upper_bound</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Equation</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"generation_upper_bound"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="n">i</span><span class="p">)</span>
+    <span class="n">generation_upper_bound</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">p</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="n">p_max</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">*</span> <span class="n">x</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
+
+    <span class="n">generation_lower_bound</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Equation</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"generation_lower_bound"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="n">i</span><span class="p">)</span>
+    <span class="n">generation_lower_bound</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">p_min</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">*</span> <span class="n">x</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="n">p</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
+
+    <span class="n">max_gas_plants</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Equation</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"max_gas_plants"</span><span class="p">)</span>
+    <span class="n">max_gas_plants</span><span class="p">[</span><span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Sum</span><span class="p">(</span><span class="n">tech_of</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="s2">"gas"</span><span class="p">],</span> <span class="n">x</span><span class="p">[</span><span class="n">i</span><span class="p">])</span> <span class="o">&lt;=</span> <span class="mi">2</span>
+
+    <span class="n">max_coal_plants</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Equation</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"max_coal_plants"</span><span class="p">)</span>
+    <span class="n">max_coal_plants</span><span class="p">[</span><span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Sum</span><span class="p">(</span><span class="n">tech_of</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="s2">"coal"</span><span class="p">],</span> <span class="n">x</span><span class="p">[</span><span class="n">i</span><span class="p">])</span> <span class="o">&lt;=</span> <span class="mi">1</span>
+
+    <span class="k">return</span> <span class="n">gp</span><span class="o">.</span><span class="n">Model</span><span class="p">(</span>
+        <span class="n">m</span><span class="p">,</span>
+        <span class="s2">"OPF2"</span><span class="p">,</span>
+        <span class="n">equations</span><span class="o">=</span><span class="n">m</span><span class="o">.</span><span class="n">getEquations</span><span class="p">(),</span>
+        <span class="n">problem</span><span class="o">=</span><span class="s2">"MIP"</span><span class="p">,</span>
+        <span class="n">sense</span><span class="o">=</span><span class="s2">"min"</span><span class="p">,</span>
+        <span class="n">objective</span><span class="o">=</span><span class="n">gp</span><span class="o">.</span><span class="n">Sum</span><span class="p">(</span><span class="n">G</span><span class="p">,</span> <span class="n">c</span><span class="p">[</span><span class="n">G</span><span class="p">]</span> <span class="o">*</span> <span class="n">p</span><span class="p">[</span><span class="n">G</span><span class="p">]),</span>
+    <span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">sol2</span> <span class="o">=</span> <span class="n">solve_instances</span><span class="p">(</span><span class="n">OPF2</span><span class="p">(</span><span class="n">network</span><span class="p">),</span> <span class="n">I</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"The average objective value over all instances is: </span><span class="si">{</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">sol2</span><span class="p">)</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>The average objective value over all instances is: 53120.81
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="strict-fossil-fuel-policy-part-2">
+<span id="strict-fossil-fuel-policy-pt-2"></span><h2>Strict fossil fuel policy, part 2<a class="headerlink" href="#strict-fossil-fuel-policy-part-2" title="Link to this heading">#</a></h2>
+<p>We relax the policy when renewable generation is low: the limits of 2 gas plants and 1 coal plant apply only when total solar, wind and hydro production exceeds 1000. Otherwise, the generator-count limits are lifted. We represent these alternatives with big-<span class="math notranslate nohighlight">\(M\)</span> constraints:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{align*}
+\min        \, &amp; \sum_{i \in V} c_i p_i \\
+\text{s.t.} \, &amp; \sum_{j: (i, j) \in E} (f^+_{ij} - f^-_{ij}) - \sum_{j: (j, i) \in E} (f^+_{ji} - f^-_{ji}) = p_i - d_i &amp; \forall \, i \in V\\
+            &amp; f^+_{ij} - f^-_{ij} =  b_{ij}(\theta_i - \theta_j) &amp; \forall \, (i, j) \in E\\
+            &amp; f^{abs}_{ij} = f^+_{ij} + f^-_{ij} &amp; \forall \, (i, j) \in E\\
+            &amp; f_{ij}^{abs} \leq  f_{ij}^{\max} &amp; \forall \,(i, j) \in E\\
+            &amp; p_{i}^{\min } x_i \leq p_{i} \leq p_{i}^{\max } x_i        &amp; \forall \,i \in V\\
+            &amp; \sum_{i \in \mathcal{G}_{\text{gas}}} x_i \leq 2 + (1-y)M_0 &amp; \\
+            &amp; \sum_{i \in \mathcal{G}_{\text{coal}}} x_i \leq 1 + (1-y)M_1 &amp; \\
+            &amp; \sum_{i \in \mathcal{G}_\text{solar}} p_i + \sum_{i \in \mathcal{G}_\text{wind}} p_i + \sum_{i \in \mathcal{G}_\text{hydro}} p_i \leq 1000 + yM_2&amp;\\
+            &amp; p_i \geq 0        &amp; \forall \,i \in V\\
+            &amp; \theta_i \in \mathbb{R} &amp; \forall \,i \in V \\
+            &amp; f_{ij}^+, f_{ij}^-, f_{ij}^{abs} \geq 0                 &amp; \forall \,(i, j) \in E \\
+            &amp; x_i  \in \{0, 1\} &amp; \forall \,i \in V\\
+            &amp; y \in \{0, 1\} &amp;\\
+\end{align*}
+\end{split}\]</div>
+<p>We again solve all 96 instances and report the average cost. The big-<span class="math notranslate nohighlight">\(M\)</span> value <span class="math notranslate nohighlight">\(M_2\)</span> is the maximum total renewable production minus 1000. It depends on the instance through <span class="math notranslate nohighlight">\(p^{\max}_i\)</span>, so we write it as a GAMSPy expression of the parameter <code class="docutils literal notranslate"><span class="pre">p_max</span></code>, which is evaluated with the data of each instance when the model is generated.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">OPF3</span><span class="p">(</span><span class="n">network</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Build the optimal power flow model with the relaxed fossil fuel policy."""</span>
+    <span class="n">m</span> <span class="o">=</span> <span class="n">opf_flow_model</span><span class="p">(</span><span class="n">network</span><span class="p">)</span>
+    <span class="n">i</span><span class="p">,</span> <span class="n">k</span><span class="p">,</span> <span class="n">G</span><span class="p">,</span> <span class="n">tech_of</span> <span class="o">=</span> <span class="n">m</span><span class="p">[</span><span class="s2">"V"</span><span class="p">],</span> <span class="n">m</span><span class="p">[</span><span class="s2">"k"</span><span class="p">],</span> <span class="n">m</span><span class="p">[</span><span class="s2">"G"</span><span class="p">],</span> <span class="n">m</span><span class="p">[</span><span class="s2">"tech_of"</span><span class="p">]</span>
+    <span class="n">p</span><span class="p">,</span> <span class="n">c</span><span class="p">,</span> <span class="n">p_min</span><span class="p">,</span> <span class="n">p_max</span> <span class="o">=</span> <span class="n">m</span><span class="p">[</span><span class="s2">"p"</span><span class="p">],</span> <span class="n">m</span><span class="p">[</span><span class="s2">"c"</span><span class="p">],</span> <span class="n">m</span><span class="p">[</span><span class="s2">"p_min"</span><span class="p">],</span> <span class="n">m</span><span class="p">[</span><span class="s2">"p_max"</span><span class="p">]</span>
+
+    <span class="n">x</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Variable</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"x"</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="s2">"binary"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="n">i</span><span class="p">)</span>
+    <span class="n">y</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Variable</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"y"</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="s2">"binary"</span><span class="p">)</span>
+
+    <span class="n">renewable</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Set</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"renewable"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="n">k</span><span class="p">,</span> <span class="n">records</span><span class="o">=</span><span class="p">[</span><span class="s2">"solar"</span><span class="p">,</span> <span class="s2">"wind"</span><span class="p">,</span> <span class="s2">"hydro"</span><span class="p">])</span>
+
+    <span class="c1"># Big-Ms</span>
+    <span class="n">max_total_renewable_production</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Sum</span><span class="p">(</span><span class="n">tech_of</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">renewable</span><span class="p">],</span> <span class="n">p_max</span><span class="p">[</span><span class="n">i</span><span class="p">])</span>
+    <span class="n">M</span> <span class="o">=</span> <span class="p">[</span><span class="mi">4</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="n">max_total_renewable_production</span> <span class="o">-</span> <span class="mi">1000</span><span class="p">]</span>
+
+    <span class="n">generation_upper_bound</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Equation</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"generation_upper_bound"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="n">i</span><span class="p">)</span>
+    <span class="n">generation_upper_bound</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">p</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="n">p_max</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">*</span> <span class="n">x</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
+
+    <span class="n">generation_lower_bound</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Equation</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"generation_lower_bound"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="n">i</span><span class="p">)</span>
+    <span class="n">generation_lower_bound</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">p_min</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">*</span> <span class="n">x</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="n">p</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
+
+    <span class="n">max_gas_plants</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Equation</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"max_gas_plants"</span><span class="p">)</span>
+    <span class="n">max_gas_plants</span><span class="p">[</span><span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Sum</span><span class="p">(</span><span class="n">tech_of</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="s2">"gas"</span><span class="p">],</span> <span class="n">x</span><span class="p">[</span><span class="n">i</span><span class="p">])</span> <span class="o">&lt;=</span> <span class="mi">2</span> <span class="o">+</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">y</span><span class="p">)</span> <span class="o">*</span> <span class="n">M</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+
+    <span class="n">max_coal_plants</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Equation</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"max_coal_plants"</span><span class="p">)</span>
+    <span class="n">max_coal_plants</span><span class="p">[</span><span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Sum</span><span class="p">(</span><span class="n">tech_of</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="s2">"coal"</span><span class="p">],</span> <span class="n">x</span><span class="p">[</span><span class="n">i</span><span class="p">])</span> <span class="o">&lt;=</span> <span class="mi">1</span> <span class="o">+</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">y</span><span class="p">)</span> <span class="o">*</span> <span class="n">M</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+
+    <span class="n">renewable_energy_production</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Equation</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"renewable_energy_production"</span><span class="p">)</span>
+    <span class="n">renewable_energy_production</span><span class="p">[</span><span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Sum</span><span class="p">(</span><span class="n">tech_of</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">renewable</span><span class="p">],</span> <span class="n">p</span><span class="p">[</span><span class="n">i</span><span class="p">])</span> <span class="o">&lt;=</span> <span class="mi">1000</span> <span class="o">+</span> <span class="n">y</span> <span class="o">*</span> <span class="n">M</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span>
+
+    <span class="k">return</span> <span class="n">gp</span><span class="o">.</span><span class="n">Model</span><span class="p">(</span>
+        <span class="n">m</span><span class="p">,</span>
+        <span class="s2">"OPF3"</span><span class="p">,</span>
+        <span class="n">equations</span><span class="o">=</span><span class="n">m</span><span class="o">.</span><span class="n">getEquations</span><span class="p">(),</span>
+        <span class="n">problem</span><span class="o">=</span><span class="s2">"MIP"</span><span class="p">,</span>
+        <span class="n">sense</span><span class="o">=</span><span class="s2">"min"</span><span class="p">,</span>
+        <span class="n">objective</span><span class="o">=</span><span class="n">gp</span><span class="o">.</span><span class="n">Sum</span><span class="p">(</span><span class="n">G</span><span class="p">,</span> <span class="n">c</span><span class="p">[</span><span class="n">G</span><span class="p">]</span> <span class="o">*</span> <span class="n">p</span><span class="p">[</span><span class="n">G</span><span class="p">]),</span>
+    <span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">sol3</span> <span class="o">=</span> <span class="n">solve_instances</span><span class="p">(</span><span class="n">OPF3</span><span class="p">(</span><span class="n">network</span><span class="p">),</span> <span class="n">I</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"The average objective value over all instances is: </span><span class="si">{</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">sol3</span><span class="p">)</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>The average objective value over all instances is: 41608.73
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="comparing-the-three-models">
+<h2>Comparing the three models<a class="headerlink" href="#comparing-the-three-models" title="Link to this heading">#</a></h2>
+<p>We plot the 96 objective values for each model and interpret their differences below.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">objs</span> <span class="o">=</span> <span class="p">[</span><span class="n">sol1</span><span class="p">,</span> <span class="n">sol2</span><span class="p">,</span> <span class="n">sol3</span><span class="p">]</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">objs</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">color</span><span class="o">=</span><span class="s2">"blue"</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"OPF1"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">objs</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">color</span><span class="o">=</span><span class="s2">"green"</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"OPF2"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">objs</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span> <span class="n">color</span><span class="o">=</span><span class="s2">"orange"</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"OPF3"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s2">"Optimal objective values over all instances and models"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s2">"Instance number"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s2">"Optimal objective value"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">legend</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../../_images/a153132f8e77ad7452a0ce49e8767ce80de8fdd10d8b51efcd9d6df8b7f0bd01.png" src="../../_images/a153132f8e77ad7452a0ce49e8767ce80de8fdd10d8b51efcd9d6df8b7f0bd01.png" />
+</div>
+</div>
+<p>The goal is to minimize energy-dispatch costs. OPF1 is the base model without plant-activation decisions. OPF2 limits the number of active gas and coal plants, while OPF3 applies those limits only when renewable production exceeds 1000.</p>
+<p>Let <span class="math notranslate nohighlight">\(F_2,F_3\)</span> denote the feasible regions projected onto the common production and flow variables. Any OPF2 solution is also feasible for OPF3 by selecting its restricted-generator alternative. Thus <span class="math notranslate nohighlight">\(F_2\subseteq F_3\)</span>, and the minimum costs satisfy <span class="math notranslate nohighlight">\(v_3\leq v_2\)</span>.</p>
+<p>OPF3 can instead keep renewable production at or below 1000 and lift the generator-count limits. Its optimum need not equal either of the other two optima: this renewable-production cap makes its second alternative different from OPF1.</p>
+<p>In the 96 instances plotted above, the costs satisfy <span class="math notranslate nohighlight">\(v_1\leq v_3\leq v_2\)</span>. The comparison with OPF1 is an observation for these data, rather than a general feasible-region inclusion: OPF2 and OPF3 can deactivate wind or solar plants through <span class="math notranslate nohighlight">\(x_i\)</span>, whereas OPF1 enforces their positive minimum-output bounds.</p>
+</section>
+<section id="a-line-switching-variant">
+<h2>A line-switching variant<a class="headerlink" href="#a-line-switching-variant" title="Link to this heading">#</a></h2>
+<p>The three models above keep the transmission network fixed. We now allow a limited number of existing lines to be opened. Opening a line sets its flow to zero and removes its phase-angle equation; keeping that equation with zero flow would incorrectly force its endpoint angles to coincide. The signed-flow variables in this section replace the split flows used above.</p>
+<p>Let <span class="math notranslate nohighlight">\(S\subseteq E\)</span> contain the switchable lines and let <span class="math notranslate nohighlight">\(z_{ij}=1\)</span> mean that line <span class="math notranslate nohighlight">\((i,j)\in S\)</span> is active. All lines in <span class="math notranslate nohighlight">\(E\setminus S\)</span> remain active. We retain OPF1’s generation bounds, costs and nodal balances, and replace the line constraints by</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{aligned}
+-f^{\max}_{ij}z_{ij}\leq f_{ij}&amp;\leq f^{\max}_{ij}z_{ij}, &amp;&amp;\forall (i,j)\in S,\\
+-M_{ij}(1-z_{ij})\leq f_{ij}-b_{ij}(\theta_i-\theta_j)&amp;\leq M_{ij}(1-z_{ij}), &amp;&amp;\forall (i,j)\in S,\\
+\sum_{(i,j)\in S}(1-z_{ij})&amp;\leq K,\\
+z_{ij}&amp;\in\{0,1\}, &amp;&amp;\forall (i,j)\in S.
+\end{aligned}
+\end{split}\]</div>
+<p>For fixed lines we retain <span class="math notranslate nohighlight">\(|f_{ij}|\leq f^{\max}_{ij}\)</span> and <span class="math notranslate nohighlight">\(f_{ij}=b_{ij}(\theta_i-\theta_j)\)</span>. We fix one reference angle to zero. This is a mixed-integer linear optimization problem, which HiGHS can solve.</p>
+<p>For this teaching variant the permanently active lines must form a connected backbone. Along a fixed line, <span class="math notranslate nohighlight">\(|\theta_i-\theta_j|\leq f^{\max}_{ij}/b_{ij}\)</span>. Adding these inequalities along any backbone path between the endpoints of a switchable line gives a valid bound on its angle difference. The code uses the shortest such path, weighted by <span class="math notranslate nohighlight">\(f^{\max}/b\)</span>, and sets <span class="math notranslate nohighlight">\(M_{ij}\)</span> to its length times <span class="math notranslate nohighlight">\(b_{ij}\)</span>. Thus opening a line releases its physical equation without imposing an arbitrary numerical bound. The connected backbone also prevents islanding; choosing all lines freely would require a different formulation.</p>
+<p>The function below builds the model. <code class="docutils literal notranslate"><span class="pre">max_open</span></code> is <span class="math notranslate nohighlight">\(K\)</span>, the maximum number of open lines; the initial comparison has all lines active. This represents opening and reclosing existing transmission lines, not building new infrastructure. The plant-activation policies of OPF2 and OPF3 are not included in this extension.</p>
+<p>In the GAMSPy implementation, the status variable <span class="math notranslate nohighlight">\(z_{ij}\)</span> is declared for all lines and fixed to 1 for the lines in <span class="math notranslate nohighlight">\(E\setminus S\)</span>, with <span class="math notranslate nohighlight">\(M_{ij}=0\)</span> for those lines. The same indexed equations then express the constraints of the switchable lines and, with <span class="math notranslate nohighlight">\(z_{ij}=1\)</span>, the fixed constraints <span class="math notranslate nohighlight">\(|f_{ij}|\leq f^{\max}_{ij}\)</span> and <span class="math notranslate nohighlight">\(f_{ij}=b_{ij}(\theta_i-\theta_j)\)</span> of the other lines. The generation bounds become bounds of the variables <code class="docutils literal notranslate"><span class="pre">p</span></code>, set through <code class="docutils literal notranslate"><span class="pre">p.lo</span></code> and <code class="docutils literal notranslate"><span class="pre">p.up</span></code>, and the reference angle is fixed with <code class="docutils literal notranslate"><span class="pre">theta.fx</span></code>.</p>
+<p>The fixed-backbone path bound is described by Fattahi, Lavaei and Atamtürk in <a class="reference external" href="https://atamturk.ieor.berkeley.edu/pubs/_published/ots.pdf">A Bound Strengthening Method for Optimal Transmission Switching in Power Systems</a>, Section IV (2019).</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">OPF_switching</span><span class="p">(</span><span class="n">network</span><span class="p">,</span> <span class="n">switchable</span><span class="o">=</span><span class="p">(),</span> <span class="n">max_open</span><span class="o">=</span><span class="mi">1</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Build DC optimal transmission switching with a connected fixed backbone."""</span>
+    <span class="n">nodes</span><span class="p">,</span> <span class="n">edges</span> <span class="o">=</span> <span class="n">network</span><span class="p">[</span><span class="s2">"nodes"</span><span class="p">],</span> <span class="n">network</span><span class="p">[</span><span class="s2">"edges"</span><span class="p">]</span>
+    <span class="n">switchable</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">switchable</span><span class="p">)</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">switchable</span><span class="p">))</span> <span class="o">!=</span> <span class="nb">len</span><span class="p">(</span><span class="n">switchable</span><span class="p">)</span> <span class="ow">or</span> <span class="ow">not</span> <span class="nb">set</span><span class="p">(</span><span class="n">switchable</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="nb">set</span><span class="p">(</span><span class="n">edges</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Switchable lines must be distinct existing edge keys."</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">max_open</span><span class="p">,</span> <span class="nb">int</span><span class="p">)</span> <span class="ow">or</span> <span class="n">max_open</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"max_open must be a nonnegative integer."</span><span class="p">)</span>
+    <span class="n">backbone</span> <span class="o">=</span> <span class="n">nx</span><span class="o">.</span><span class="n">Graph</span><span class="p">()</span>
+    <span class="n">backbone</span><span class="o">.</span><span class="n">add_nodes_from</span><span class="p">(</span><span class="n">nodes</span><span class="p">)</span>
+    <span class="k">for</span> <span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">),</span> <span class="n">data</span> <span class="ow">in</span> <span class="n">edges</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+        <span class="k">if</span> <span class="n">data</span><span class="p">[</span><span class="s2">"b"</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="mi">0</span> <span class="ow">or</span> <span class="n">data</span><span class="p">[</span><span class="s2">"f_max"</span><span class="p">]</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Lines need positive susceptance and nonnegative capacity."</span><span class="p">)</span>
+        <span class="k">if</span> <span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">)</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">switchable</span><span class="p">:</span>
+            <span class="n">backbone</span><span class="o">.</span><span class="n">add_edge</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">,</span> <span class="n">weight</span><span class="o">=</span><span class="n">data</span><span class="p">[</span><span class="s2">"f_max"</span><span class="p">]</span> <span class="o">/</span> <span class="n">data</span><span class="p">[</span><span class="s2">"b"</span><span class="p">])</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">nx</span><span class="o">.</span><span class="n">is_connected</span><span class="p">(</span><span class="n">backbone</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"The permanently active lines must connect all nodes."</span><span class="p">)</span>
+    <span class="n">big_m</span> <span class="o">=</span> <span class="p">[</span>
+        <span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">i</span><span class="p">),</span> <span class="nb">str</span><span class="p">(</span><span class="n">j</span><span class="p">),</span> <span class="n">edges</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">][</span><span class="s2">"b"</span><span class="p">]</span> <span class="o">*</span> <span class="n">nx</span><span class="o">.</span><span class="n">shortest_path_length</span><span class="p">(</span><span class="n">backbone</span><span class="p">,</span> <span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">,</span> <span class="n">weight</span><span class="o">=</span><span class="s2">"weight"</span><span class="p">))</span>
+        <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">j</span> <span class="ow">in</span> <span class="n">switchable</span>
+    <span class="p">]</span>
+
+    <span class="n">m</span> <span class="o">=</span> <span class="n">network_container</span><span class="p">(</span><span class="n">network</span><span class="p">)</span>
+    <span class="n">V</span><span class="p">,</span> <span class="n">j</span><span class="p">,</span> <span class="n">E</span><span class="p">,</span> <span class="n">G</span> <span class="o">=</span> <span class="n">m</span><span class="p">[</span><span class="s2">"V"</span><span class="p">],</span> <span class="n">m</span><span class="p">[</span><span class="s2">"j"</span><span class="p">],</span> <span class="n">m</span><span class="p">[</span><span class="s2">"E"</span><span class="p">],</span> <span class="n">m</span><span class="p">[</span><span class="s2">"G"</span><span class="p">]</span>
+    <span class="n">d</span><span class="p">,</span> <span class="n">c</span><span class="p">,</span> <span class="n">p_min</span><span class="p">,</span> <span class="n">p_max</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">f_max</span> <span class="o">=</span> <span class="n">m</span><span class="p">[</span><span class="s2">"d"</span><span class="p">],</span> <span class="n">m</span><span class="p">[</span><span class="s2">"c"</span><span class="p">],</span> <span class="n">m</span><span class="p">[</span><span class="s2">"p_min"</span><span class="p">],</span> <span class="n">m</span><span class="p">[</span><span class="s2">"p_max"</span><span class="p">],</span> <span class="n">m</span><span class="p">[</span><span class="s2">"b"</span><span class="p">],</span> <span class="n">m</span><span class="p">[</span><span class="s2">"f_max"</span><span class="p">]</span>
+    <span class="n">i</span> <span class="o">=</span> <span class="n">V</span>
+    <span class="n">S</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Set</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"S"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="p">[</span><span class="n">V</span><span class="p">,</span> <span class="n">j</span><span class="p">],</span> <span class="n">records</span><span class="o">=</span><span class="p">[(</span><span class="nb">str</span><span class="p">(</span><span class="n">i</span><span class="p">),</span> <span class="nb">str</span><span class="p">(</span><span class="n">j</span><span class="p">))</span> <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">j</span> <span class="ow">in</span> <span class="n">switchable</span><span class="p">],</span> <span class="n">description</span><span class="o">=</span><span class="s2">"switchable lines"</span><span class="p">)</span>
+    <span class="n">M</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Parameter</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"M"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="p">[</span><span class="n">V</span><span class="p">,</span> <span class="n">j</span><span class="p">],</span> <span class="n">records</span><span class="o">=</span><span class="n">big_m</span><span class="p">)</span>
+
+    <span class="n">p</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Variable</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"p"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="n">V</span><span class="p">)</span>
+    <span class="n">p</span><span class="o">.</span><span class="n">lo</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">p_min</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
+    <span class="n">p</span><span class="o">.</span><span class="n">up</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">p_max</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
+    <span class="n">theta</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Variable</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"theta"</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="s2">"free"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="n">V</span><span class="p">)</span>
+    <span class="n">theta</span><span class="o">.</span><span class="n">fx</span><span class="p">[</span><span class="nb">str</span><span class="p">(</span><span class="nb">next</span><span class="p">(</span><span class="nb">iter</span><span class="p">(</span><span class="n">nodes</span><span class="p">)))]</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="n">f</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Variable</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"f"</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="s2">"free"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="p">[</span><span class="n">V</span><span class="p">,</span> <span class="n">j</span><span class="p">])</span>
+
+    <span class="c1"># line status: switchable lines decide, all other lines stay active</span>
+    <span class="n">z</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Variable</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"z"</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="s2">"binary"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="p">[</span><span class="n">V</span><span class="p">,</span> <span class="n">j</span><span class="p">])</span>
+    <span class="n">z</span><span class="o">.</span><span class="n">fx</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">]</span><span class="o">.</span><span class="n">where</span><span class="p">[</span><span class="n">E</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">]</span> <span class="o">&amp;</span> <span class="o">~</span><span class="n">S</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">]]</span> <span class="o">=</span> <span class="mi">1</span>
+
+    <span class="n">balance</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Equation</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"balance"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="n">V</span><span class="p">)</span>
+    <span class="n">balance</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Sum</span><span class="p">(</span><span class="n">E</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">],</span> <span class="n">f</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">])</span> <span class="o">-</span> <span class="n">gp</span><span class="o">.</span><span class="n">Sum</span><span class="p">(</span><span class="n">E</span><span class="p">[</span><span class="n">j</span><span class="p">,</span> <span class="n">i</span><span class="p">],</span> <span class="n">f</span><span class="p">[</span><span class="n">j</span><span class="p">,</span> <span class="n">i</span><span class="p">])</span> <span class="o">==</span> <span class="n">p</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">-</span> <span class="n">d</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
+
+    <span class="n">capacity_upper</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Equation</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"capacity_upper"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="p">[</span><span class="n">V</span><span class="p">,</span> <span class="n">j</span><span class="p">])</span>
+    <span class="n">capacity_upper</span><span class="p">[</span><span class="n">E</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">]]</span> <span class="o">=</span> <span class="n">f</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="n">f_max</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">]</span> <span class="o">*</span> <span class="n">z</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">]</span>
+
+    <span class="n">capacity_lower</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Equation</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"capacity_lower"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="p">[</span><span class="n">V</span><span class="p">,</span> <span class="n">j</span><span class="p">])</span>
+    <span class="n">capacity_lower</span><span class="p">[</span><span class="n">E</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">]]</span> <span class="o">=</span> <span class="o">-</span><span class="n">f_max</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">]</span> <span class="o">*</span> <span class="n">z</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="n">f</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">]</span>
+
+    <span class="n">residual</span> <span class="o">=</span> <span class="n">f</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">]</span> <span class="o">-</span> <span class="n">b</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">]</span> <span class="o">*</span> <span class="p">(</span><span class="n">theta</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">-</span> <span class="n">theta</span><span class="p">[</span><span class="n">j</span><span class="p">])</span>
+
+    <span class="n">physics_upper</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Equation</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"physics_upper"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="p">[</span><span class="n">V</span><span class="p">,</span> <span class="n">j</span><span class="p">])</span>
+    <span class="n">physics_upper</span><span class="p">[</span><span class="n">E</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">]]</span> <span class="o">=</span> <span class="n">residual</span> <span class="o">&lt;=</span> <span class="n">M</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">]</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">z</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">])</span>
+
+    <span class="n">physics_lower</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Equation</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"physics_lower"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="p">[</span><span class="n">V</span><span class="p">,</span> <span class="n">j</span><span class="p">])</span>
+    <span class="n">physics_lower</span><span class="p">[</span><span class="n">E</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">]]</span> <span class="o">=</span> <span class="o">-</span><span class="n">residual</span> <span class="o">&lt;=</span> <span class="n">M</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">]</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">z</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">])</span>
+
+    <span class="n">switching_budget</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Equation</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"switching_budget"</span><span class="p">)</span>
+    <span class="n">switching_budget</span><span class="p">[</span><span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Sum</span><span class="p">(</span><span class="n">S</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">],</span> <span class="mi">1</span> <span class="o">-</span> <span class="n">z</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">])</span> <span class="o">&lt;=</span> <span class="n">max_open</span>
+
+    <span class="k">return</span> <span class="n">gp</span><span class="o">.</span><span class="n">Model</span><span class="p">(</span>
+        <span class="n">m</span><span class="p">,</span>
+        <span class="s2">"OPF_switching"</span><span class="p">,</span>
+        <span class="n">equations</span><span class="o">=</span><span class="n">m</span><span class="o">.</span><span class="n">getEquations</span><span class="p">(),</span>
+        <span class="n">problem</span><span class="o">=</span><span class="s2">"MIP"</span><span class="p">,</span>
+        <span class="n">sense</span><span class="o">=</span><span class="s2">"min"</span><span class="p">,</span>
+        <span class="n">objective</span><span class="o">=</span><span class="n">gp</span><span class="o">.</span><span class="n">Sum</span><span class="p">(</span><span class="n">G</span><span class="p">,</span> <span class="n">c</span><span class="p">[</span><span class="n">G</span><span class="p">]</span> <span class="o">*</span> <span class="n">p</span><span class="p">[</span><span class="n">G</span><span class="p">]),</span>
+    <span class="p">)</span>
+
+
+<span class="c1"># Keep the tighter switching settings separate from the earlier policy solves.</span>
+<span class="n">SWITCHING_OPTIONS</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Options</span><span class="p">(</span><span class="n">relative_optimality_gap</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">absolute_optimality_gap</span><span class="o">=</span><span class="mf">0.0</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">solve_switching</span><span class="p">(</span><span class="n">model</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Request zero MIP gaps before comparing the switching costs."""</span>
+    <span class="n">model</span><span class="o">.</span><span class="n">solve</span><span class="p">(</span><span class="n">solver</span><span class="o">=</span><span class="n">SOLVER</span><span class="p">,</span> <span class="n">options</span><span class="o">=</span><span class="n">SWITCHING_OPTIONS</span><span class="p">)</span>
+    <span class="k">assert</span> <span class="n">model</span><span class="o">.</span><span class="n">status</span> <span class="o">==</span> <span class="n">gp</span><span class="o">.</span><span class="n">ModelStatus</span><span class="o">.</span><span class="n">OptimalGlobal</span>
+    <span class="k">return</span> <span class="n">model</span><span class="o">.</span><span class="n">objective_value</span>
+</pre></div>
+</div>
+</div>
+</div>
+<section id="a-small-network">
+<h3>A small network<a class="headerlink" href="#a-small-network" title="Link to this heading">#</a></h3>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># A three-bus example with cheap generation at bus 0 and costly generation at bus 2.</span>
+<span class="n">triangle</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"nodes"</span><span class="p">:</span> <span class="p">{</span>
+        <span class="mi">0</span><span class="p">:</span> <span class="p">{</span><span class="s2">"d"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">"p_min"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">"p_max"</span><span class="p">:</span> <span class="mi">100</span><span class="p">,</span> <span class="s2">"c_var"</span><span class="p">:</span> <span class="mi">10</span><span class="p">,</span> <span class="s2">"is_generator"</span><span class="p">:</span> <span class="kc">True</span><span class="p">},</span>
+        <span class="mi">1</span><span class="p">:</span> <span class="p">{</span><span class="s2">"d"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">"p_min"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">"p_max"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">"c_var"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">"is_generator"</span><span class="p">:</span> <span class="kc">False</span><span class="p">},</span>
+        <span class="mi">2</span><span class="p">:</span> <span class="p">{</span><span class="s2">"d"</span><span class="p">:</span> <span class="mi">100</span><span class="p">,</span> <span class="s2">"p_min"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">"p_max"</span><span class="p">:</span> <span class="mi">100</span><span class="p">,</span> <span class="s2">"c_var"</span><span class="p">:</span> <span class="mi">50</span><span class="p">,</span> <span class="s2">"is_generator"</span><span class="p">:</span> <span class="kc">True</span><span class="p">},</span>
+    <span class="p">},</span>
+    <span class="s2">"edges"</span><span class="p">:</span> <span class="p">{</span>
+        <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">):</span> <span class="p">{</span><span class="s2">"b"</span><span class="p">:</span> <span class="mi">1000</span><span class="p">,</span> <span class="s2">"f_max"</span><span class="p">:</span> <span class="mi">100</span><span class="p">},</span>
+        <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">):</span> <span class="p">{</span><span class="s2">"b"</span><span class="p">:</span> <span class="mi">1000</span><span class="p">,</span> <span class="s2">"f_max"</span><span class="p">:</span> <span class="mi">100</span><span class="p">},</span>
+        <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">):</span> <span class="p">{</span><span class="s2">"b"</span><span class="p">:</span> <span class="mi">1000</span><span class="p">,</span> <span class="s2">"f_max"</span><span class="p">:</span> <span class="mi">30</span><span class="p">},</span>
+    <span class="p">},</span>
+<span class="p">}</span>
+<span class="n">triangle_fixed</span> <span class="o">=</span> <span class="n">OPF_switching</span><span class="p">(</span><span class="n">triangle</span><span class="p">,</span> <span class="p">[(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">)],</span> <span class="n">max_open</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<span class="n">triangle_switched</span> <span class="o">=</span> <span class="n">OPF_switching</span><span class="p">(</span><span class="n">triangle</span><span class="p">,</span> <span class="p">[(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">)],</span> <span class="n">max_open</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">triangle_costs</span> <span class="o">=</span> <span class="p">[</span><span class="n">solve_switching</span><span class="p">(</span><span class="n">m</span><span class="p">)</span> <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="p">[</span><span class="n">triangle_fixed</span><span class="p">,</span> <span class="n">triangle_switched</span><span class="p">]]</span>
+<span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span>
+    <span class="p">{</span>
+        <span class="s2">"case"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"All lines active"</span><span class="p">,</span> <span class="s2">"At most one open line"</span><span class="p">],</span>
+        <span class="s2">"dispatch cost"</span><span class="p">:</span> <span class="n">triangle_costs</span><span class="p">,</span>
+        <span class="s2">"cheap generation"</span><span class="p">:</span> <span class="p">[</span><span class="n">m</span><span class="o">.</span><span class="n">container</span><span class="p">[</span><span class="s2">"p"</span><span class="p">]</span><span class="o">.</span><span class="n">l</span><span class="p">[</span><span class="s2">"0"</span><span class="p">]</span><span class="o">.</span><span class="n">toValue</span><span class="p">()</span> <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="p">[</span><span class="n">triangle_fixed</span><span class="p">,</span> <span class="n">triangle_switched</span><span class="p">]],</span>
+        <span class="s2">"costly generation"</span><span class="p">:</span> <span class="p">[</span><span class="n">m</span><span class="o">.</span><span class="n">container</span><span class="p">[</span><span class="s2">"p"</span><span class="p">]</span><span class="o">.</span><span class="n">l</span><span class="p">[</span><span class="s2">"2"</span><span class="p">]</span><span class="o">.</span><span class="n">toValue</span><span class="p">()</span> <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="p">[</span><span class="n">triangle_fixed</span><span class="p">,</span> <span class="n">triangle_switched</span><span class="p">]],</span>
+        <span class="s2">"line (0, 2) active"</span><span class="p">:</span> <span class="p">[</span>
+            <span class="nb">round</span><span class="p">(</span><span class="n">m</span><span class="o">.</span><span class="n">container</span><span class="p">[</span><span class="s2">"z"</span><span class="p">]</span><span class="o">.</span><span class="n">l</span><span class="p">[</span><span class="s2">"0"</span><span class="p">,</span> <span class="s2">"2"</span><span class="p">]</span><span class="o">.</span><span class="n">toValue</span><span class="p">())</span> <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="p">[</span><span class="n">triangle_fixed</span><span class="p">,</span> <span class="n">triangle_switched</span><span class="p">]</span>
+        <span class="p">],</span>
+    <span class="p">}</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>case</th>
+      <th>dispatch cost</th>
+      <th>cheap generation</th>
+      <th>costly generation</th>
+      <th>line (0, 2) active</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>All lines active</td>
+      <td>3200.0</td>
+      <td>45.0</td>
+      <td>55.0</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>At most one open line</td>
+      <td>1000.0</td>
+      <td>100.0</td>
+      <td>0.0</td>
+      <td>0</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+</section>
+<section id="why-opening-a-line-can-help">
+<h3>Why opening a line can help<a class="headerlink" href="#why-opening-a-line-can-help" title="Link to this heading">#</a></h3>
+<p>With all three lines active, the direct line <span class="math notranslate nohighlight">\((0,2)\)</span> carries two-thirds of the cheap generator’s output. Its capacity of 30 therefore limits that output to 45. The remaining 55 units come from the costly generator, giving a dispatch cost of 3,200. In this small example, bus 2 hosts both demand and a generator; the same nodal balance handles their net injection. Opening the direct line sends all 100 units through the path <span class="math notranslate nohighlight">\(0\to1\to2\)</span>, reducing the cost to 1,000. Its endpoints then have different angles: deleting the line’s angle equation is essential.</p>
+<p>This is a stylized DC-flow example of the interaction between network topology and congestion. It does not establish that opening lines is generally beneficial, nor assess reliability under outages. It uses the same cost convention as the preceding objective: no duration factor or switching charge has been added.</p>
+</section>
+<section id="using-the-118-bus-data">
+<h3>Using the 118-bus data<a class="headerlink" href="#using-the-118-bus-data" title="Link to this heading">#</a></h3>
+<p>We apply the variant to the first 15-minute instance. A spanning tree stays active, and the first three non-tree lines in sorted order are eligible for switching. This small deterministic candidate set makes the example quick to run and independently check; it is not a search for the best switching candidates across all 179 lines. We permit at most one of these three lines to be open.</p>
+<p>With zero allowed openings this formulation reproduces OPF1 for the same instance. Allowing openings includes the all-active solution, so its optimal cost cannot increase. Any saving reported here applies only to this instance and candidate set. The earlier 96-instance policy comparison remains unchanged.</p>
+<p>The saving here is only about 0.42 objective units (0.00165% of the all-active cost), so it is negligible for this candidate set. This difference is smaller than HiGHS’s default relative MIP-gap allowance. The separate <code class="docutils literal notranslate"><span class="pre">SWITCHING_OPTIONS</span></code> therefore request zero relative and absolute MIP gaps; ordinary floating-point feasibility tolerances still apply.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Keep a spanning tree active and allow three deterministic non-tree candidates.</span>
+<span class="n">grid</span> <span class="o">=</span> <span class="n">nx</span><span class="o">.</span><span class="n">Graph</span><span class="p">()</span>
+<span class="n">grid</span><span class="o">.</span><span class="n">add_nodes_from</span><span class="p">(</span><span class="n">network</span><span class="p">[</span><span class="s2">"nodes"</span><span class="p">])</span>
+<span class="n">grid</span><span class="o">.</span><span class="n">add_edges_from</span><span class="p">(</span><span class="n">network</span><span class="p">[</span><span class="s2">"edges"</span><span class="p">])</span>
+<span class="n">tree_edges</span> <span class="o">=</span> <span class="p">{</span><span class="nb">frozenset</span><span class="p">(</span><span class="n">e</span><span class="p">)</span> <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="n">nx</span><span class="o">.</span><span class="n">minimum_spanning_tree</span><span class="p">(</span><span class="n">grid</span><span class="p">)</span><span class="o">.</span><span class="n">edges</span><span class="p">}</span>
+<span class="n">switchable_lines</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">e</span> <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="n">network</span><span class="p">[</span><span class="s2">"edges"</span><span class="p">]</span> <span class="k">if</span> <span class="nb">frozenset</span><span class="p">(</span><span class="n">e</span><span class="p">)</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">tree_edges</span><span class="p">)[:</span><span class="mi">3</span><span class="p">]</span>
+<span class="n">fixed_network</span> <span class="o">=</span> <span class="n">OPF_switching</span><span class="p">(</span><span class="n">network</span><span class="p">,</span> <span class="n">switchable_lines</span><span class="p">,</span> <span class="n">max_open</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<span class="n">switched_network</span> <span class="o">=</span> <span class="n">OPF_switching</span><span class="p">(</span><span class="n">network</span><span class="p">,</span> <span class="n">switchable_lines</span><span class="p">,</span> <span class="n">max_open</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">fixed_cost</span> <span class="o">=</span> <span class="n">solve_switching</span><span class="p">(</span><span class="n">fixed_network</span><span class="p">)</span>
+<span class="n">switched_cost</span> <span class="o">=</span> <span class="n">solve_switching</span><span class="p">(</span><span class="n">switched_network</span><span class="p">)</span>
+<span class="k">assert</span> <span class="nb">abs</span><span class="p">(</span><span class="n">fixed_cost</span> <span class="o">-</span> <span class="n">sol1</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span> <span class="o">&lt;=</span> <span class="mf">1e-5</span>
+<span class="k">assert</span> <span class="n">switched_cost</span> <span class="o">&lt;=</span> <span class="n">fixed_cost</span> <span class="o">+</span> <span class="mf">1e-5</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Switchable lines:"</span><span class="p">,</span> <span class="n">switchable_lines</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"All lines active: </span><span class="si">{</span><span class="n">fixed_cost</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"At most one candidate open: </span><span class="si">{</span><span class="n">switched_cost</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="n">z</span> <span class="o">=</span> <span class="n">switched_network</span><span class="o">.</span><span class="n">container</span><span class="p">[</span><span class="s2">"z"</span><span class="p">]</span><span class="o">.</span><span class="n">toDict</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Open lines:"</span><span class="p">,</span> <span class="p">[</span><span class="n">e</span> <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="n">switchable_lines</span> <span class="k">if</span> <span class="n">z</span><span class="o">.</span><span class="n">get</span><span class="p">((</span><span class="nb">str</span><span class="p">(</span><span class="n">e</span><span class="p">[</span><span class="mi">0</span><span class="p">]),</span> <span class="nb">str</span><span class="p">(</span><span class="n">e</span><span class="p">[</span><span class="mi">1</span><span class="p">])),</span> <span class="mf">0.0</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mf">0.5</span><span class="p">])</span>
+<span class="n">saving</span> <span class="o">=</span> <span class="n">fixed_cost</span> <span class="o">-</span> <span class="n">switched_cost</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Dispatch-cost saving: </span><span class="si">{</span><span class="n">saving</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2"> (</span><span class="si">{</span><span class="mi">100</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">saving</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">fixed_cost</span><span class="si">:</span><span class="s2">.5f</span><span class="si">}</span><span class="s2">%)"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Switchable lines: [(2, 11), (4, 10), (6, 11)]
+All lines active: 25556.39
+At most one candidate open: 25555.97
+Open lines: [(4, 10)]
+Dispatch-cost saving: 0.4205 (0.00165%)
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./notebooks/04"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="05-cryptocurrency-arbitrage.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">4.5 Cryptocurrency arbitrage search</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="07-forex-arbitrage.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Extra material: Forex arbitrage</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#preamble-install-gamspy-and-a-solver">Preamble: Install GAMSPy and a solver</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#problem-description">Problem description</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#background-power-networks-and-power-flow-physics">Background: Power networks and power flow physics</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#optimal-power-flow-problem">Optimal power flow problem</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#data">Data</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#setup-code-and-data-import">Setup code and data import</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#network-data">Network data</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#edges">Edges</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#network-data-structure">Network data structure</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#instances">Instances</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#solving-the-opf-problem">Solving the OPF problem</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#strict-fossil-fuel-policy-part-1">Strict fossil fuel policy, part 1</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#strict-fossil-fuel-policy-part-2">Strict fossil fuel policy, part 2</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#comparing-the-three-models">Comparing the three models</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-line-switching-variant">A line-switching variant</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#a-small-network">A small network</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#why-opening-a-line-can-help">Why opening a line can help</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#using-the-118-bus-data">Using the 118-bus data</a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Adapted from the companion notebooks of the MO Book Group
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2022–2026.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

@@ -1,0 +1,1762 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>1.3 A data-driven GAMSPy model &#8212; Hands-On Mathematical Optimization with GAMSPy</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="../../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=f281be69"></script>
+    <script src="../../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../../_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'notebooks/01/03-production-planning-advanced';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="2. Linear optimization" href="../02/02.00.html" />
+    <link rel="prev" title="1.2 A basic GAMSPy model" href="02-production-planning-basic.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../intro.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">Hands-On Mathematical Optimization with GAMSPy</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../../intro.html">
+                    Hands-On Mathematical Optimization with GAMSPy
+                </a>
+            </li>
+        </ul>
+        <ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="01.00.html">1. Mathematical optimization</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="01-production-planning.html">1.1 A first production planning problem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="02-production-planning-basic.html">1.2 A basic GAMSPy model</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">1.3 A data-driven GAMSPy model</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../02/02.00.html">2. Linear optimization</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../02/01-bim.html">2.1 BIM production planning using linear optimization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../02/02-lad-regression.html">2.2 Least absolute deviation (LAD) regression</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../02/03-mad-portfolio-optimization.html">2.3 Mean absolute deviation (MAD) portfolio optimization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../02/04-bim-maxmin.html">2.4 BIM production for worst case</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../02/05-bim-fractional.html">2.5 BIM production variants</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../02/06-bim-dual.html">2.6 Dual of the BIM production problem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../02/07-bim-demand-forecast.html">2.7 BIM production using demand forecasts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../02/08-L1-regression-wine-quality.html">Extra material: Wine quality prediction with <span class="math notranslate nohighlight">\(L_1\)</span> regression</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../02/09-production-facility-worst-case.html">Extra material: Multi-product facility production</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../03/03.00.html">3. Mixed-integer linear optimization</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../03/01-bim-perturbed.html">3.1 BIM production with perturbed data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../03/02-shift-scheduling.html">3.2 Workforce shift scheduling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../03/03-recharging-electric-vehicle.html">3.3 Recharging strategy for an electric vehicle</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../03/04-simple-production-model-gdp.html">3.4 Production model using disjunctions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../03/05-machine-scheduling.html">3.5 Machine scheduling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../03/06-facility-location.html">3.6 Facility location problem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../03/07-bim-production-revisited.html">3.7 BIM production revisited</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../03/08-cryptarithms.html">Extra material: Cryptarithms puzzle</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../03/09-strip-packing.html">Extra material: Strip packing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../03/10-job-shop-scheduling.html">Extra material: Job shop scheduling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../03/11-maintenance-planning.html">Extra material: Maintenance planning</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../04/04.00.html">4. Network optimization</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../04/01-dinner-seat-allocation.html">4.1 Dinner seating arrangement</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../04/02-mincost-flow.html">4.2 Minimum-cost flow problem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../04/03-gasoline-distribution.html">4.3 Gasoline distribution</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../04/04-exam-room-scheduling.html">4.4 Exam room scheduling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../04/05-cryptocurrency-arbitrage.html">4.5 Cryptocurrency arbitrage search</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../04/06-power-network.html">Extra material: Energy dispatch problem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../04/07-forex-arbitrage.html">Extra material: Forex arbitrage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../04/08-traveling-salesman-problem.html">Extra material: Traveling salesman problem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../04/09-shortest-path-road-networks.html">Extra material: Shortest path problem in real life</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../05/05.00.html">5. Convex optimization</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../05/01-milk-pooling.html">5.1 Milk pooling and blending</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../05/02-ols-regression.html">5.2 Ordinary least squares (OLS) regression</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../05/03-markowitz-portfolio.html">5.3 Markowitz portfolio optimization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../05/04-svm-binary-classification.html">5.4 Support vector machines for binary classification</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../05/05-refinery-production.html">Extra material: Refinery production and shadow pricing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../05/06-cutting-stock.html">Extra material: Cutting stock</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../06/06.00.html">6. Conic optimization</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../06/01-economic-order-quantity.html">6.1 Economic order quantity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../06/02-kelly-criterion.html">6.2 The Kelly criterion</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../06/03-markowitz-portfolio-revisited.html">6.3 Markowitz portfolio optimization revisited</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../06/04-building-insulation.html">6.4 Optimal design of multilayered building insulation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../06/05-svm-conic.html">Extra material: Support vector machines with conic optimization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../06/06-investment-wheel.html">Extra material: Luenberger’s investment wheel</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../06/07-optimal-growth-portfolios.html">Extra material: Optimal growth portfolios with risk aversion</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../07/07.00.html">7. Accounting for uncertainty: Optimization meets reality</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../07/01-fleet-assignment.html">7.1 Fleet assignment problem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../07/02-bim-robustness-analysis.html">7.2 Robustness analysis of BIM production plan via simulations</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../08/08.00.html">8. Robust optimization: Single-stage problems</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../08/01-bim-robust-optimization.html">8.1 Robust BIM microchip production problem</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../09/09.00.html">9. Stochastic optimization: Single-stage problems</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../09/01-markowitz-portfolio-with-chance-constraint.html">9.1 Markowitz portfolio optimization with chance constraints</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../09/02-pop-up-shop.html">9.2 Pop-up shop</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../09/03-seafood-distribution-center.html">9.3 Stock optimization for seafood distribution center</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../09/04-economic-dispatch.html">9.4 Economic dispatch in renewable energy systems using chance constraints</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../10/10.00.html">10. Two-stage problems</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../10/01-aircraft-seat-allocation.html">10.1 Aircraft seat allocation problem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../10/02-two-stage-production-planning.html">10.2 Two-stage production planning using column-and-constraint generation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../10/03-opf-linear-decision-rule.html">10.3 Optimal power flow problem with recourse actions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../10/04-farmer-problem.html">Extra material: The farmer’s problem and its variants</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../10/05-opf-wind-curtailment.html">Extra material: Two-stage energy dispatch optimization with wind curtailment</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../appendix/appendix.html">Appendix: Working with GAMSPy</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../appendix/installing-gamspy-and-solvers.html">Solvers used in this book</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../appendix/gamspy-style-guide.html">GAMSPy style guide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../appendix/functional-programming-gamspy.html">Functional programming with GAMSPy</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../genindex.html">Index</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../../_sources/notebooks/01/03-production-planning-advanced.ipynb" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>1.3 A data-driven GAMSPy model</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#preamble-install-gamspy-and-a-solver">Preamble: Install GAMSPy and a solver</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#data-representations">Data representations</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#mathematical-model">Mathematical model</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-production-model-in-gamspy">The production model in GAMSPy</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-same-indexed-model-in-a-compact-style">The same indexed model in a compact style</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#for-python-experts-creating-a-production-model-class">For Python experts: Creating a production model class</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="a-data-driven-gamspy-model">
+<span id="index-5"></span><span id="index-4"></span><span id="index-3"></span><span id="index-2"></span><span id="index-1"></span><span id="index-0"></span><h1>1.3 A data-driven GAMSPy model<a class="headerlink" href="#a-data-driven-gamspy-model" title="Link to this heading">#</a></h1>
+<p>In this notebook, we will revisit the production planning example. However, this time we will demonstrate how Python’s data structures, combined with GAMSPy’s capabilities, can create an optimization model that scales with problem data. This enables the model to adjust to new products, varying prices, or changing demand. We refer to this as “data-driven” modeling.</p>
+<p>The additional GAMSPy components used in this notebook are:</p>
+<ul class="simple">
+<li><p><a class="reference external" href="https://gamspy.readthedocs.io/en/latest/user/basics/set.html">Sets</a></p></li>
+<li><p><a class="reference external" href="https://gamspy.readthedocs.io/en/latest/user/basics/parameter.html">Parameters</a></p></li>
+</ul>
+<p>These components enable the use of indexed variables and equations. The combination of sets and indices is essential to building scalable and maintainable models for more complex applications.</p>
+<p>We will begin this analysis by examining the problem data sets to identify the underlying problem structure.</p>
+<section id="preamble-install-gamspy-and-a-solver">
+<h2>Preamble: Install GAMSPy and a solver<a class="headerlink" href="#preamble-install-gamspy-and-a-solver" title="Link to this heading">#</a></h2>
+<p>The following cell checks if the notebook is run on Google Colab. If so, it does a quiet installation of GAMSPy and the HiGHS solver. The solver name is then stored in a global variable <code class="docutils literal notranslate"><span class="pre">SOLVER</span></code> for later use. See <a class="reference internal" href="../appendix/installing-gamspy-and-solvers.html"><span class="std std-doc">Solvers used in this book</span></a> for installation, licensing and the available solvers.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+
+<span class="k">if</span> <span class="s2">"google.colab"</span> <span class="ow">in</span> <span class="n">sys</span><span class="o">.</span><span class="n">modules</span><span class="p">:</span>
+    <span class="o">%</span><span class="k">pip</span> install gamspy &gt;/dev/null 2&gt;/dev/null
+    <span class="o">!</span>gamspy<span class="w"> </span>install<span class="w"> </span>solver<span class="w"> </span>highs<span class="w"> </span>&gt;/dev/null<span class="w"> </span><span class="m">2</span>&gt;/dev/null
+
+<span class="n">SOLVER</span> <span class="o">=</span> <span class="s2">"highs"</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="data-representations">
+<h2>Data representations<a class="headerlink" href="#data-representations" title="Link to this heading">#</a></h2>
+<p>We begin by revisiting the data sets and mathematical model developed for the basic production planning problem presented in the <a class="reference internal" href="02-production-planning-basic.html"><span class="std std-doc">previous notebook</span></a>. The original data sets were given as:</p>
+<div align="center">
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-center"><p>Product</p></th>
+<th class="head text-center"><p>Material <br> required</p></th>
+<th class="head text-center"><p>Labor A <br> required</p></th>
+<th class="head text-center"><p>Labor B <br> required</p></th>
+<th class="head text-center"><p>Market <br> Demand</p></th>
+<th class="head text-center"><p>Price</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-center"><p>U</p></td>
+<td class="text-center"><p>10 g</p></td>
+<td class="text-center"><p>1 hr</p></td>
+<td class="text-center"><p>2 hr</p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(\leq\)</span> 40 units</p></td>
+<td class="text-center"><p>270$</p></td>
+</tr>
+<tr class="row-odd"><td class="text-center"><p>V</p></td>
+<td class="text-center"><p>9 g</p></td>
+<td class="text-center"><p>1 hr</p></td>
+<td class="text-center"><p>1 hr</p></td>
+<td class="text-center"><p>unlimited</p></td>
+<td class="text-center"><p>210$</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+and
+<div align="center">
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-center"><p>Resource</p></th>
+<th class="head text-center"><p>Amount <br> Available</p></th>
+<th class="head text-center"><p>Cost</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-center"><p>Material</p></td>
+<td class="text-center"><p>unlimited</p></td>
+<td class="text-center"><p>10$ / g</p></td>
+</tr>
+<tr class="row-odd"><td class="text-center"><p>Labor A</p></td>
+<td class="text-center"><p>80 hours</p></td>
+<td class="text-center"><p>50$ / hour</p></td>
+</tr>
+<tr class="row-even"><td class="text-center"><p>Labor B</p></td>
+<td class="text-center"><p>100 hours</p></td>
+<td class="text-center"><p>40$ / hour</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p>Two distinct sets of objects are evident from these tables. The first is the set of products comprised of <span class="math notranslate nohighlight">\(U\)</span> and <span class="math notranslate nohighlight">\(V\)</span>. The second is the set of resources used to produce those products, which we abbreviate as <span class="math notranslate nohighlight">\(M\)</span>, <span class="math notranslate nohighlight">\(A\)</span>, and <span class="math notranslate nohighlight">\(B\)</span>.</p>
+<p>Having identified these sets, the data for this application can be factored into three simple tables. The first two tables list attributes of the products and resources, the third table summarizes the process used to create the products from the resources:</p>
+<p><strong>Table: Products</strong></p>
+<div align="center">
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-center"><p>Product</p></th>
+<th class="head text-center"><p>Demand</p></th>
+<th class="head text-center"><p>Price</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-center"><p>U</p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(\leq\)</span> 40 units</p></td>
+<td class="text-center"><p>270$</p></td>
+</tr>
+<tr class="row-odd"><td class="text-center"><p>V</p></td>
+<td class="text-center"><p>unlimited</p></td>
+<td class="text-center"><p>210$</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p><strong>Table: Resources</strong></p>
+<div align="center">
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-center"><p>Resource</p></th>
+<th class="head text-center"><p>Available</p></th>
+<th class="head text-center"><p>Cost</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-center"><p>Material</p></td>
+<td class="text-center"><p>unlimited</p></td>
+<td class="text-center"><p>10$ / g</p></td>
+</tr>
+<tr class="row-odd"><td class="text-center"><p>Labor A</p></td>
+<td class="text-center"><p>80 hours</p></td>
+<td class="text-center"><p>50$ / hour</p></td>
+</tr>
+<tr class="row-even"><td class="text-center"><p>Labor B</p></td>
+<td class="text-center"><p>100 hours</p></td>
+<td class="text-center"><p>40$ / hour</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p><strong>Table: Processes</strong></p>
+<div align="center">
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-center"><p>Product</p></th>
+<th class="head text-center"><p>Material</p></th>
+<th class="head text-center"><p>Labor A</p></th>
+<th class="head text-center"><p>Labor B</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-center"><p>U</p></td>
+<td class="text-center"><p>10 g</p></td>
+<td class="text-center"><p>1 hr</p></td>
+<td class="text-center"><p>2 hr</p></td>
+</tr>
+<tr class="row-odd"><td class="text-center"><p>V</p></td>
+<td class="text-center"><p>9 g</p></td>
+<td class="text-center"><p>1 hr</p></td>
+<td class="text-center"><p>1 hr</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div><p>Python has many built-in data types and libraries that are useful for handling tabular data, and there are several options that would be appropriate for the task at hand. Nested dictionaries can be a good choice for smaller problems that have only a few columns. In the following examples, we will show how nested dictionaries can be used to represent the three tables that were described above.</p>
+<p>The first table of these describes the products. The product names will serve as keys for the outermost dictionary, and attribute names as keys for the inner dictionaries. The attribute values will be interpreted as floating point numbers. <code class="docutils literal notranslate"><span class="pre">None</span></code> is used when a value is not present.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">products</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"U"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"price"</span><span class="p">:</span> <span class="mi">270</span><span class="p">,</span> <span class="s2">"demand"</span><span class="p">:</span> <span class="mi">40</span><span class="p">},</span>
+    <span class="s2">"V"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"price"</span><span class="p">:</span> <span class="mi">210</span><span class="p">,</span> <span class="s2">"demand"</span><span class="p">:</span> <span class="kc">None</span><span class="p">},</span>
+<span class="p">}</span>
+
+<span class="c1"># print data</span>
+<span class="k">for</span> <span class="n">product</span><span class="p">,</span> <span class="n">attributes</span> <span class="ow">in</span> <span class="n">products</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+    <span class="k">for</span> <span class="n">attribute</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">attributes</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">product</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">attribute</span><span class="si">:</span><span class="s2">10s</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">value</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>U price      270
+U demand     40
+V price      210
+V demand     None
+</pre></div>
+</div>
+</div>
+</div>
+<p>The second table is the nested dictionary listing attributes and values for resources consumed.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">resources</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"M"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"price"</span><span class="p">:</span> <span class="mi">10</span><span class="p">,</span> <span class="s2">"available"</span><span class="p">:</span> <span class="kc">None</span><span class="p">},</span>
+    <span class="s2">"labor A"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"price"</span><span class="p">:</span> <span class="mi">50</span><span class="p">,</span> <span class="s2">"available"</span><span class="p">:</span> <span class="mi">80</span><span class="p">},</span>
+    <span class="s2">"labor B"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"price"</span><span class="p">:</span> <span class="mi">40</span><span class="p">,</span> <span class="s2">"available"</span><span class="p">:</span> <span class="mi">100</span><span class="p">},</span>
+<span class="p">}</span>
+
+<span class="k">for</span> <span class="n">resource</span><span class="p">,</span> <span class="n">attributes</span> <span class="ow">in</span> <span class="n">resources</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+    <span class="k">for</span> <span class="n">attribute</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">attributes</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">resource</span><span class="si">:</span><span class="s2">8s</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">attribute</span><span class="si">:</span><span class="s2">10s</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">value</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>M        price      10
+M        available  None
+labor A  price      50
+labor A  available  80
+labor B  price      40
+labor B  available  100
+</pre></div>
+</div>
+</div>
+</div>
+<p>The third table data shows the amount of each resource needed to produce one unit of each product. The rows are labeled by product, and the columns labeled by resource.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">processes</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"U"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"M"</span><span class="p">:</span> <span class="mi">10</span><span class="p">,</span> <span class="s2">"labor A"</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="s2">"labor B"</span><span class="p">:</span> <span class="mi">2</span><span class="p">},</span>
+    <span class="s2">"V"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"M"</span><span class="p">:</span> <span class="mi">9</span><span class="p">,</span> <span class="s2">"labor A"</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="s2">"labor B"</span><span class="p">:</span> <span class="mi">1</span><span class="p">},</span>
+<span class="p">}</span>
+
+<span class="k">for</span> <span class="n">product</span><span class="p">,</span> <span class="n">process</span> <span class="ow">in</span> <span class="n">processes</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+    <span class="k">for</span> <span class="n">resource</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">process</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">product</span><span class="si">:</span><span class="s2">4s</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">resource</span><span class="si">:</span><span class="s2">10s</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">value</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>U    M          10
+U    labor A    1
+U    labor B    2
+V    M          9
+V    labor A    1
+V    labor B    1
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="mathematical-model">
+<h2>Mathematical model<a class="headerlink" href="#mathematical-model" title="Link to this heading">#</a></h2>
+<p>By rearranging the problem data into straightforward tables, the structure of the production planning problem becomes evident. We can identify a set of products, a set of resources, and a collection of parameters that specify the processes for transforming resources into products. Compared to the previous notebook, these abstractions allow us to create mathematical models that can adapt and scale with the supplied data.</p>
+<p>Let <span class="math notranslate nohighlight">\(\cal{P}\)</span> and <span class="math notranslate nohighlight">\(\cal{R}\)</span> be the set of products and resources, respectively, and let <span class="math notranslate nohighlight">\(p\)</span> and <span class="math notranslate nohighlight">\(r\)</span> be representative elements of those sets. We use indexed decision variables <span class="math notranslate nohighlight">\(x_r\)</span> to denote the amount of resource <span class="math notranslate nohighlight">\(r\)</span> that is consumed in production, and <span class="math notranslate nohighlight">\(y_p\)</span> to denote the amount of product <span class="math notranslate nohighlight">\(p\)</span> produced.</p>
+<p>The problem data provides attributes that constrain the decision variables. For example, the decision variables all have lower bounds of zero, and some have upper bounds. We represent these as</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{aligned}
+    0 \leq x_r \leq b_r &amp; &amp; \forall r\in\cal{R} \\
+    0 \leq y_p \leq b_p &amp; &amp; \forall p\in\cal{P} \\
+\end{aligned}
+\end{split}\]</div>
+<p>where the upper bounds, <span class="math notranslate nohighlight">\(b_r\)</span> and <span class="math notranslate nohighlight">\(b_p\)</span>, come from the tables of attributes. For cases where the upper bounds don’t apply, we can either insert bounds larger than would ever be encountered, or, when we translate this model to GAMSPy, use an infinite bound, which GAMSPy ignores.</p>
+<p>The objective is given as before,</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{aligned}
+    \text{profit} &amp; = \text{revenue} - \text{cost} \\
+\end{aligned}
+\end{split}\]</div>
+<p>but now the expressions for revenue and cost are</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{aligned}
+    \text{revenue} &amp; = \sum_{p\in\cal{P}} c_p y_p  \\
+    \text{cost} &amp; = \sum_{r\in\cal{R}} c_r x_r \\
+\end{aligned}
+\end{split}\]</div>
+<p>where <span class="math notranslate nohighlight">\(c_r\)</span> and <span class="math notranslate nohighlight">\(c_p\)</span> are parameters specifying the price for resources and products. The bounds on available resources can be written as</p>
+<div class="math notranslate nohighlight">
+\[
+\begin{aligned}
+    \sum_{p\in\cal{P}} a_{r, p} y_p &amp; \leq x_r &amp; \forall r\in\cal{R}
+\end{aligned}
+\]</div>
+<p>Putting these pieces together, we have the following model for the production planning problem.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{align}
+\max \quad &amp; \text{profit} = \sum_{p\in\cal{P}} c_p y_p - \sum_{r\in\cal{R}} c_r x_r \\
+\text{such that} \quad &amp; \sum_{p\in\cal{P}} a_{r, p} y_p  \leq x_r &amp; \forall r\in\cal{R} \nonumber \\
+ &amp;   0 \leq x_r \leq b_r &amp; \forall r\in\cal{R} \nonumber  \\
+ &amp;   0 \leq y_p \leq b_p &amp; \forall p\in\cal{P} \nonumber  \\
+\end{align}
+\end{split}\]</div>
+<p>Compared to the previous notebook, when formulated this way, the model can be applied to any problem with the same structure, regardless of the number of products or resources. This flexibility is possible due to the use of sets to describe the products and resources for a particular problem, indices to refer to elements of those sets, and data tables that hold the relevant parameter values.</p>
+<p>Generalizing mathematical models in this fashion is a common feature of many data science applications. Next we will see how this type of generalization is facilitated in GAMSPy.</p>
+</section>
+<section id="the-production-model-in-gamspy">
+<h2>The production model in GAMSPy<a class="headerlink" href="#the-production-model-in-gamspy" title="Link to this heading">#</a></h2>
+<p>As before, we begin the construction of a GAMSPy model by creating a <code class="docutils literal notranslate"><span class="pre">Container</span></code> that will hold all symbols of the model.</p>
+<p>We first declare each symbol and then assign its data or definition in a separate step. After solving the model, we show a more compact version that loads the data from pandas DataFrames and defines the equations in their declarations.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">gamspy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">gp</span>
+
+<span class="n">m</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Container</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>In mathematical optimization and modeling, a set serves as an indexed collection of elements that allows you to define variables, constraints, and other model components in a generalized way. GAMSPy’s <code class="docutils literal notranslate"><span class="pre">Set</span></code> serves the same purpose: it is used for defining index sets over which parameters, variables, equations and sums are defined.</p>
+<p>We use <code class="docutils literal notranslate"><span class="pre">gp.Set()</span></code> to construct sets corresponding to the products and resources. Each set is initialized with the dictionary keys for the relevant attribute tables. The elements of a GAMSPy set are always strings, here <code class="docutils literal notranslate"><span class="pre">&quot;U&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;V&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;M&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;labor</span> <span class="pre">A&quot;</span></code> and <code class="docutils literal notranslate"><span class="pre">&quot;labor</span> <span class="pre">B&quot;</span></code>. These sets will later become indices for parameters, decision variables, and equations.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">PRODUCTS</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Set</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"PRODUCTS"</span><span class="p">,</span> <span class="n">records</span><span class="o">=</span><span class="n">products</span><span class="o">.</span><span class="n">keys</span><span class="p">(),</span> <span class="n">description</span><span class="o">=</span><span class="s2">"products"</span><span class="p">)</span>
+<span class="n">RESOURCES</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Set</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"RESOURCES"</span><span class="p">,</span> <span class="n">records</span><span class="o">=</span><span class="n">resources</span><span class="o">.</span><span class="n">keys</span><span class="p">(),</span> <span class="n">description</span><span class="o">=</span><span class="s2">"resources"</span><span class="p">)</span>
+
+<span class="n">PRODUCTS</span><span class="o">.</span><span class="n">records</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>uni</th>
+      <th>element_text</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>U</td>
+      <td></td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>V</td>
+      <td></td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+<p>The next step is to introduce parameters that will be used in the constraints and objective. These are indexed by products, resources, or both. Each <code class="docutils literal notranslate"><span class="pre">gp.Parameter()</span></code> receives the relevant index sets as its <code class="docutils literal notranslate"><span class="pre">domain</span></code> and its data as <code class="docutils literal notranslate"><span class="pre">records</span></code>. Records can be given in several formats, among them a list of tuples whose first entries are the indices and whose last entry is the value, or a pandas DataFrame or Series in the same “long” format. The list comprehensions below extract these tuples from the dictionaries. This forms the interface between the data and the GAMSPy model.</p>
+<p>This step of declaring GAMSPy <code class="docutils literal notranslate"><span class="pre">Parameter</span></code> objects could be skipped by writing the numbers from the dictionaries directly into the equations with Python loops. This can be effective for very small models, but it blurs the boundary between the data representation and the model statements. Any change in data representation may require editing every place where that data is used in the model. Moreover, such a model is no longer expressed with indexed equations. By defining model parameters with <code class="docutils literal notranslate"><span class="pre">Parameter()</span></code>, the interface to the data representation is located in one clearly defined portion of a larger model, thereby significantly improving the long-term maintainability of models. This concern may be overkill in small models like we have here, but is a key consideration when constructing more complex applications.</p>
+<p>Note: In GAMSPy, a parameter has the value 0 for every index without a record. Omitting a missing bound would therefore set that bound to 0. We store the missing bounds explicitly as <code class="docutils literal notranslate"><span class="pre">float(&quot;inf&quot;)</span></code>, which GAMSPy treats as “no bound”, and this keeps the logic simple.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">INF</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="s2">"inf"</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">bound</span><span class="p">(</span><span class="n">value</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Return the value of a bound, or infinity if there is none."""</span>
+    <span class="k">return</span> <span class="n">INF</span> <span class="k">if</span> <span class="n">value</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">value</span>
+
+
+<span class="c1"># parameters for bounds</span>
+<span class="n">demand</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Parameter</span><span class="p">(</span>
+    <span class="n">m</span><span class="p">,</span>
+    <span class="s2">"demand"</span><span class="p">,</span>
+    <span class="n">domain</span><span class="o">=</span><span class="n">PRODUCTS</span><span class="p">,</span>
+    <span class="n">records</span><span class="o">=</span><span class="p">[(</span><span class="n">product</span><span class="p">,</span> <span class="n">bound</span><span class="p">(</span><span class="n">products</span><span class="p">[</span><span class="n">product</span><span class="p">][</span><span class="s2">"demand"</span><span class="p">]))</span> <span class="k">for</span> <span class="n">product</span> <span class="ow">in</span> <span class="n">products</span><span class="p">],</span>
+    <span class="n">description</span><span class="o">=</span><span class="s2">"market demand"</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">available</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Parameter</span><span class="p">(</span>
+    <span class="n">m</span><span class="p">,</span>
+    <span class="s2">"available"</span><span class="p">,</span>
+    <span class="n">domain</span><span class="o">=</span><span class="n">RESOURCES</span><span class="p">,</span>
+    <span class="n">records</span><span class="o">=</span><span class="p">[(</span><span class="n">resource</span><span class="p">,</span> <span class="n">bound</span><span class="p">(</span><span class="n">resources</span><span class="p">[</span><span class="n">resource</span><span class="p">][</span><span class="s2">"available"</span><span class="p">]))</span> <span class="k">for</span> <span class="n">resource</span> <span class="ow">in</span> <span class="n">resources</span><span class="p">],</span>
+    <span class="n">description</span><span class="o">=</span><span class="s2">"available amount of each resource"</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="c1"># parameters with price coefficients</span>
+<span class="n">cp</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Parameter</span><span class="p">(</span>
+    <span class="n">m</span><span class="p">,</span>
+    <span class="s2">"cp"</span><span class="p">,</span>
+    <span class="n">domain</span><span class="o">=</span><span class="n">PRODUCTS</span><span class="p">,</span>
+    <span class="n">records</span><span class="o">=</span><span class="p">[(</span><span class="n">product</span><span class="p">,</span> <span class="n">products</span><span class="p">[</span><span class="n">product</span><span class="p">][</span><span class="s2">"price"</span><span class="p">])</span> <span class="k">for</span> <span class="n">product</span> <span class="ow">in</span> <span class="n">products</span><span class="p">],</span>
+    <span class="n">description</span><span class="o">=</span><span class="s2">"product prices"</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">cr</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Parameter</span><span class="p">(</span>
+    <span class="n">m</span><span class="p">,</span>
+    <span class="s2">"cr"</span><span class="p">,</span>
+    <span class="n">domain</span><span class="o">=</span><span class="n">RESOURCES</span><span class="p">,</span>
+    <span class="n">records</span><span class="o">=</span><span class="p">[(</span><span class="n">resource</span><span class="p">,</span> <span class="n">resources</span><span class="p">[</span><span class="n">resource</span><span class="p">][</span><span class="s2">"price"</span><span class="p">])</span> <span class="k">for</span> <span class="n">resource</span> <span class="ow">in</span> <span class="n">resources</span><span class="p">],</span>
+    <span class="n">description</span><span class="o">=</span><span class="s2">"resource prices"</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="c1"># process parameters: a[r,p]</span>
+<span class="n">a</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Parameter</span><span class="p">(</span>
+    <span class="n">m</span><span class="p">,</span>
+    <span class="s2">"a"</span><span class="p">,</span>
+    <span class="n">domain</span><span class="o">=</span><span class="p">[</span><span class="n">RESOURCES</span><span class="p">,</span> <span class="n">PRODUCTS</span><span class="p">],</span>
+    <span class="n">records</span><span class="o">=</span><span class="p">[(</span><span class="n">resource</span><span class="p">,</span> <span class="n">product</span><span class="p">,</span> <span class="n">processes</span><span class="p">[</span><span class="n">product</span><span class="p">][</span><span class="n">resource</span><span class="p">])</span> <span class="k">for</span> <span class="n">resource</span> <span class="ow">in</span> <span class="n">resources</span> <span class="k">for</span> <span class="n">product</span> <span class="ow">in</span> <span class="n">products</span><span class="p">],</span>
+    <span class="n">description</span><span class="o">=</span><span class="s2">"amount of resource r needed for one unit of product p"</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">records</span></code> of a parameter are a pandas DataFrame with one row per index. A two-dimensional parameter can also be displayed as a table with <code class="docutils literal notranslate"><span class="pre">pivot()</span></code>.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">display</span><span class="p">(</span><span class="n">demand</span><span class="o">.</span><span class="n">records</span><span class="p">)</span>
+<span class="n">display</span><span class="p">(</span><span class="n">a</span><span class="o">.</span><span class="n">pivot</span><span class="p">())</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>PRODUCTS</th>
+      <th>value</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>U</td>
+      <td>40.0</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>V</td>
+      <td>inf</td>
+    </tr>
+  </tbody>
+</table>
+</div></div><div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>U</th>
+      <th>V</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>M</th>
+      <td>10.0</td>
+      <td>9.0</td>
+    </tr>
+    <tr>
+      <th>labor A</th>
+      <td>1.0</td>
+      <td>1.0</td>
+    </tr>
+    <tr>
+      <th>labor B</th>
+      <td>2.0</td>
+      <td>1.0</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+<p>The decision variables, <span class="math notranslate nohighlight">\(x\)</span> and <span class="math notranslate nohighlight">\(y\)</span>, are indexed by the set of resources and products, respectively. The indexing is specified by passing the relevant sets as the <code class="docutils literal notranslate"><span class="pre">domain</span></code> of <code class="docutils literal notranslate"><span class="pre">gp.Variable()</span></code>. In addition to indexing, it is always good practice to specify any known and fixed bounds on the variables. The type <code class="docutils literal notranslate"><span class="pre">&quot;positive&quot;</span></code> gives the lower bound of zero. The upper bounds are assigned for all indices at once with an indexed assignment: <code class="docutils literal notranslate"><span class="pre">x.up[RESOURCES]</span> <span class="pre">=</span> <span class="pre">available[RESOURCES]</span></code> sets the upper bound of <span class="math notranslate nohighlight">\(x_r\)</span> to <span class="math notranslate nohighlight">\(b_r\)</span> for every resource <span class="math notranslate nohighlight">\(r\)</span>.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">x</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Variable</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"x"</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="s2">"positive"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="n">RESOURCES</span><span class="p">,</span> <span class="n">description</span><span class="o">=</span><span class="s2">"amount of resource consumed"</span><span class="p">)</span>
+<span class="n">y</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Variable</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"y"</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="s2">"positive"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="n">PRODUCTS</span><span class="p">,</span> <span class="n">description</span><span class="o">=</span><span class="s2">"amount of product produced"</span><span class="p">)</span>
+
+<span class="n">x</span><span class="o">.</span><span class="n">up</span><span class="p">[</span><span class="n">RESOURCES</span><span class="p">]</span> <span class="o">=</span> <span class="n">available</span><span class="p">[</span><span class="n">RESOURCES</span><span class="p">]</span>
+<span class="n">y</span><span class="o">.</span><span class="n">up</span><span class="p">[</span><span class="n">PRODUCTS</span><span class="p">]</span> <span class="o">=</span> <span class="n">demand</span><span class="p">[</span><span class="n">PRODUCTS</span><span class="p">]</span>
+
+<span class="n">y</span><span class="o">.</span><span class="n">records</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>PRODUCTS</th>
+      <th>level</th>
+      <th>marginal</th>
+      <th>lower</th>
+      <th>upper</th>
+      <th>scale</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>U</td>
+      <td>0.0</td>
+      <td>0.0</td>
+      <td>0.0</td>
+      <td>40.0</td>
+      <td>1.0</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+<p>The objective is expressed with <code class="docutils literal notranslate"><span class="pre">gp.Sum()</span></code>, which sums an expression over the elements of a set. Here we use the parameters <span class="math notranslate nohighlight">\(c_p\)</span> and <span class="math notranslate nohighlight">\(c_r\)</span> that appear in the mathematical version of the model, and which were declared above in the GAMSPy version of the model. <code class="docutils literal notranslate"><span class="pre">gp.Sum(PRODUCTS,</span> <span class="pre">cp[PRODUCTS]</span> <span class="pre">*</span> <span class="pre">y[PRODUCTS])</span></code> reads exactly like <span class="math notranslate nohighlight">\(\sum_{p\in\cal{P}} c_p y_p\)</span>.</p>
+<p>As in the previous notebook, Python variables hold the expressions for revenue and cost, which are then used in the objective.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">revenue</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Sum</span><span class="p">(</span><span class="n">PRODUCTS</span><span class="p">,</span> <span class="n">cp</span><span class="p">[</span><span class="n">PRODUCTS</span><span class="p">]</span> <span class="o">*</span> <span class="n">y</span><span class="p">[</span><span class="n">PRODUCTS</span><span class="p">])</span>
+<span class="n">cost</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Sum</span><span class="p">(</span><span class="n">RESOURCES</span><span class="p">,</span> <span class="n">cr</span><span class="p">[</span><span class="n">RESOURCES</span><span class="p">]</span> <span class="o">*</span> <span class="n">x</span><span class="p">[</span><span class="n">RESOURCES</span><span class="p">])</span>
+
+<span class="c1"># create objective</span>
+<span class="n">profit</span> <span class="o">=</span> <span class="n">revenue</span> <span class="o">-</span> <span class="n">cost</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">profit</span><span class="o">.</span><span class="n">gamsRepr</span><span class="p">())</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>sum(PRODUCTS,cp(PRODUCTS) * y(PRODUCTS)) - sum(RESOURCES,cr(RESOURCES) * x(RESOURCES))
+</pre></div>
+</div>
+</div>
+</div>
+<p>An indexed equation is declared with <code class="docutils literal notranslate"><span class="pre">gp.Equation()</span></code> and its index sets as <code class="docutils literal notranslate"><span class="pre">domain</span></code>. The definition <code class="docutils literal notranslate"><span class="pre">materials_used[RESOURCES]</span> <span class="pre">=</span> <span class="pre">...</span></code> is a single statement for all resources: GAMSPy generates one resource-use constraint per member of <code class="docutils literal notranslate"><span class="pre">RESOURCES</span></code> when the model is solved.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># create indexed equation</span>
+<span class="n">materials_used</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Equation</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"materials_used"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="n">RESOURCES</span><span class="p">,</span> <span class="n">description</span><span class="o">=</span><span class="s2">"resource use"</span><span class="p">)</span>
+<span class="n">materials_used</span><span class="p">[</span><span class="n">RESOURCES</span><span class="p">]</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Sum</span><span class="p">(</span><span class="n">PRODUCTS</span><span class="p">,</span> <span class="n">a</span><span class="p">[</span><span class="n">RESOURCES</span><span class="p">,</span> <span class="n">PRODUCTS</span><span class="p">]</span> <span class="o">*</span> <span class="n">y</span><span class="p">[</span><span class="n">PRODUCTS</span><span class="p">])</span> <span class="o">&lt;=</span> <span class="n">x</span><span class="p">[</span><span class="n">RESOURCES</span><span class="p">]</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">materials_used</span><span class="o">.</span><span class="n">getDefinition</span><span class="p">())</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>materials_used(RESOURCES) .. sum(PRODUCTS,a(RESOURCES,PRODUCTS) * y(PRODUCTS)) =l= x(RESOURCES);
+</pre></div>
+</div>
+</div>
+</div>
+<p>The final step is to solve the model and report the solution. The option <code class="docutils literal notranslate"><span class="pre">equation_listing_limit</span></code> asks GAMS to keep a listing of the generated equations, which <code class="docutils literal notranslate"><span class="pre">getEquationListing()</span></code> shows after the solve: the single indexed equation <code class="docutils literal notranslate"><span class="pre">materials_used</span></code> became three constraints, one for each resource, and the objective is stored as an equation that defines an objective variable. We then create a simple report from the <code class="docutils literal notranslate"><span class="pre">records</span></code> of the variables. The <code class="docutils literal notranslate"><span class="pre">records</span></code> contain the level (value) of each variable for every index, and the method <code class="docutils literal notranslate"><span class="pre">toDict()</span></code> returns the levels as a dictionary.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">production</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Model</span><span class="p">(</span>
+    <span class="n">m</span><span class="p">,</span>
+    <span class="s2">"production"</span><span class="p">,</span>
+    <span class="n">equations</span><span class="o">=</span><span class="p">[</span><span class="n">materials_used</span><span class="p">],</span>
+    <span class="n">problem</span><span class="o">=</span><span class="s2">"LP"</span><span class="p">,</span>
+    <span class="n">sense</span><span class="o">=</span><span class="s2">"max"</span><span class="p">,</span>
+    <span class="n">objective</span><span class="o">=</span><span class="n">profit</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="c1"># solve</span>
+<span class="n">production</span><span class="o">.</span><span class="n">solve</span><span class="p">(</span><span class="n">solver</span><span class="o">=</span><span class="n">SOLVER</span><span class="p">,</span> <span class="n">options</span><span class="o">=</span><span class="n">gp</span><span class="o">.</span><span class="n">Options</span><span class="p">(</span><span class="n">equation_listing_limit</span><span class="o">=</span><span class="mi">10</span><span class="p">))</span>
+<span class="k">assert</span> <span class="n">production</span><span class="o">.</span><span class="n">status</span> <span class="o">==</span> <span class="n">gp</span><span class="o">.</span><span class="n">ModelStatus</span><span class="o">.</span><span class="n">OptimalGlobal</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">production</span><span class="o">.</span><span class="n">getEquationListing</span><span class="p">())</span>
+
+<span class="c1"># create a solution report</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Profit = </span><span class="si">{</span><span class="n">production</span><span class="o">.</span><span class="n">objective_value</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Production Report"</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">product</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">y</span><span class="o">.</span><span class="n">toDict</span><span class="p">()</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">" </span><span class="si">{</span><span class="n">product</span><span class="si">}</span><span class="s2">  produced =  </span><span class="si">{</span><span class="n">value</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Resource Report"</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">resource</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">x</span><span class="o">.</span><span class="n">toDict</span><span class="p">()</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">" </span><span class="si">{</span><span class="n">resource</span><span class="si">}</span><span class="s2"> consumed = </span><span class="si">{</span><span class="n">value</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>materials_used(M)..  - x(M) + 10*y(U) + 9*y(V) =L= 0 ; (LHS = 0)
+materials_used(labor A)..  - x(labor A) + y(U) + y(V) =L= 0 ; (LHS = 0)
+materials_used(labor B)..  - x(labor B) + 2*y(U) + y(V) =L= 0 ; (LHS = 0)
+production_objective..  - 10*x(M) - 50*x(labor A) - 40*x(labor B) + 270*y(U) + 210*y(V) - production_objective_variable =E= 0 ; (LHS = 0)
+
+Profit = 2600.0
+
+Production Report
+ U  produced =  20.0
+ V  produced =  60.0
+
+Resource Report
+ M consumed = 740.0
+ labor A consumed = 80.0
+ labor B consumed = 100.0
+</pre></div>
+</div>
+</div>
+</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">records</span></code> hold more than the levels. For the resources, the <code class="docutils literal notranslate"><span class="pre">marginal</span></code> column of <code class="docutils literal notranslate"><span class="pre">x</span></code> is the reduced cost of each resource, and the <code class="docutils literal notranslate"><span class="pre">marginal</span></code> column of <code class="docutils literal notranslate"><span class="pre">materials_used</span></code> is the shadow price of each resource-use constraint.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">display</span><span class="p">(</span><span class="n">x</span><span class="o">.</span><span class="n">records</span><span class="p">)</span>
+<span class="n">display</span><span class="p">(</span><span class="n">materials_used</span><span class="o">.</span><span class="n">records</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>RESOURCES</th>
+      <th>level</th>
+      <th>marginal</th>
+      <th>lower</th>
+      <th>upper</th>
+      <th>scale</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>M</td>
+      <td>740.0</td>
+      <td>0.0</td>
+      <td>0.0</td>
+      <td>inf</td>
+      <td>1.0</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>labor A</td>
+      <td>80.0</td>
+      <td>20.0</td>
+      <td>0.0</td>
+      <td>80.0</td>
+      <td>1.0</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>labor B</td>
+      <td>100.0</td>
+      <td>10.0</td>
+      <td>0.0</td>
+      <td>100.0</td>
+      <td>1.0</td>
+    </tr>
+  </tbody>
+</table>
+</div></div><div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>RESOURCES</th>
+      <th>level</th>
+      <th>marginal</th>
+      <th>lower</th>
+      <th>upper</th>
+      <th>scale</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>M</td>
+      <td>0.0</td>
+      <td>10.0</td>
+      <td>-inf</td>
+      <td>0.0</td>
+      <td>1.0</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>labor A</td>
+      <td>0.0</td>
+      <td>70.0</td>
+      <td>-inf</td>
+      <td>0.0</td>
+      <td>1.0</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>labor B</td>
+      <td>0.0</td>
+      <td>50.0</td>
+      <td>-inf</td>
+      <td>0.0</td>
+      <td>1.0</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+<p><a name="the-same-indexed-model-with-decorators"></a></p>
+</section>
+<section id="the-same-indexed-model-in-a-compact-style">
+<h2>The same indexed model in a compact style<a class="headerlink" href="#the-same-indexed-model-in-a-compact-style" title="Link to this heading">#</a></h2>
+<p>The <a class="reference internal" href="02-production-planning-basic.html#the-same-model-in-a-compact-style"><span class="std std-ref">previous notebook</span></a> explains how the <code class="docutils literal notranslate"><span class="pre">definition</span></code> keyword defines an equation directly in its declaration. The same pattern applies to indexed equations. The index sets go in the <code class="docutils literal notranslate"><span class="pre">domain</span></code>, and the definition uses them as indices.</p>
+<p>Data can be handled more compactly as well. A pandas DataFrame or Series in long format can be passed directly as <code class="docutils literal notranslate"><span class="pre">records</span></code>: the index of a Series supplies the set elements and its values the parameter values. With <code class="docutils literal notranslate"><span class="pre">domain_forwarding=True</span></code>, GAMSPy also adds the elements of the data to the domain sets, so the sets need no separate records. For example, the process data become a Series indexed by resource and product with</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">processes</span><span class="p">)</span><span class="o">.</span><span class="n">stack</span><span class="p">()</span>
+</pre></div>
+</div>
+<p>and this Series initializes <code class="docutils literal notranslate"><span class="pre">a[resource,</span> <span class="pre">product]</span></code>.</p>
+<p>The following cell builds a separate model from the same dictionaries in a new container. It converts the dictionaries to DataFrames, in which the missing bounds become <code class="docutils literal notranslate"><span class="pre">NaN</span></code> and then infinity, and loads the parameters from them. The equation and the variable bounds are unchanged.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+
+<span class="n">products_df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="o">.</span><span class="n">from_dict</span><span class="p">(</span><span class="n">products</span><span class="p">,</span> <span class="n">orient</span><span class="o">=</span><span class="s2">"index"</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">float</span><span class="p">)</span><span class="o">.</span><span class="n">fillna</span><span class="p">(</span><span class="n">INF</span><span class="p">)</span>
+<span class="n">resources_df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="o">.</span><span class="n">from_dict</span><span class="p">(</span><span class="n">resources</span><span class="p">,</span> <span class="n">orient</span><span class="o">=</span><span class="s2">"index"</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">float</span><span class="p">)</span><span class="o">.</span><span class="n">fillna</span><span class="p">(</span><span class="n">INF</span><span class="p">)</span>
+<span class="n">processes_df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">processes</span><span class="p">)</span>
+
+<span class="n">display</span><span class="p">(</span><span class="n">products_df</span><span class="p">)</span>
+<span class="n">display</span><span class="p">(</span><span class="n">resources_df</span><span class="p">)</span>
+<span class="n">display</span><span class="p">(</span><span class="n">processes_df</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>price</th>
+      <th>demand</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>U</th>
+      <td>270.0</td>
+      <td>40.0</td>
+    </tr>
+    <tr>
+      <th>V</th>
+      <td>210.0</td>
+      <td>inf</td>
+    </tr>
+  </tbody>
+</table>
+</div></div><div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>price</th>
+      <th>available</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>M</th>
+      <td>10.0</td>
+      <td>inf</td>
+    </tr>
+    <tr>
+      <th>labor A</th>
+      <td>50.0</td>
+      <td>80.0</td>
+    </tr>
+    <tr>
+      <th>labor B</th>
+      <td>40.0</td>
+      <td>100.0</td>
+    </tr>
+  </tbody>
+</table>
+</div></div><div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>U</th>
+      <th>V</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>M</th>
+      <td>10</td>
+      <td>9</td>
+    </tr>
+    <tr>
+      <th>labor A</th>
+      <td>1</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>labor B</th>
+      <td>2</td>
+      <td>1</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">c</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Container</span><span class="p">()</span>
+
+<span class="n">c_PRODUCTS</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Set</span><span class="p">(</span><span class="n">c</span><span class="p">,</span> <span class="s2">"PRODUCTS"</span><span class="p">,</span> <span class="n">description</span><span class="o">=</span><span class="s2">"products"</span><span class="p">)</span>
+<span class="n">c_RESOURCES</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Set</span><span class="p">(</span><span class="n">c</span><span class="p">,</span> <span class="s2">"RESOURCES"</span><span class="p">,</span> <span class="n">description</span><span class="o">=</span><span class="s2">"resources"</span><span class="p">)</span>
+
+<span class="n">c_demand</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Parameter</span><span class="p">(</span><span class="n">c</span><span class="p">,</span> <span class="s2">"demand"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="n">c_PRODUCTS</span><span class="p">,</span> <span class="n">records</span><span class="o">=</span><span class="n">products_df</span><span class="p">[</span><span class="s2">"demand"</span><span class="p">],</span> <span class="n">domain_forwarding</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">c_cp</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Parameter</span><span class="p">(</span><span class="n">c</span><span class="p">,</span> <span class="s2">"cp"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="n">c_PRODUCTS</span><span class="p">,</span> <span class="n">records</span><span class="o">=</span><span class="n">products_df</span><span class="p">[</span><span class="s2">"price"</span><span class="p">])</span>
+<span class="n">c_available</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Parameter</span><span class="p">(</span>
+    <span class="n">c</span><span class="p">,</span> <span class="s2">"available"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="n">c_RESOURCES</span><span class="p">,</span> <span class="n">records</span><span class="o">=</span><span class="n">resources_df</span><span class="p">[</span><span class="s2">"available"</span><span class="p">],</span> <span class="n">domain_forwarding</span><span class="o">=</span><span class="kc">True</span>
+<span class="p">)</span>
+<span class="n">c_cr</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Parameter</span><span class="p">(</span><span class="n">c</span><span class="p">,</span> <span class="s2">"cr"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="n">c_RESOURCES</span><span class="p">,</span> <span class="n">records</span><span class="o">=</span><span class="n">resources_df</span><span class="p">[</span><span class="s2">"price"</span><span class="p">])</span>
+<span class="n">c_a</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Parameter</span><span class="p">(</span><span class="n">c</span><span class="p">,</span> <span class="s2">"a"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="p">[</span><span class="n">c_RESOURCES</span><span class="p">,</span> <span class="n">c_PRODUCTS</span><span class="p">],</span> <span class="n">records</span><span class="o">=</span><span class="n">processes_df</span><span class="o">.</span><span class="n">stack</span><span class="p">())</span>
+
+<span class="n">c_x</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Variable</span><span class="p">(</span><span class="n">c</span><span class="p">,</span> <span class="s2">"x"</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="s2">"positive"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="n">c_RESOURCES</span><span class="p">)</span>
+<span class="n">c_y</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Variable</span><span class="p">(</span><span class="n">c</span><span class="p">,</span> <span class="s2">"y"</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="s2">"positive"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="n">c_PRODUCTS</span><span class="p">)</span>
+<span class="n">c_x</span><span class="o">.</span><span class="n">up</span><span class="p">[</span><span class="n">c_RESOURCES</span><span class="p">]</span> <span class="o">=</span> <span class="n">c_available</span><span class="p">[</span><span class="n">c_RESOURCES</span><span class="p">]</span>
+<span class="n">c_y</span><span class="o">.</span><span class="n">up</span><span class="p">[</span><span class="n">c_PRODUCTS</span><span class="p">]</span> <span class="o">=</span> <span class="n">c_demand</span><span class="p">[</span><span class="n">c_PRODUCTS</span><span class="p">]</span>
+
+<span class="n">c_revenue</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Sum</span><span class="p">(</span><span class="n">c_PRODUCTS</span><span class="p">,</span> <span class="n">c_cp</span><span class="p">[</span><span class="n">c_PRODUCTS</span><span class="p">]</span> <span class="o">*</span> <span class="n">c_y</span><span class="p">[</span><span class="n">c_PRODUCTS</span><span class="p">])</span>
+<span class="n">c_cost</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Sum</span><span class="p">(</span><span class="n">c_RESOURCES</span><span class="p">,</span> <span class="n">c_cr</span><span class="p">[</span><span class="n">c_RESOURCES</span><span class="p">]</span> <span class="o">*</span> <span class="n">c_x</span><span class="p">[</span><span class="n">c_RESOURCES</span><span class="p">])</span>
+
+<span class="n">compact_model</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Model</span><span class="p">(</span>
+    <span class="n">c</span><span class="p">,</span>
+    <span class="s2">"production_compact"</span><span class="p">,</span>
+    <span class="n">equations</span><span class="o">=</span><span class="p">[</span>
+        <span class="n">gp</span><span class="o">.</span><span class="n">Equation</span><span class="p">(</span>
+            <span class="n">c</span><span class="p">,</span>
+            <span class="s2">"materials_used"</span><span class="p">,</span>
+            <span class="n">domain</span><span class="o">=</span><span class="n">c_RESOURCES</span><span class="p">,</span>
+            <span class="n">definition</span><span class="o">=</span><span class="n">gp</span><span class="o">.</span><span class="n">Sum</span><span class="p">(</span><span class="n">c_PRODUCTS</span><span class="p">,</span> <span class="n">c_a</span><span class="p">[</span><span class="n">c_RESOURCES</span><span class="p">,</span> <span class="n">c_PRODUCTS</span><span class="p">]</span> <span class="o">*</span> <span class="n">c_y</span><span class="p">[</span><span class="n">c_PRODUCTS</span><span class="p">])</span> <span class="o">&lt;=</span> <span class="n">c_x</span><span class="p">[</span><span class="n">c_RESOURCES</span><span class="p">],</span>
+        <span class="p">)</span>
+    <span class="p">],</span>
+    <span class="n">problem</span><span class="o">=</span><span class="s2">"LP"</span><span class="p">,</span>
+    <span class="n">sense</span><span class="o">=</span><span class="s2">"max"</span><span class="p">,</span>
+    <span class="n">objective</span><span class="o">=</span><span class="n">c_revenue</span> <span class="o">-</span> <span class="n">c_cost</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>We solve the compact model and compare its variables, revenue, cost and profit with the first model. For these data the two styles give the same solution; the mathematical formulation has not changed.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">compact_model</span><span class="o">.</span><span class="n">solve</span><span class="p">(</span><span class="n">solver</span><span class="o">=</span><span class="n">SOLVER</span><span class="p">)</span>
+<span class="k">assert</span> <span class="n">compact_model</span><span class="o">.</span><span class="n">status</span> <span class="o">==</span> <span class="n">gp</span><span class="o">.</span><span class="n">ModelStatus</span><span class="o">.</span><span class="n">OptimalGlobal</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">solution_values</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">revenue</span><span class="p">,</span> <span class="n">cost</span><span class="p">):</span>
+    <span class="k">return</span> <span class="p">{</span>
+        <span class="o">**</span><span class="p">{</span><span class="sa">f</span><span class="s2">"y[</span><span class="si">{</span><span class="n">p</span><span class="si">}</span><span class="s2">]"</span><span class="p">:</span> <span class="n">value</span> <span class="k">for</span> <span class="n">p</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">y</span><span class="o">.</span><span class="n">toDict</span><span class="p">()</span><span class="o">.</span><span class="n">items</span><span class="p">()},</span>
+        <span class="o">**</span><span class="p">{</span><span class="sa">f</span><span class="s2">"x[</span><span class="si">{</span><span class="n">r</span><span class="si">}</span><span class="s2">]"</span><span class="p">:</span> <span class="n">value</span> <span class="k">for</span> <span class="n">r</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">x</span><span class="o">.</span><span class="n">toDict</span><span class="p">()</span><span class="o">.</span><span class="n">items</span><span class="p">()},</span>
+        <span class="s2">"revenue"</span><span class="p">:</span> <span class="n">revenue</span><span class="o">.</span><span class="n">toValue</span><span class="p">(),</span>
+        <span class="s2">"cost"</span><span class="p">:</span> <span class="n">cost</span><span class="o">.</span><span class="n">toValue</span><span class="p">(),</span>
+        <span class="s2">"profit"</span><span class="p">:</span> <span class="n">model</span><span class="o">.</span><span class="n">objective_value</span><span class="p">,</span>
+    <span class="p">}</span>
+
+
+<span class="n">comparison</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span>
+    <span class="p">{</span>
+        <span class="s2">"Two-step"</span><span class="p">:</span> <span class="n">solution_values</span><span class="p">(</span><span class="n">production</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">revenue</span><span class="p">,</span> <span class="n">cost</span><span class="p">),</span>
+        <span class="s2">"Compact"</span><span class="p">:</span> <span class="n">solution_values</span><span class="p">(</span><span class="n">compact_model</span><span class="p">,</span> <span class="n">c_x</span><span class="p">,</span> <span class="n">c_y</span><span class="p">,</span> <span class="n">c_revenue</span><span class="p">,</span> <span class="n">c_cost</span><span class="p">),</span>
+    <span class="p">}</span>
+<span class="p">)</span>
+<span class="k">assert</span> <span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">comparison</span><span class="p">[</span><span class="s2">"Two-step"</span><span class="p">]</span> <span class="o">-</span> <span class="n">comparison</span><span class="p">[</span><span class="s2">"Compact"</span><span class="p">])</span> <span class="o">&lt;</span> <span class="mf">1e-7</span><span class="p">)</span><span class="o">.</span><span class="n">all</span><span class="p">()</span>
+<span class="n">display</span><span class="p">(</span><span class="n">comparison</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Two-step</th>
+      <th>Compact</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>y[U]</th>
+      <td>20.0</td>
+      <td>20.0</td>
+    </tr>
+    <tr>
+      <th>y[V]</th>
+      <td>60.0</td>
+      <td>60.0</td>
+    </tr>
+    <tr>
+      <th>x[M]</th>
+      <td>740.0</td>
+      <td>740.0</td>
+    </tr>
+    <tr>
+      <th>x[labor A]</th>
+      <td>80.0</td>
+      <td>80.0</td>
+    </tr>
+    <tr>
+      <th>x[labor B]</th>
+      <td>100.0</td>
+      <td>100.0</td>
+    </tr>
+    <tr>
+      <th>revenue</th>
+      <td>18000.0</td>
+      <td>18000.0</td>
+    </tr>
+    <tr>
+      <th>cost</th>
+      <td>15400.0</td>
+      <td>15400.0</td>
+    </tr>
+    <tr>
+      <th>profit</th>
+      <td>2600.0</td>
+      <td>2600.0</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+</section>
+<section id="for-python-experts-creating-a-production-model-class">
+<h2>For Python experts: Creating a production model class<a class="headerlink" href="#for-python-experts-creating-a-production-model-class" title="Link to this heading">#</a></h2>
+<p>Some readers of these notebooks may be more experienced Python developers who wish to apply GAMSPy in more specialized, data driven applications. The following cell shows how a Python class can package a GAMSPy model with its data. Here we create a class called <code class="docutils literal notranslate"><span class="pre">ProductionModel</span></code> that accepts a particular representation of the problem data to produce a production model object. Each object owns its own <code class="docutils literal notranslate"><span class="pre">Container</span></code>, so several production models with different data can coexist. The class defines its own <code class="docutils literal notranslate"><span class="pre">.build_model()</span></code>, <code class="docutils literal notranslate"><span class="pre">.solve()</span></code> and <code class="docutils literal notranslate"><span class="pre">.report()</span></code> methods, and keeps the symbols needed for reporting as attributes.</p>
+<p>As in the examples above, the class uses GAMSPy sets for the indices and Python variables for the revenue and cost expressions.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">ProductionModel</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    A class representing a production model using GAMSPy.</span>
+<span class="sd">    """</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">products</span><span class="p">,</span> <span class="n">resources</span><span class="p">,</span> <span class="n">processes</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Initialize ProductionModel with the problem data.</span>
+
+<span class="sd">        :param products: A dictionary containing product information.</span>
+<span class="sd">        :param resources: A dictionary containing resource information.</span>
+<span class="sd">        :param processes: A dictionary containing process information.</span>
+<span class="sd">        """</span>
+        <span class="c1"># save data in the model instance</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">products</span> <span class="o">=</span> <span class="n">products</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">resources</span> <span class="o">=</span> <span class="n">resources</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">processes</span> <span class="o">=</span> <span class="n">processes</span>
+
+        <span class="c1"># flags to monitor model construction and solution status</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">built</span> <span class="o">=</span> <span class="kc">False</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">solved</span> <span class="o">=</span> <span class="kc">False</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">build_model</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Build the optimization model in a new container.</span>
+<span class="sd">        """</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">container</span> <span class="o">=</span> <span class="n">m</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Container</span><span class="p">()</span>
+
+        <span class="c1"># create sets to index variables and equations</span>
+        <span class="n">P</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Set</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"PRODUCTS"</span><span class="p">,</span> <span class="n">records</span><span class="o">=</span><span class="nb">list</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">products</span><span class="p">))</span>
+        <span class="n">R</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Set</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"RESOURCES"</span><span class="p">,</span> <span class="n">records</span><span class="o">=</span><span class="nb">list</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">resources</span><span class="p">))</span>
+
+        <span class="c1"># parameters</span>
+        <span class="n">demand</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Parameter</span><span class="p">(</span>
+            <span class="n">m</span><span class="p">,</span> <span class="s2">"demand"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="n">P</span><span class="p">,</span> <span class="n">records</span><span class="o">=</span><span class="p">[(</span><span class="n">p</span><span class="p">,</span> <span class="n">bound</span><span class="p">(</span><span class="n">v</span><span class="p">[</span><span class="s2">"demand"</span><span class="p">]))</span> <span class="k">for</span> <span class="n">p</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">products</span><span class="o">.</span><span class="n">items</span><span class="p">()]</span>
+        <span class="p">)</span>
+        <span class="n">available</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Parameter</span><span class="p">(</span>
+            <span class="n">m</span><span class="p">,</span> <span class="s2">"available"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="n">R</span><span class="p">,</span> <span class="n">records</span><span class="o">=</span><span class="p">[(</span><span class="n">r</span><span class="p">,</span> <span class="n">bound</span><span class="p">(</span><span class="n">v</span><span class="p">[</span><span class="s2">"available"</span><span class="p">]))</span> <span class="k">for</span> <span class="n">r</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">resources</span><span class="o">.</span><span class="n">items</span><span class="p">()]</span>
+        <span class="p">)</span>
+        <span class="n">cp</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Parameter</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"cp"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="n">P</span><span class="p">,</span> <span class="n">records</span><span class="o">=</span><span class="p">[(</span><span class="n">p</span><span class="p">,</span> <span class="n">v</span><span class="p">[</span><span class="s2">"price"</span><span class="p">])</span> <span class="k">for</span> <span class="n">p</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">products</span><span class="o">.</span><span class="n">items</span><span class="p">()])</span>
+        <span class="n">cr</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Parameter</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"cr"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="n">R</span><span class="p">,</span> <span class="n">records</span><span class="o">=</span><span class="p">[(</span><span class="n">r</span><span class="p">,</span> <span class="n">v</span><span class="p">[</span><span class="s2">"price"</span><span class="p">])</span> <span class="k">for</span> <span class="n">r</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">resources</span><span class="o">.</span><span class="n">items</span><span class="p">()])</span>
+        <span class="n">a</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Parameter</span><span class="p">(</span>
+            <span class="n">m</span><span class="p">,</span> <span class="s2">"a"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="p">[</span><span class="n">R</span><span class="p">,</span> <span class="n">P</span><span class="p">],</span> <span class="n">records</span><span class="o">=</span><span class="p">[(</span><span class="n">r</span><span class="p">,</span> <span class="n">p</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">processes</span><span class="p">[</span><span class="n">p</span><span class="p">][</span><span class="n">r</span><span class="p">])</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">resources</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">products</span><span class="p">]</span>
+        <span class="p">)</span>
+
+        <span class="c1"># decision variables</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">x</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Variable</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"x"</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="s2">"positive"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="n">R</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">y</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Variable</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"y"</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="s2">"positive"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="n">P</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">x</span><span class="o">.</span><span class="n">up</span><span class="p">[</span><span class="n">R</span><span class="p">]</span> <span class="o">=</span> <span class="n">available</span><span class="p">[</span><span class="n">R</span><span class="p">]</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">y</span><span class="o">.</span><span class="n">up</span><span class="p">[</span><span class="n">P</span><span class="p">]</span> <span class="o">=</span> <span class="n">demand</span><span class="p">[</span><span class="n">P</span><span class="p">]</span>
+
+        <span class="c1"># use expressions to break up complex objectives</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">revenue</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Sum</span><span class="p">(</span><span class="n">P</span><span class="p">,</span> <span class="n">cp</span><span class="p">[</span><span class="n">P</span><span class="p">]</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">y</span><span class="p">[</span><span class="n">P</span><span class="p">])</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">cost</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Sum</span><span class="p">(</span><span class="n">R</span><span class="p">,</span> <span class="n">cr</span><span class="p">[</span><span class="n">R</span><span class="p">]</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">x</span><span class="p">[</span><span class="n">R</span><span class="p">])</span>
+
+        <span class="c1"># create indexed equation</span>
+        <span class="n">materials_used</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Equation</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"materials_used"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="n">R</span><span class="p">)</span>
+        <span class="n">materials_used</span><span class="p">[</span><span class="n">R</span><span class="p">]</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Sum</span><span class="p">(</span><span class="n">P</span><span class="p">,</span> <span class="n">a</span><span class="p">[</span><span class="n">R</span><span class="p">,</span> <span class="n">P</span><span class="p">]</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">y</span><span class="p">[</span><span class="n">P</span><span class="p">])</span> <span class="o">&lt;=</span> <span class="bp">self</span><span class="o">.</span><span class="n">x</span><span class="p">[</span><span class="n">R</span><span class="p">]</span>
+
+        <span class="c1"># create model with objective</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">model</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Model</span><span class="p">(</span>
+            <span class="n">m</span><span class="p">,</span>
+            <span class="s2">"production"</span><span class="p">,</span>
+            <span class="n">equations</span><span class="o">=</span><span class="p">[</span><span class="n">materials_used</span><span class="p">],</span>
+            <span class="n">problem</span><span class="o">=</span><span class="s2">"LP"</span><span class="p">,</span>
+            <span class="n">sense</span><span class="o">=</span><span class="s2">"max"</span><span class="p">,</span>
+            <span class="n">objective</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">revenue</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">cost</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">built</span> <span class="o">=</span> <span class="kc">True</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">solve</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">solver</span><span class="o">=</span><span class="n">SOLVER</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Build the model, if necessary, then solve the optimization model.</span>
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">built</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">build_model</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">solved</span> <span class="o">=</span> <span class="kc">False</span>
+        <span class="n">summary</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">solve</span><span class="p">(</span><span class="n">solver</span><span class="o">=</span><span class="n">solver</span><span class="p">)</span>
+        <span class="k">assert</span> <span class="bp">self</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">status</span> <span class="o">==</span> <span class="n">gp</span><span class="o">.</span><span class="n">ModelStatus</span><span class="o">.</span><span class="n">OptimalGlobal</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">solved</span> <span class="o">=</span> <span class="kc">True</span>
+        <span class="k">return</span> <span class="n">summary</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">report</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Solve, if necessary, then report the model solution.</span>
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">solved</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">solve</span><span class="p">(</span><span class="n">SOLVER</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Profit = </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">objective_value</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Production Report"</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">product</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">y</span><span class="o">.</span><span class="n">toDict</span><span class="p">()</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">" </span><span class="si">{</span><span class="n">product</span><span class="si">}</span><span class="s2">  produced =  </span><span class="si">{</span><span class="n">value</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Resource Report"</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">resource</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">x</span><span class="o">.</span><span class="n">toDict</span><span class="p">()</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">" </span><span class="si">{</span><span class="n">resource</span><span class="si">}</span><span class="s2"> consumed = </span><span class="si">{</span><span class="n">value</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+
+<span class="n">pm</span> <span class="o">=</span> <span class="n">ProductionModel</span><span class="p">(</span><span class="n">products</span><span class="p">,</span> <span class="n">resources</span><span class="p">,</span> <span class="n">processes</span><span class="p">)</span>
+<span class="n">pm</span><span class="o">.</span><span class="n">report</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Profit = 2600.0
+
+Production Report
+ U  produced =  20.0
+ V  produced =  60.0
+
+Resource Report
+ M consumed = 740.0
+ labor A consumed = 80.0
+ labor B consumed = 100.0
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./notebooks/01"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="02-production-planning-basic.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">1.2 A basic GAMSPy model</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="../02/02.00.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">2. Linear optimization</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#preamble-install-gamspy-and-a-solver">Preamble: Install GAMSPy and a solver</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#data-representations">Data representations</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#mathematical-model">Mathematical model</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-production-model-in-gamspy">The production model in GAMSPy</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-same-indexed-model-in-a-compact-style">The same indexed model in a compact style</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#for-python-experts-creating-a-production-model-class">For Python experts: Creating a production model class</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Adapted from the companion notebooks of the MO Book Group
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2022–2026.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

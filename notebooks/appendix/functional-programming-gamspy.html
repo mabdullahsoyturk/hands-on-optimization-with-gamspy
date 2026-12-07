@@ -1,0 +1,1398 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Functional programming with GAMSPy &#8212; Hands-On Mathematical Optimization with GAMSPy</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="../../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=f281be69"></script>
+    <script src="../../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../../_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'notebooks/appendix/functional-programming-gamspy';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Index" href="../../genindex.html" />
+    <link rel="prev" title="GAMSPy style guide" href="gamspy-style-guide.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../intro.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">Hands-On Mathematical Optimization with GAMSPy</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../../intro.html">
+                    Hands-On Mathematical Optimization with GAMSPy
+                </a>
+            </li>
+        </ul>
+        <ul class="current nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../01/01.00.html">1. Mathematical optimization</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../01/01-production-planning.html">1.1 A first production planning problem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../01/02-production-planning-basic.html">1.2 A basic GAMSPy model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../01/03-production-planning-advanced.html">1.3 A data-driven GAMSPy model</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../02/02.00.html">2. Linear optimization</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../02/01-bim.html">2.1 BIM production planning using linear optimization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../02/02-lad-regression.html">2.2 Least absolute deviation (LAD) regression</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../02/03-mad-portfolio-optimization.html">2.3 Mean absolute deviation (MAD) portfolio optimization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../02/04-bim-maxmin.html">2.4 BIM production for worst case</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../02/05-bim-fractional.html">2.5 BIM production variants</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../02/06-bim-dual.html">2.6 Dual of the BIM production problem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../02/07-bim-demand-forecast.html">2.7 BIM production using demand forecasts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../02/08-L1-regression-wine-quality.html">Extra material: Wine quality prediction with <span class="math notranslate nohighlight">\(L_1\)</span> regression</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../02/09-production-facility-worst-case.html">Extra material: Multi-product facility production</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../03/03.00.html">3. Mixed-integer linear optimization</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../03/01-bim-perturbed.html">3.1 BIM production with perturbed data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../03/02-shift-scheduling.html">3.2 Workforce shift scheduling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../03/03-recharging-electric-vehicle.html">3.3 Recharging strategy for an electric vehicle</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../03/04-simple-production-model-gdp.html">3.4 Production model using disjunctions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../03/05-machine-scheduling.html">3.5 Machine scheduling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../03/06-facility-location.html">3.6 Facility location problem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../03/07-bim-production-revisited.html">3.7 BIM production revisited</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../03/08-cryptarithms.html">Extra material: Cryptarithms puzzle</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../03/09-strip-packing.html">Extra material: Strip packing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../03/10-job-shop-scheduling.html">Extra material: Job shop scheduling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../03/11-maintenance-planning.html">Extra material: Maintenance planning</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../04/04.00.html">4. Network optimization</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../04/01-dinner-seat-allocation.html">4.1 Dinner seating arrangement</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../04/02-mincost-flow.html">4.2 Minimum-cost flow problem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../04/03-gasoline-distribution.html">4.3 Gasoline distribution</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../04/04-exam-room-scheduling.html">4.4 Exam room scheduling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../04/05-cryptocurrency-arbitrage.html">4.5 Cryptocurrency arbitrage search</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../04/06-power-network.html">Extra material: Energy dispatch problem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../04/07-forex-arbitrage.html">Extra material: Forex arbitrage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../04/08-traveling-salesman-problem.html">Extra material: Traveling salesman problem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../04/09-shortest-path-road-networks.html">Extra material: Shortest path problem in real life</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../05/05.00.html">5. Convex optimization</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../05/01-milk-pooling.html">5.1 Milk pooling and blending</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../05/02-ols-regression.html">5.2 Ordinary least squares (OLS) regression</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../05/03-markowitz-portfolio.html">5.3 Markowitz portfolio optimization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../05/04-svm-binary-classification.html">5.4 Support vector machines for binary classification</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../05/05-refinery-production.html">Extra material: Refinery production and shadow pricing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../05/06-cutting-stock.html">Extra material: Cutting stock</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../06/06.00.html">6. Conic optimization</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../06/01-economic-order-quantity.html">6.1 Economic order quantity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../06/02-kelly-criterion.html">6.2 The Kelly criterion</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../06/03-markowitz-portfolio-revisited.html">6.3 Markowitz portfolio optimization revisited</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../06/04-building-insulation.html">6.4 Optimal design of multilayered building insulation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../06/05-svm-conic.html">Extra material: Support vector machines with conic optimization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../06/06-investment-wheel.html">Extra material: Luenberger’s investment wheel</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../06/07-optimal-growth-portfolios.html">Extra material: Optimal growth portfolios with risk aversion</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../07/07.00.html">7. Accounting for uncertainty: Optimization meets reality</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../07/01-fleet-assignment.html">7.1 Fleet assignment problem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../07/02-bim-robustness-analysis.html">7.2 Robustness analysis of BIM production plan via simulations</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../08/08.00.html">8. Robust optimization: Single-stage problems</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../08/01-bim-robust-optimization.html">8.1 Robust BIM microchip production problem</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../09/09.00.html">9. Stochastic optimization: Single-stage problems</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../09/01-markowitz-portfolio-with-chance-constraint.html">9.1 Markowitz portfolio optimization with chance constraints</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../09/02-pop-up-shop.html">9.2 Pop-up shop</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../09/03-seafood-distribution-center.html">9.3 Stock optimization for seafood distribution center</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../09/04-economic-dispatch.html">9.4 Economic dispatch in renewable energy systems using chance constraints</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../10/10.00.html">10. Two-stage problems</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../10/01-aircraft-seat-allocation.html">10.1 Aircraft seat allocation problem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../10/02-two-stage-production-planning.html">10.2 Two-stage production planning using column-and-constraint generation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../10/03-opf-linear-decision-rule.html">10.3 Optimal power flow problem with recourse actions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../10/04-farmer-problem.html">Extra material: The farmer’s problem and its variants</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../10/05-opf-wind-curtailment.html">Extra material: Two-stage energy dispatch optimization with wind curtailment</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="appendix.html">Appendix: Working with GAMSPy</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="installing-gamspy-and-solvers.html">Solvers used in this book</a></li>
+<li class="toctree-l2"><a class="reference internal" href="gamspy-style-guide.html">GAMSPy style guide</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">Functional programming with GAMSPy</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../genindex.html">Index</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../../_sources/notebooks/appendix/functional-programming-gamspy.ipynb" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Functional programming with GAMSPy</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#gamspy-and-optimization-workflows">GAMSPy and optimization workflows</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#functional-programming-and-monad-inspired-containers">Functional programming and monad-inspired containers</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pure-functions">Pure functions</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#function-composition">Function composition</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#map-filter-and-functools-reduce"><code class="docutils literal notranslate"><span class="pre">map</span></code>, <code class="docutils literal notranslate"><span class="pre">filter</span></code>, and <code class="docutils literal notranslate"><span class="pre">functools.reduce</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#why-monad-inspired-containers">Why monad-inspired containers?</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#the-maybe-container">The <strong>Maybe</strong> container</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#the-failure-container">The Failure container</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-gamspy-workflow-container">A GAMSPy workflow container</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#import-gamspy-and-solvers">Import GAMSPy and solvers</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#wrapping-gamspy-solvers-as-functions">Wrapping GAMSPy solvers as functions</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gamspymonad"><strong>GamspyMonad</strong></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#example-production-planning">Example: Production planning</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#example-batch-reactor">Example: Batch reactor</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#problem-statement">Problem statement</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mathematical-model">Mathematical model</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gamspy-model-builder">GAMSPy model builder</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#executing-a-workflow">Executing a workflow</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#alternative-syntax">Alternative syntax</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#composition">Composition</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#useful-references">Useful references</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="functional-programming-with-gamspy">
+<span id="index-2"></span><span id="index-1"></span><span id="index-0"></span><h1>Functional programming with GAMSPy<a class="headerlink" href="#functional-programming-with-gamspy" title="Link to this heading">#</a></h1>
+<p>GAMSPy, a Python package for algebraic modeling built on the GAMS execution engine, might not appear to be a suitable choice for functional programming. Functional programming, after all, relies on pure, stateless functions that operate on immutable data. GAMSPy’s workflow, instead, is based on a <code class="docutils literal notranslate"><span class="pre">Container</span></code> whose symbols receive data and, after a solve, the solution values. These approaches would seem to be fundamentally incompatible at first glance.</p>
+<p>The objective of this notebook is to demonstrate how encapsulating model building, data and solvers within relatively pure functions, along with a simple monad-inspired workflow container, <strong>GamspyMonad</strong>, can create a functional programming environment for optimization that supports flexible and expressive optimization workflows.</p>
+<p>See <a class="reference internal" href="installing-gamspy-and-solvers.html"><span class="std std-doc">Solvers used in this book</span></a> for installation, licensing and the available solvers.</p>
+<section id="gamspy-and-optimization-workflows">
+<h2>GAMSPy and optimization workflows<a class="headerlink" href="#gamspy-and-optimization-workflows" title="Link to this heading">#</a></h2>
+<p>A typical GAMSPy workflow begins with a problem statement and then proceeds through a series of steps that, coupled with inputs of data, model definitions, and solvers, results in a solution.</p>
+<div class="cell tag_remove-input docutils container">
+<div class="cell_output docutils container">
+<img alt="../../_images/156d86182e16d0c2cf8d35ef2fd22d899d526e224e17a16987f9f5f43faad1d3.png" src="../../_images/156d86182e16d0c2cf8d35ef2fd22d899d526e224e17a16987f9f5f43faad1d3.png" />
+</div>
+</div>
+<ol class="arabic simple">
+<li><p>A mathematical model is created from a problem statement and model of the available data.</p></li>
+<li><p>A Python code is prepared that can read relevant data and create a GAMSPy <code class="docutils literal notranslate"><span class="pre">Container</span></code> with the sets, parameters, variables and equations of the model.</p></li>
+<li><p>A <code class="docutils literal notranslate"><span class="pre">gp.Model</span></code> collects the equations, the objective and the problem type of the optimization problem.</p></li>
+<li><p>A solver is selected and applied to compute a solution, which GAMSPy loads into the symbols of the container.</p></li>
+<li><p>A suitable solution report is extracted from the solved model.</p></li>
+</ol>
+<p>Given the range of possible problem types, modeling choices, data, and solvers, this can be a complex workflow with opportunities for generating exceptions, and the need to log and display intermediate results.</p>
+<p>This notebook implements the GAMSPy workflow by applying abstractions from functional programming and category theory. A simple monad-inspired workflow container, <strong>GamspyMonad</strong>, is proposed to enable the utilization of pure functions at each stage, from model construction to the presentation of the optimal solution.</p>
+</section>
+<section id="functional-programming-and-monad-inspired-containers">
+<h2>Functional programming and monad-inspired containers<a class="headerlink" href="#functional-programming-and-monad-inspired-containers" title="Link to this heading">#</a></h2>
+<p>This section provides a brief and generic introduction to functional programming and monads. Readers familiar with these topics can skip forward to the section where these concepts are applied to the GAMSPy workflow.</p>
+<section id="pure-functions">
+<h3>Pure functions<a class="headerlink" href="#pure-functions" title="Link to this heading">#</a></h3>
+<p>A characteristic feature of functional programming is the use of “pure” functions. Pure functions always return the same result for identical arguments with no side effects such as changing non-local variables or call-by-reference arguments, printing, or database interactions. Because there are no side effects, there is no change in state between invocations of a pure function. All results of calling a pure function are restricted to the result returned by the function.</p>
+<p>There are important practical advantages for pure functions that result from these restrictions. For example, pure functions are generally short with a single purpose, they can be executed concurrently because there is no common state, are easily tested, and allow recursion. These advantages make pure functions useful building blocks for complex applications.</p>
+<p>The following three functions are pure:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">trim</span></code> that strips white space from a string,</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">upper</span></code> that converts a string to upper case,</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">exclaim</span></code> that appends an exclamation symbol.</p></li>
+</ul>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># pure functions</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">trim</span><span class="p">(</span><span class="n">s</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">s</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">upper</span><span class="p">(</span><span class="n">s</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">s</span><span class="o">.</span><span class="n">upper</span><span class="p">()</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">exclaim</span><span class="p">(</span><span class="n">s</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">s</span> <span class="o">+</span> <span class="s2">"!"</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>These can be nested in various combinations and applied to a string.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">exclaim</span><span class="p">(</span><span class="n">upper</span><span class="p">(</span><span class="n">trim</span><span class="p">(</span><span class="s2">" get off my lawn"</span><span class="p">)))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>'GET OFF MY LAWN!'
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="function-composition">
+<h3>Function composition<a class="headerlink" href="#function-composition" title="Link to this heading">#</a></h3>
+<p>A composition of these functions is useful for combining the effects of these functions. Given two functions, <span class="math notranslate nohighlight">\(f\)</span> and <span class="math notranslate nohighlight">\(g\)</span>,</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{align}
+f : A &amp; \rightarrow B \\
+g : B &amp; \rightarrow C \\
+\end{align}
+\end{split}\]</div>
+<p>the composition of <span class="math notranslate nohighlight">\(f\)</span> and <span class="math notranslate nohighlight">\(g\)</span> is defined as</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{align}
+g \circ f: A &amp; \rightarrow C \\
+\end{align}
+\end{split}\]</div>
+<p>where</p>
+<div class="math notranslate nohighlight">
+\[\text{compose(f, g)(x)} = (g\circ f) (x) = g(f(x))\]</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># function composition</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">compose</span><span class="p">(</span><span class="n">f</span><span class="p">,</span> <span class="n">g</span><span class="p">):</span>
+    <span class="k">return</span> <span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="n">g</span><span class="p">(</span><span class="n">f</span><span class="p">(</span><span class="n">x</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>To demonstrate, a new function <code class="docutils literal notranslate"><span class="pre">enthuse</span></code> is created from the composition of <code class="docutils literal notranslate"><span class="pre">trim</span></code>, <code class="docutils literal notranslate"><span class="pre">upper</span></code> and <code class="docutils literal notranslate"><span class="pre">exclaim</span></code>.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">enthuse</span> <span class="o">=</span> <span class="n">compose</span><span class="p">(</span><span class="n">compose</span><span class="p">(</span><span class="n">trim</span><span class="p">,</span> <span class="n">upper</span><span class="p">),</span> <span class="n">exclaim</span><span class="p">)</span>
+<span class="n">enthuse</span><span class="p">(</span><span class="s2">" get off my lawn"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>'GET OFF MY LAWN!'
+</pre></div>
+</div>
+</div>
+</div>
+<p>Composition is associative. Given three functions</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{align}
+f : A &amp; \rightarrow B \\
+g : B &amp; \rightarrow C \\
+h : C &amp; \rightarrow D \\
+\end{align}
+\end{split}\]</div>
+<p>then</p>
+<div class="math notranslate nohighlight">
+\[h\circ g\circ f = (h\circ g)\circ f = h\circ (g\circ f)\]</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="n">compose</span><span class="p">(</span><span class="n">compose</span><span class="p">(</span><span class="n">trim</span><span class="p">,</span> <span class="n">upper</span><span class="p">),</span> <span class="n">exclaim</span><span class="p">)(</span><span class="s2">" get off my lawn"</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">compose</span><span class="p">(</span><span class="n">trim</span><span class="p">,</span> <span class="n">compose</span><span class="p">(</span><span class="n">upper</span><span class="p">,</span> <span class="n">exclaim</span><span class="p">))(</span><span class="s2">" get off my lawn"</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>GET OFF MY LAWN!
+GET OFF MY LAWN!
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="map-filter-and-functools-reduce">
+<h3><code class="docutils literal notranslate"><span class="pre">map</span></code>, <code class="docutils literal notranslate"><span class="pre">filter</span></code>, and <code class="docutils literal notranslate"><span class="pre">functools.reduce</span></code><a class="headerlink" href="#map-filter-and-functools-reduce" title="Link to this heading">#</a></h3>
+<p>The functions <code class="docutils literal notranslate"><span class="pre">map</span></code>, <code class="docutils literal notranslate"><span class="pre">filter</span></code>, and <code class="docutils literal notranslate"><span class="pre">functools.reduce</span></code> extend the utility of pure functions. The function <code class="docutils literal notranslate"><span class="pre">map</span></code> returns an iterator. Here <code class="docutils literal notranslate"><span class="pre">list</span></code> consumes that iterator, materializing and displaying all results. A loop or another consumer could also evaluate the iterator.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">list</span><span class="p">(</span><span class="nb">map</span><span class="p">(</span><span class="n">enthuse</span><span class="p">,</span> <span class="p">[</span><span class="s2">"hello"</span><span class="p">,</span> <span class="s2">"go away"</span><span class="p">,</span> <span class="s2">" get off my lawn"</span><span class="p">]))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>['HELLO!', 'GO AWAY!', 'GET OFF MY LAWN!']
+</pre></div>
+</div>
+</div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">reduce</span></code> applies a function of two values recursively to a tuple, list, or iterator to reduce it to a single cumulative value. This provides a convenient means to construct a composition of two or more functions.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">functools</span><span class="w"> </span><span class="kn">import</span> <span class="n">reduce</span>
+
+<span class="n">enthuse</span> <span class="o">=</span> <span class="n">reduce</span><span class="p">(</span><span class="n">compose</span><span class="p">,</span> <span class="p">(</span><span class="n">trim</span><span class="p">,</span> <span class="n">upper</span><span class="p">,</span> <span class="n">exclaim</span><span class="p">))</span>
+<span class="n">enthuse</span><span class="p">(</span><span class="s2">" get off my lawn"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>'GET OFF MY LAWN!'
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="why-monad-inspired-containers">
+<h3>Why monad-inspired containers?<a class="headerlink" href="#why-monad-inspired-containers" title="Link to this heading">#</a></h3>
+<p>Composing pure functions is a highly expressive and flexible style of programming, but consider what happens when something causes a change of state. In the following cell, for example, an exception is generated when a composite function is applied to an input with the wrong type.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># this will produce an error message</span>
+<span class="k">try</span><span class="p">:</span>
+    <span class="n">enthuse</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+<span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">e</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>'int' object has no attribute 'strip'
+</pre></div>
+</div>
+</div>
+</div>
+<p>This may not be a desirable result for a more complex workflow. This motivates the monad-inspired containers below.</p>
+<p>A monad wraps the inputs and outputs of a pure function into a structure that can perform additional computation. There are two basic methods for monads:</p>
+<ul class="simple">
+<li><p><strong>unit</strong> which wraps a value into a monad.</p></li>
+<li><p><strong>bind</strong>, which applies a function that itself returns a container, so that such functions can be chained.</p></li>
+</ul>
+<p>These examples are monad-inspired workflow containers. Their <code class="docutils literal notranslate"><span class="pre">bind</span></code> methods accept functions returning plain values and wrap the results. Binding the container constructor therefore nests containers; this teaching API is not claimed to satisfy the usual monad identity law.</p>
+</section>
+<section id="the-maybe-container">
+<h3>The <strong>Maybe</strong> container<a class="headerlink" href="#the-maybe-container" title="Link to this heading">#</a></h3>
+<p>The following cell implements a simple <strong>Maybe</strong> container for a value that may or may not be present. A successful <code class="docutils literal notranslate"><span class="pre">bind</span></code> wraps the function’s result. If the function raises an exception, <code class="docutils literal notranslate"><span class="pre">bind</span></code> returns a container with <code class="docutils literal notranslate"><span class="pre">value=None</span></code> and <code class="docutils literal notranslate"><span class="pre">contains_value=False</span></code>; later binds pass that failure along without calling their functions. The flag distinguishes a missing value from a successful function that happens to return <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">Maybe</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">value</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">contains_value</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">value</span> <span class="o">=</span> <span class="n">value</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">contains_value</span> <span class="o">=</span> <span class="n">contains_value</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">bind</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">func</span><span class="p">):</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">contains_value</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">Maybe</span><span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="kc">False</span><span class="p">)</span>
+
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">result</span> <span class="o">=</span> <span class="n">func</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">value</span><span class="p">)</span>
+            <span class="k">return</span> <span class="n">Maybe</span><span class="p">(</span><span class="n">result</span><span class="p">)</span>
+
+        <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">Maybe</span><span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="kc">False</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__call__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">value</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>To see how this works, let’s create an instance of <strong>Maybe</strong> and bind the composite function <code class="docutils literal notranslate"><span class="pre">enthuse</span></code>.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">Maybe</span><span class="p">(</span><span class="s2">" get off my lawn"</span><span class="p">)</span><span class="o">.</span><span class="n">bind</span><span class="p">(</span><span class="n">enthuse</span><span class="p">)()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>'GET OFF MY LAWN!'
+</pre></div>
+</div>
+</div>
+</div>
+<p>The important thing to notice is that the pure functions previously defined can be applied and composed with no changes. All of the boilerplate code needed to check for errors has been encapsulated in the <strong>Maybe</strong> container.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">Maybe</span><span class="p">(</span><span class="s2">" get off my lawn"</span><span class="p">)</span><span class="o">.</span><span class="n">bind</span><span class="p">(</span><span class="n">trim</span><span class="p">)</span><span class="o">.</span><span class="n">bind</span><span class="p">(</span><span class="n">upper</span><span class="p">)</span><span class="o">.</span><span class="n">bind</span><span class="p">(</span><span class="n">exclaim</span><span class="p">)()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>'GET OFF MY LAWN!'
+</pre></div>
+</div>
+</div>
+</div>
+<p>Why do this? One benefit of <strong>Maybe</strong> is that we now have a way to avoid or capture error messages produced by a composition of functions.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># this will not generate an error</span>
+<span class="n">Maybe</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">bind</span><span class="p">(</span><span class="n">enthuse</span><span class="p">)()</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="the-failure-container">
+<h3>The Failure container<a class="headerlink" href="#the-failure-container" title="Link to this heading">#</a></h3>
+<p>The <strong>Failure</strong> container is designed to handle exceptions. Without modifying any of the previously defined functions, <strong>Failure</strong> captures the first exception and pushes it to the end of a chain of calculations. All of the boilerplate is in the container, not the functions.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">Failure</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">value</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">status</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">value</span> <span class="o">=</span> <span class="n">value</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">status</span> <span class="o">=</span> <span class="n">status</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">bind</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">f</span><span class="p">):</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">status</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">Failure</span><span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">status</span><span class="p">)</span>
+
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">result</span> <span class="o">=</span> <span class="n">f</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">value</span><span class="p">)</span>
+            <span class="k">return</span> <span class="n">Failure</span><span class="p">(</span><span class="n">result</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+
+        <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">Failure</span><span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="n">e</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__call__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">value</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">Failure</span><span class="p">(</span><span class="s2">" get off my lawn"</span><span class="p">)</span><span class="o">.</span><span class="n">bind</span><span class="p">(</span><span class="n">enthuse</span><span class="p">)()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>'GET OFF MY LAWN!'
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">Failure</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">bind</span><span class="p">(</span><span class="n">enthuse</span><span class="p">)</span><span class="o">.</span><span class="n">status</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>AttributeError("'int' object has no attribute 'strip'")
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="a-gamspy-workflow-container">
+<h2>A GAMSPy workflow container<a class="headerlink" href="#a-gamspy-workflow-container" title="Link to this heading">#</a></h2>
+<p>We can use the same idea to organize a GAMSPy workflow. A container holds a model, a status and an optional reporting function. Each <code class="docutils literal notranslate"><span class="pre">bind</span></code> applies one step to the current model and wraps the result. If a step raises an exception, the container records it and skips subsequent steps, so an unsuccessful solve does not flow into a report that expects solution values.</p>
+<p>The implementation has three parts:</p>
+<ul class="simple">
+<li><p>Model builders create a new GAMSPy <code class="docutils literal notranslate"><span class="pre">Container</span></code> each time they are called. Every workflow therefore works on its own sets, parameters and variables, and two workflows built from the same function never share state. This makes it easy to run several workflows from the same starting point. The steps below do not copy the model: they change the model and container they receive. To branch into several workflows, call the builder once for each workflow instead of binding different steps to the same container.</p></li>
+<li><p>Steps such as supplying data or solving are functions that accept a <code class="docutils literal notranslate"><span class="pre">gp.Model</span></code> and return it. <strong>GamspyMonad</strong> connects these steps and carries the first exception in its <code class="docutils literal notranslate"><span class="pre">status</span></code>. Calling a failed workflow re-raises that exception, so the original failure reaches the caller instead of a later unpacking error.</p></li>
+<li><p>Model builders return a <strong>GamspyMonad</strong> with an optional <em>effect</em>: a function that produces a report or plot from the resulting model. Binding performs the model operations; calling a successful container executes the effect, or returns the model when no effect is supplied. A failed container can be inspected through its status before it is called.</p></li>
+</ul>
+<p>The steps are not pure in the strict sense: GAMSPy loads the solution of a solve into the symbols of the model’s container, and a data step changes the records of its symbols. Because each container belongs to a single workflow, these changes stay local to that workflow. A solver is not mathematically pure either: results can depend on solver settings and numerical tolerances, and a solver may write logs or files. Error capture here covers the bound model-processing steps; an exception raised by the final reporting effect propagates normally.</p>
+<section id="import-gamspy-and-solvers">
+<h3>Import GAMSPy and solvers<a class="headerlink" href="#import-gamspy-and-solvers" title="Link to this heading">#</a></h3>
+<p>The examples use the open-source solvers HiGHS and IPOPT. On Colab we install GAMSPy together with both solvers. For a local run, install GAMSPy and both add-on solvers first. The wrapper below checks the result of the selected solver when a workflow uses it.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+
+<span class="k">if</span> <span class="s2">"google.colab"</span> <span class="ow">in</span> <span class="n">sys</span><span class="o">.</span><span class="n">modules</span><span class="p">:</span>
+    <span class="o">%</span><span class="k">pip</span> install gamspy &gt;/dev/null 2&gt;/dev/null
+    <span class="o">!</span>gamspy<span class="w"> </span>install<span class="w"> </span>solver<span class="w"> </span>highs<span class="w"> </span>ipopt<span class="w"> </span>&gt;/dev/null<span class="w"> </span><span class="m">2</span>&gt;/dev/null
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">gamspy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">gp</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="wrapping-gamspy-solvers-as-functions">
+<h3>Wrapping GAMSPy solvers as functions<a class="headerlink" href="#wrapping-gamspy-solvers-as-functions" title="Link to this heading">#</a></h3>
+<p>The wrapper returns a function that accepts a model, solves it with the requested solver and returns the solved model. With no solver specified, it returns the model unchanged. The solver wrapper also checks the model status before returning a solution; otherwise, the container captures the failure instead of passing an unsuccessful result to the next step.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># given a solver name, returns a function that solves a model with that solver</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">solver</span><span class="p">(</span><span class="n">s</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+    <span class="k">if</span> <span class="n">s</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+
+        <span class="k">def</span><span class="w"> </span><span class="nf">_solver</span><span class="p">(</span><span class="n">model</span><span class="p">):</span>
+            <span class="k">return</span> <span class="n">model</span>
+
+    <span class="k">else</span><span class="p">:</span>
+
+        <span class="k">def</span><span class="w"> </span><span class="nf">_solver</span><span class="p">(</span><span class="n">model</span><span class="p">):</span>
+            <span class="n">model</span><span class="o">.</span><span class="n">solve</span><span class="p">(</span><span class="n">solver</span><span class="o">=</span><span class="n">s</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">model</span><span class="o">.</span><span class="n">status</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="n">gp</span><span class="o">.</span><span class="n">ModelStatus</span><span class="o">.</span><span class="n">OptimalGlobal</span><span class="p">,</span> <span class="n">gp</span><span class="o">.</span><span class="n">ModelStatus</span><span class="o">.</span><span class="n">OptimalLocal</span><span class="p">):</span>
+                <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Solver </span><span class="si">{</span><span class="n">s</span><span class="si">}</span><span class="s2"> returned model status </span><span class="si">{</span><span class="n">model</span><span class="o">.</span><span class="n">status</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">."</span><span class="p">)</span>
+            <span class="k">return</span> <span class="n">model</span>
+
+    <span class="k">return</span> <span class="n">_solver</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="gamspymonad">
+<h3><strong>GamspyMonad</strong><a class="headerlink" href="#gamspymonad" title="Link to this heading">#</a></h3>
+<p>This class binds functions that accept and return a model. It preserves the reporting effect after a successful step and records the exception after a failed step. Once an error is recorded, later steps are skipped. Calling a successful container runs its effect or returns its model; calling a failed one re-raises the captured exception before any reporting effect runs. The <code class="docutils literal notranslate"><span class="pre">&gt;&gt;</span></code> operator is overloaded as a compact alternative to <code class="docutils literal notranslate"><span class="pre">.bind(...)</span></code>.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">GamspyMonad</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""A monad-inspired workflow container for GAMSPy operations and errors.</span>
+
+<span class="sd">    This class is designed to simplify GAMSPy operations by providing a way to</span>
+<span class="sd">    handle errors and chaining operations together. The bind method is used to</span>
+<span class="sd">    chain operations, and the __call__ method is used to call the container.</span>
+<span class="sd">    """</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">value</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">effect</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">status</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Initialize the GamspyMonad instance.</span>
+
+<span class="sd">        :param value: The value to be processed by the container</span>
+<span class="sd">        :type value: Any</span>
+<span class="sd">        :param effect: A function to be applied on the value</span>
+<span class="sd">        :type effect: callable, optional</span>
+<span class="sd">        :param status: The current status of the container, used for error handling</span>
+<span class="sd">        :type status: Any, optional</span>
+<span class="sd">        """</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">value</span> <span class="o">=</span> <span class="n">value</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">status</span> <span class="o">=</span> <span class="n">status</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">effect</span> <span class="o">=</span> <span class="n">effect</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">bind</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">func</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Bind a function to the current container instance.</span>
+
+<span class="sd">        :param func: The function to be bound to the current container</span>
+<span class="sd">        :type func: callable</span>
+<span class="sd">        :return: A new GamspyMonad instance</span>
+<span class="sd">        :rtype: GamspyMonad</span>
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">status</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">GamspyMonad</span><span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">effect</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">status</span><span class="p">)</span>
+
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">result</span> <span class="o">=</span> <span class="n">func</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">value</span><span class="p">)</span>
+            <span class="k">return</span> <span class="n">GamspyMonad</span><span class="p">(</span><span class="n">result</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">effect</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">status</span><span class="p">)</span>
+
+        <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">GamspyMonad</span><span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="k">lambda</span> <span class="n">value</span><span class="p">,</span> <span class="n">error</span><span class="o">=</span><span class="n">e</span><span class="p">:</span> <span class="nb">print</span><span class="p">(</span><span class="n">error</span><span class="p">),</span> <span class="n">status</span><span class="o">=</span><span class="n">e</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__call__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Unwrap a successful workflow or raise its recorded failure.</span>
+
+<span class="sd">        :return: The result of executing the container's effect or its value</span>
+<span class="sd">        :rtype: Any</span>
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">status</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">status</span><span class="p">,</span> <span class="ne">BaseException</span><span class="p">):</span>
+                <span class="k">raise</span> <span class="bp">self</span><span class="o">.</span><span class="n">status</span>
+            <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">status</span><span class="p">)</span>
+
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">effect</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">effect</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">value</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">value</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__rshift__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">func</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Implement the '&gt;&gt;' operator for chaining operations.</span>
+
+<span class="sd">        :param func: The function to be bound to the current container</span>
+<span class="sd">        :type func: callable</span>
+<span class="sd">        :return: A new GamspyMonad instance</span>
+<span class="sd">        :rtype: GamspyMonad</span>
+<span class="sd">        """</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">bind</span><span class="p">(</span><span class="n">func</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="example-production-planning">
+<h2>Example: Production planning<a class="headerlink" href="#example-production-planning" title="Link to this heading">#</a></h2>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">products</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"U"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"price"</span><span class="p">:</span> <span class="mi">270</span><span class="p">,</span> <span class="s2">"demand"</span><span class="p">:</span> <span class="mi">40</span><span class="p">},</span>
+    <span class="s2">"V"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"price"</span><span class="p">:</span> <span class="mi">210</span><span class="p">,</span> <span class="s2">"demand"</span><span class="p">:</span> <span class="kc">None</span><span class="p">},</span>
+<span class="p">}</span>
+
+<span class="n">resources</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"M"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"price"</span><span class="p">:</span> <span class="mi">10</span><span class="p">,</span> <span class="s2">"available"</span><span class="p">:</span> <span class="kc">None</span><span class="p">},</span>
+    <span class="s2">"labor A"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"price"</span><span class="p">:</span> <span class="mi">50</span><span class="p">,</span> <span class="s2">"available"</span><span class="p">:</span> <span class="mi">100</span><span class="p">},</span>
+    <span class="s2">"labor B"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"price"</span><span class="p">:</span> <span class="mi">40</span><span class="p">,</span> <span class="s2">"available"</span><span class="p">:</span> <span class="mi">80</span><span class="p">},</span>
+<span class="p">}</span>
+
+<span class="n">processes</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"U"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"M"</span><span class="p">:</span> <span class="mi">10</span><span class="p">,</span> <span class="s2">"labor A"</span><span class="p">:</span> <span class="mi">2</span><span class="p">,</span> <span class="s2">"labor B"</span><span class="p">:</span> <span class="mi">1</span><span class="p">},</span>
+    <span class="s2">"V"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"M"</span><span class="p">:</span> <span class="mi">9</span><span class="p">,</span> <span class="s2">"labor A"</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="s2">"labor B"</span><span class="p">:</span> <span class="mi">1</span><span class="p">},</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>The model builder follows the <a class="reference internal" href="../01/03-production-planning-advanced.html"><span class="std std-doc">data-driven production model</span></a>. Missing bounds are stored as infinity, which GAMSPy treats as no bound.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">production_model</span><span class="p">(</span><span class="n">products</span><span class="p">,</span> <span class="n">resources</span><span class="p">,</span> <span class="n">processes</span><span class="p">):</span>
+    <span class="n">m</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Container</span><span class="p">()</span>
+
+    <span class="n">PRODUCTS</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Set</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"PRODUCTS"</span><span class="p">,</span> <span class="n">records</span><span class="o">=</span><span class="nb">list</span><span class="p">(</span><span class="n">products</span><span class="p">))</span>
+    <span class="n">RESOURCES</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Set</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"RESOURCES"</span><span class="p">,</span> <span class="n">records</span><span class="o">=</span><span class="nb">list</span><span class="p">(</span><span class="n">resources</span><span class="p">))</span>
+
+    <span class="c1"># create parameters; a missing bound is stored as infinity</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">bound</span><span class="p">(</span><span class="n">value</span><span class="p">):</span>
+        <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="s2">"inf"</span><span class="p">)</span> <span class="k">if</span> <span class="n">value</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">value</span>
+
+    <span class="n">demand</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Parameter</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"demand"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="n">PRODUCTS</span><span class="p">,</span> <span class="n">records</span><span class="o">=</span><span class="p">[(</span><span class="n">p</span><span class="p">,</span> <span class="n">bound</span><span class="p">(</span><span class="n">v</span><span class="p">[</span><span class="s2">"demand"</span><span class="p">]))</span> <span class="k">for</span> <span class="n">p</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">products</span><span class="o">.</span><span class="n">items</span><span class="p">()])</span>
+    <span class="n">available</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Parameter</span><span class="p">(</span>
+        <span class="n">m</span><span class="p">,</span> <span class="s2">"available"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="n">RESOURCES</span><span class="p">,</span> <span class="n">records</span><span class="o">=</span><span class="p">[(</span><span class="n">r</span><span class="p">,</span> <span class="n">bound</span><span class="p">(</span><span class="n">v</span><span class="p">[</span><span class="s2">"available"</span><span class="p">]))</span> <span class="k">for</span> <span class="n">r</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">resources</span><span class="o">.</span><span class="n">items</span><span class="p">()]</span>
+    <span class="p">)</span>
+    <span class="n">cp</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Parameter</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"cp"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="n">PRODUCTS</span><span class="p">,</span> <span class="n">records</span><span class="o">=</span><span class="p">[(</span><span class="n">p</span><span class="p">,</span> <span class="n">v</span><span class="p">[</span><span class="s2">"price"</span><span class="p">])</span> <span class="k">for</span> <span class="n">p</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">products</span><span class="o">.</span><span class="n">items</span><span class="p">()])</span>
+    <span class="n">cr</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Parameter</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"cr"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="n">RESOURCES</span><span class="p">,</span> <span class="n">records</span><span class="o">=</span><span class="p">[(</span><span class="n">r</span><span class="p">,</span> <span class="n">v</span><span class="p">[</span><span class="s2">"price"</span><span class="p">])</span> <span class="k">for</span> <span class="n">r</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">resources</span><span class="o">.</span><span class="n">items</span><span class="p">()])</span>
+    <span class="n">a</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Parameter</span><span class="p">(</span>
+        <span class="n">m</span><span class="p">,</span> <span class="s2">"a"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="p">[</span><span class="n">RESOURCES</span><span class="p">,</span> <span class="n">PRODUCTS</span><span class="p">],</span> <span class="n">records</span><span class="o">=</span><span class="p">[(</span><span class="n">r</span><span class="p">,</span> <span class="n">p</span><span class="p">,</span> <span class="n">processes</span><span class="p">[</span><span class="n">p</span><span class="p">][</span><span class="n">r</span><span class="p">])</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">resources</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">products</span><span class="p">]</span>
+    <span class="p">)</span>
+
+    <span class="c1"># create decision variables</span>
+    <span class="n">x</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Variable</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"x"</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="s2">"positive"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="n">RESOURCES</span><span class="p">)</span>
+    <span class="n">y</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Variable</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"y"</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="s2">"positive"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="n">PRODUCTS</span><span class="p">)</span>
+    <span class="n">x</span><span class="o">.</span><span class="n">up</span><span class="p">[</span><span class="n">RESOURCES</span><span class="p">]</span> <span class="o">=</span> <span class="n">available</span><span class="p">[</span><span class="n">RESOURCES</span><span class="p">]</span>
+    <span class="n">y</span><span class="o">.</span><span class="n">up</span><span class="p">[</span><span class="n">PRODUCTS</span><span class="p">]</span> <span class="o">=</span> <span class="n">demand</span><span class="p">[</span><span class="n">PRODUCTS</span><span class="p">]</span>
+
+    <span class="c1"># create expressions</span>
+    <span class="n">revenue</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Sum</span><span class="p">(</span><span class="n">PRODUCTS</span><span class="p">,</span> <span class="n">cp</span><span class="p">[</span><span class="n">PRODUCTS</span><span class="p">]</span> <span class="o">*</span> <span class="n">y</span><span class="p">[</span><span class="n">PRODUCTS</span><span class="p">])</span>
+    <span class="n">cost</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Sum</span><span class="p">(</span><span class="n">RESOURCES</span><span class="p">,</span> <span class="n">cr</span><span class="p">[</span><span class="n">RESOURCES</span><span class="p">]</span> <span class="o">*</span> <span class="n">x</span><span class="p">[</span><span class="n">RESOURCES</span><span class="p">])</span>
+
+    <span class="c1"># create indexed equation</span>
+    <span class="n">materials_used</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Equation</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"materials_used"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="n">RESOURCES</span><span class="p">)</span>
+    <span class="n">materials_used</span><span class="p">[</span><span class="n">RESOURCES</span><span class="p">]</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Sum</span><span class="p">(</span><span class="n">PRODUCTS</span><span class="p">,</span> <span class="n">a</span><span class="p">[</span><span class="n">RESOURCES</span><span class="p">,</span> <span class="n">PRODUCTS</span><span class="p">]</span> <span class="o">*</span> <span class="n">y</span><span class="p">[</span><span class="n">PRODUCTS</span><span class="p">])</span> <span class="o">&lt;=</span> <span class="n">x</span><span class="p">[</span><span class="n">RESOURCES</span><span class="p">]</span>
+
+    <span class="c1"># create model with objective</span>
+    <span class="n">model</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Model</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"production"</span><span class="p">,</span> <span class="n">equations</span><span class="o">=</span><span class="p">[</span><span class="n">materials_used</span><span class="p">],</span> <span class="n">problem</span><span class="o">=</span><span class="s2">"LP"</span><span class="p">,</span> <span class="n">sense</span><span class="o">=</span><span class="s2">"max"</span><span class="p">,</span> <span class="n">objective</span><span class="o">=</span><span class="n">revenue</span> <span class="o">-</span> <span class="n">cost</span><span class="p">)</span>
+
+    <span class="c1"># create a call back to return solution</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">report</span><span class="p">(</span><span class="n">model</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">model</span><span class="o">.</span><span class="n">objective_value</span><span class="p">,</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="n">x</span><span class="o">.</span><span class="n">toDict</span><span class="p">()),</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="n">y</span><span class="o">.</span><span class="n">toDict</span><span class="p">())</span>
+
+    <span class="c1"># return a GamspyMonad</span>
+    <span class="k">return</span> <span class="n">GamspyMonad</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">effect</span><span class="o">=</span><span class="n">report</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">profit</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span> <span class="o">=</span> <span class="n">production_model</span><span class="p">(</span><span class="n">products</span><span class="p">,</span> <span class="n">resources</span><span class="p">,</span> <span class="n">processes</span><span class="p">)</span><span class="o">.</span><span class="n">bind</span><span class="p">(</span><span class="n">solver</span><span class="p">(</span><span class="s2">"highs"</span><span class="p">))()</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">profit</span><span class="p">)</span>
+<span class="n">display</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+<span class="n">display</span><span class="p">(</span><span class="n">y</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2400.0
+</pre></div>
+</div>
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>M          740.0
+labor A    100.0
+labor B     80.0
+dtype: float64
+</pre></div>
+</div>
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>U    20.0
+V    60.0
+dtype: float64
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="example-batch-reactor">
+<h2>Example: Batch reactor<a class="headerlink" href="#example-batch-reactor" title="Link to this heading">#</a></h2>
+<p>The following example demonstrates a somewhat longer workflow where a set of differential equations is discretized in time to obtain a nonlinear optimization problem that can be solved with IPOPT. The model output includes a plot and a few key model values.</p>
+<section id="problem-statement">
+<h3>Problem statement<a class="headerlink" href="#problem-statement" title="Link to this heading">#</a></h3>
+<p>Consider a sequence of two chemical reactions</p>
+<div class="math notranslate nohighlight">
+\[
+A  \stackrel{k_1}{\longrightarrow} B  \stackrel{k_2}{\longrightarrow} C
+\]</div>
+<p>that take place in a batch reactor under isothermal conditions. The feed initially consists of pure <span class="math notranslate nohighlight">\(A\)</span>. The goal is to maximize the production of <span class="math notranslate nohighlight">\(B\)</span>. Ultimately it is necessary to account for the turnaround time needed between successive batches, but as a first attempt we will settle for finding the maximum achievable concentration of <span class="math notranslate nohighlight">\(B\)</span>, and time required to achieve that concentration.</p>
+</section>
+<section id="mathematical-model">
+<h3>Mathematical model<a class="headerlink" href="#mathematical-model" title="Link to this heading">#</a></h3>
+<p>Let <span class="math notranslate nohighlight">\(a\)</span> and <span class="math notranslate nohighlight">\(b\)</span> refer to the concentrations of <span class="math notranslate nohighlight">\(A\)</span> and <span class="math notranslate nohighlight">\(B\)</span>, respectively. Then the problem is to find <span class="math notranslate nohighlight">\(t_f\)</span> where</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{align*}
+t_f &amp; = \arg \max_t\  b(t) \\
+\\
+\text{s.t.}\quad&amp; \frac{da}{dt} = - k_1 a &amp; a(0) = 1\\
+&amp; \frac{db}{dt} = k_1 a - k_2 b &amp; b(0) = 0 \\
+\end{align*}
+\end{split}\]</div>
+<p>Rescaling time so that <span class="math notranslate nohighlight">\(t' = t/t_f\)</span> yields the more tractable optimization problem</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{align*}
+&amp; \max\  b(1) \\
+\\
+\text{s.t.}\quad&amp; \frac{da}{dt'} = - t_f k_1 a &amp; a(0) = 1\\
+&amp; \frac{db}{dt'} = t_f k_1 a - t_f k_2 b &amp; b(0) = 0 \\
+&amp; t_f \geq 0
+\end{align*}
+\end{split}\]</div>
+<p>where <span class="math notranslate nohighlight">\(t_f\)</span> is now embedded as a decision variable within the model, and the integration is now over a fixed interval <span class="math notranslate nohighlight">\(t' \in [0, 1]\)</span>.</p>
+<p>To obtain a finite-dimensional problem, the interval <span class="math notranslate nohighlight">\([0, 1]\)</span> is divided by points <span class="math notranslate nohighlight">\(0 = t'_0 &lt; t'_1 &lt; \dots &lt; t'_n = 1\)</span>, and the derivatives are related to the concentrations by the trapezoidal rule</p>
+<div class="math notranslate nohighlight">
+\[
+\begin{align*}
+a(t'_k) &amp; = a(t'_{k-1}) + \frac{t'_k - t'_{k-1}}{2}\left(\frac{da}{dt'}(t'_k) + \frac{da}{dt'}(t'_{k-1})\right) &amp; k = 1, \dots, n
+\end{align*}
+\]</div>
+<p>and likewise for <span class="math notranslate nohighlight">\(b\)</span>.</p>
+</section>
+<section id="gamspy-model-builder">
+<h3>GAMSPy model builder<a class="headerlink" href="#gamspy-model-builder" title="Link to this heading">#</a></h3>
+<p>The model builder declares a set <code class="docutils literal notranslate"><span class="pre">t</span></code> for the points of the scaled time interval, the parameter <code class="docutils literal notranslate"><span class="pre">tau</span></code> for their positions <span class="math notranslate nohighlight">\(t'_k\)</span>, variables for the concentrations and their derivatives, and the equations of the model. The equations are written symbolically over <code class="docutils literal notranslate"><span class="pre">t</span></code>; the trapezoidal rule refers to the preceding point with <code class="docutils literal notranslate"><span class="pre">t.lag(1)</span></code> and is restricted to all points but the first with <code class="docutils literal notranslate"><span class="pre">.where[~t.first]</span></code>.</p>
+<p>The set <code class="docutils literal notranslate"><span class="pre">t</span></code> receives no elements in the builder: like a continuous time domain, it only stands for the interval <span class="math notranslate nohighlight">\([0, 1]\)</span>. GAMSPy generates the equations for whatever elements a set holds when the model is solved. The workflow step <code class="docutils literal notranslate"><span class="pre">discretizer(n)</span></code> supplies <span class="math notranslate nohighlight">\(n + 1\)</span> equally spaced points, and thereby turns the model into a solvable nonlinear optimization problem.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">ode_model_builder</span><span class="p">(</span><span class="n">k1</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span> <span class="n">k2</span><span class="o">=</span><span class="mf">0.1</span><span class="p">):</span>
+    <span class="n">m</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Container</span><span class="p">()</span>
+
+    <span class="n">t</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Set</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"t"</span><span class="p">,</span> <span class="n">description</span><span class="o">=</span><span class="s2">"points of the scaled time interval [0, 1]"</span><span class="p">)</span>
+    <span class="n">tau</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Parameter</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"tau"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="n">t</span><span class="p">,</span> <span class="n">description</span><span class="o">=</span><span class="s2">"scaled time of each point"</span><span class="p">)</span>
+
+    <span class="n">a</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Variable</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"a"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="n">t</span><span class="p">)</span>
+    <span class="n">b</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Variable</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"b"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="n">t</span><span class="p">)</span>
+    <span class="n">dadt</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Variable</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"dadt"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="n">t</span><span class="p">)</span>
+    <span class="n">dbdt</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Variable</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"dbdt"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="n">t</span><span class="p">)</span>
+    <span class="n">tf</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Variable</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"tf"</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="s2">"positive"</span><span class="p">)</span>
+
+    <span class="n">odeA</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Equation</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"odeA"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="n">t</span><span class="p">)</span>
+    <span class="n">odeA</span><span class="p">[</span><span class="n">t</span><span class="p">]</span> <span class="o">=</span> <span class="n">dadt</span><span class="p">[</span><span class="n">t</span><span class="p">]</span> <span class="o">==</span> <span class="o">-</span><span class="n">k1</span> <span class="o">*</span> <span class="n">tf</span> <span class="o">*</span> <span class="n">a</span><span class="p">[</span><span class="n">t</span><span class="p">]</span>
+
+    <span class="n">odeB</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Equation</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"odeB"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="n">t</span><span class="p">)</span>
+    <span class="n">odeB</span><span class="p">[</span><span class="n">t</span><span class="p">]</span> <span class="o">=</span> <span class="n">dbdt</span><span class="p">[</span><span class="n">t</span><span class="p">]</span> <span class="o">==</span> <span class="n">k1</span> <span class="o">*</span> <span class="n">tf</span> <span class="o">*</span> <span class="n">a</span><span class="p">[</span><span class="n">t</span><span class="p">]</span> <span class="o">-</span> <span class="n">k2</span> <span class="o">*</span> <span class="n">tf</span> <span class="o">*</span> <span class="n">b</span><span class="p">[</span><span class="n">t</span><span class="p">]</span>
+
+    <span class="c1"># trapezoidal rule between consecutive points</span>
+    <span class="n">trapezoidA</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Equation</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"trapezoidA"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="n">t</span><span class="p">)</span>
+    <span class="n">trapezoidA</span><span class="p">[</span><span class="n">t</span><span class="p">]</span><span class="o">.</span><span class="n">where</span><span class="p">[</span><span class="o">~</span><span class="n">t</span><span class="o">.</span><span class="n">first</span><span class="p">]</span> <span class="o">=</span> <span class="n">a</span><span class="p">[</span><span class="n">t</span><span class="p">]</span> <span class="o">==</span> <span class="n">a</span><span class="p">[</span><span class="n">t</span><span class="o">.</span><span class="n">lag</span><span class="p">(</span><span class="mi">1</span><span class="p">)]</span> <span class="o">+</span> <span class="p">(</span><span class="n">tau</span><span class="p">[</span><span class="n">t</span><span class="p">]</span> <span class="o">-</span> <span class="n">tau</span><span class="p">[</span><span class="n">t</span><span class="o">.</span><span class="n">lag</span><span class="p">(</span><span class="mi">1</span><span class="p">)])</span> <span class="o">*</span> <span class="p">(</span><span class="n">dadt</span><span class="p">[</span><span class="n">t</span><span class="p">]</span> <span class="o">+</span> <span class="n">dadt</span><span class="p">[</span><span class="n">t</span><span class="o">.</span><span class="n">lag</span><span class="p">(</span><span class="mi">1</span><span class="p">)])</span> <span class="o">/</span> <span class="mi">2</span>
+
+    <span class="n">trapezoidB</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Equation</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"trapezoidB"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="n">t</span><span class="p">)</span>
+    <span class="n">trapezoidB</span><span class="p">[</span><span class="n">t</span><span class="p">]</span><span class="o">.</span><span class="n">where</span><span class="p">[</span><span class="o">~</span><span class="n">t</span><span class="o">.</span><span class="n">first</span><span class="p">]</span> <span class="o">=</span> <span class="n">b</span><span class="p">[</span><span class="n">t</span><span class="p">]</span> <span class="o">==</span> <span class="n">b</span><span class="p">[</span><span class="n">t</span><span class="o">.</span><span class="n">lag</span><span class="p">(</span><span class="mi">1</span><span class="p">)]</span> <span class="o">+</span> <span class="p">(</span><span class="n">tau</span><span class="p">[</span><span class="n">t</span><span class="p">]</span> <span class="o">-</span> <span class="n">tau</span><span class="p">[</span><span class="n">t</span><span class="o">.</span><span class="n">lag</span><span class="p">(</span><span class="mi">1</span><span class="p">)])</span> <span class="o">*</span> <span class="p">(</span><span class="n">dbdt</span><span class="p">[</span><span class="n">t</span><span class="p">]</span> <span class="o">+</span> <span class="n">dbdt</span><span class="p">[</span><span class="n">t</span><span class="o">.</span><span class="n">lag</span><span class="p">(</span><span class="mi">1</span><span class="p">)])</span> <span class="o">/</span> <span class="mi">2</span>
+
+    <span class="c1"># initial conditions</span>
+    <span class="n">initialA</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Equation</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"initialA"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="n">t</span><span class="p">)</span>
+    <span class="n">initialA</span><span class="p">[</span><span class="n">t</span><span class="p">]</span><span class="o">.</span><span class="n">where</span><span class="p">[</span><span class="n">t</span><span class="o">.</span><span class="n">first</span><span class="p">]</span> <span class="o">=</span> <span class="n">a</span><span class="p">[</span><span class="n">t</span><span class="p">]</span> <span class="o">==</span> <span class="mi">1</span>
+
+    <span class="n">initialB</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Equation</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"initialB"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="n">t</span><span class="p">)</span>
+    <span class="n">initialB</span><span class="p">[</span><span class="n">t</span><span class="p">]</span><span class="o">.</span><span class="n">where</span><span class="p">[</span><span class="n">t</span><span class="o">.</span><span class="n">first</span><span class="p">]</span> <span class="o">=</span> <span class="n">b</span><span class="p">[</span><span class="n">t</span><span class="p">]</span> <span class="o">==</span> <span class="mi">0</span>
+
+    <span class="n">model</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Model</span><span class="p">(</span>
+        <span class="n">m</span><span class="p">,</span>
+        <span class="s2">"batch_reactor"</span><span class="p">,</span>
+        <span class="n">equations</span><span class="o">=</span><span class="n">m</span><span class="o">.</span><span class="n">getEquations</span><span class="p">(),</span>
+        <span class="n">problem</span><span class="o">=</span><span class="s2">"NLP"</span><span class="p">,</span>
+        <span class="n">sense</span><span class="o">=</span><span class="s2">"max"</span><span class="p">,</span>
+        <span class="n">objective</span><span class="o">=</span><span class="n">gp</span><span class="o">.</span><span class="n">Sum</span><span class="p">(</span><span class="n">t</span><span class="o">.</span><span class="n">where</span><span class="p">[</span><span class="n">t</span><span class="o">.</span><span class="n">last</span><span class="p">],</span> <span class="n">b</span><span class="p">[</span><span class="n">t</span><span class="p">]),</span>
+    <span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">report</span><span class="p">(</span><span class="n">model</span><span class="p">):</span>
+        <span class="n">tau_values</span><span class="p">,</span> <span class="n">a_values</span><span class="p">,</span> <span class="n">b_values</span> <span class="o">=</span> <span class="n">tau</span><span class="o">.</span><span class="n">toDict</span><span class="p">(),</span> <span class="n">a</span><span class="o">.</span><span class="n">toDict</span><span class="p">(),</span> <span class="n">b</span><span class="o">.</span><span class="n">toDict</span><span class="p">()</span>
+        <span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="o">.</span><span class="n">from_dict</span><span class="p">(</span>
+            <span class="p">{</span>
+                <span class="s2">"t"</span><span class="p">:</span> <span class="p">[</span><span class="n">tf</span><span class="o">.</span><span class="n">toValue</span><span class="p">()</span> <span class="o">*</span> <span class="n">tau_values</span><span class="p">[</span><span class="n">k</span><span class="p">]</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">t</span><span class="o">.</span><span class="n">toList</span><span class="p">()],</span>
+                <span class="s2">"A"</span><span class="p">:</span> <span class="p">[</span><span class="n">a_values</span><span class="p">[</span><span class="n">k</span><span class="p">]</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">t</span><span class="o">.</span><span class="n">toList</span><span class="p">()],</span>
+                <span class="s2">"B"</span><span class="p">:</span> <span class="p">[</span><span class="n">b_values</span><span class="p">[</span><span class="n">k</span><span class="p">]</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">t</span><span class="o">.</span><span class="n">toList</span><span class="p">()],</span>
+            <span class="p">}</span>
+        <span class="p">)</span>
+        <span class="n">ax</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span>
+            <span class="n">x</span><span class="o">=</span><span class="s2">"t"</span><span class="p">,</span>
+            <span class="n">y</span><span class="o">=</span><span class="p">[</span><span class="s2">"A"</span><span class="p">,</span> <span class="s2">"B"</span><span class="p">],</span>
+            <span class="n">grid</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+            <span class="n">xlabel</span><span class="o">=</span><span class="s2">"time"</span><span class="p">,</span>
+            <span class="n">ylabel</span><span class="o">=</span><span class="s2">"concentration"</span><span class="p">,</span>
+            <span class="n">title</span><span class="o">=</span><span class="sa">f</span><span class="s2">"k1 = </span><span class="si">{</span><span class="n">k1</span><span class="si">:</span><span class="s2">0.3f</span><span class="si">}</span><span class="s2">, k2 = </span><span class="si">{</span><span class="n">k2</span><span class="si">:</span><span class="s2">0.3f</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">tf</span><span class="o">.</span><span class="n">toValue</span><span class="p">(),</span> <span class="n">df</span><span class="p">[</span><span class="s2">"B"</span><span class="p">]</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span> <span class="s2">"."</span><span class="p">,</span> <span class="n">ms</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span>
+        <span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+        <span class="k">return</span> <span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">tf</span><span class="o">.</span><span class="n">toValue</span><span class="p">()),</span> <span class="nb">float</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s2">"B"</span><span class="p">]</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]))</span>
+
+    <span class="k">return</span> <span class="n">GamspyMonad</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">effect</span><span class="o">=</span><span class="n">report</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>The discretization step supplies the time points as data to the model’s container: the elements of <code class="docutils literal notranslate"><span class="pre">t</span></code> and their positions <code class="docutils literal notranslate"><span class="pre">tau</span></code>.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># given a number of intervals, returns a function that supplies the time points to a model</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">discretizer</span><span class="p">(</span><span class="n">n</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+    <span class="k">if</span> <span class="n">n</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+
+        <span class="k">def</span><span class="w"> </span><span class="nf">_discretizer</span><span class="p">(</span><span class="n">model</span><span class="p">):</span>
+            <span class="k">return</span> <span class="n">model</span>
+
+    <span class="k">else</span><span class="p">:</span>
+
+        <span class="k">def</span><span class="w"> </span><span class="nf">_discretizer</span><span class="p">(</span><span class="n">model</span><span class="p">):</span>
+            <span class="n">m</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">container</span>
+            <span class="n">m</span><span class="p">[</span><span class="s2">"t"</span><span class="p">]</span><span class="o">.</span><span class="n">setRecords</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="n">n</span> <span class="o">+</span> <span class="mi">1</span><span class="p">))</span>
+            <span class="n">m</span><span class="p">[</span><span class="s2">"tau"</span><span class="p">]</span><span class="o">.</span><span class="n">setRecords</span><span class="p">([(</span><span class="nb">str</span><span class="p">(</span><span class="n">k</span><span class="p">),</span> <span class="n">k</span> <span class="o">/</span> <span class="n">n</span><span class="p">)</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)])</span>
+            <span class="k">return</span> <span class="n">model</span>
+
+    <span class="k">return</span> <span class="n">_discretizer</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="executing-a-workflow">
+<h3>Executing a workflow<a class="headerlink" href="#executing-a-workflow" title="Link to this heading">#</a></h3>
+<p>A typical use of <strong>GamspyMonad</strong>. With 100 intervals, the trapezoidal rule reproduces the exact optimum, <span class="math notranslate nohighlight">\(t_f = \ln(k_1/k_2)/(k_1 - k_2)\)</span> and <span class="math notranslate nohighlight">\(b(t_f) = (k_2/k_1)^{k_2/(k_1 - k_2)}\)</span>, to about four digits.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">soln</span> <span class="o">=</span> <span class="n">ode_model_builder</span><span class="p">()</span><span class="o">.</span><span class="n">bind</span><span class="p">(</span><span class="n">discretizer</span><span class="p">(</span><span class="mi">100</span><span class="p">))</span><span class="o">.</span><span class="n">bind</span><span class="p">(</span><span class="n">solver</span><span class="p">(</span><span class="s2">"ipopt"</span><span class="p">))</span>
+<span class="n">tf</span><span class="p">,</span> <span class="n">b</span> <span class="o">=</span> <span class="n">soln</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"   tf = </span><span class="si">{</span><span class="n">tf</span><span class="si">:</span><span class="s2">0.3f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"b(tf) = </span><span class="si">{</span><span class="n">b</span><span class="si">:</span><span class="s2">0.3f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../../_images/fc3c7b3efb94045acc6544fb432c23904ff5bf7f0be235960ae1a392509626ad.png" src="../../_images/fc3c7b3efb94045acc6544fb432c23904ff5bf7f0be235960ae1a392509626ad.png" />
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   tf = 4.024
+b(tf) = 0.669
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="alternative-syntax">
+<h3>Alternative syntax<a class="headerlink" href="#alternative-syntax" title="Link to this heading">#</a></h3>
+<p>Show how the workflow functions can be composed into a single operation.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">discretization</span> <span class="o">=</span> <span class="n">discretizer</span><span class="p">(</span><span class="mi">100</span><span class="p">)</span>
+<span class="n">ipopt</span> <span class="o">=</span> <span class="n">solver</span><span class="p">(</span><span class="s2">"ipopt"</span><span class="p">)</span>
+
+<span class="p">(</span><span class="n">soln</span> <span class="o">:=</span> <span class="n">ode_model_builder</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span> <span class="o">&gt;&gt;</span> <span class="n">discretization</span> <span class="o">&gt;&gt;</span> <span class="n">ipopt</span><span class="p">)()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../../_images/ad3b066d9d9ea1c4112bb1fad1c1e9cb62dd58d974769caa623e6338b74a2a07.png" src="../../_images/ad3b066d9d9ea1c4112bb1fad1c1e9cb62dd58d974769caa623e6338b74a2a07.png" />
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>(0.15766941926925257, 0.8541432145714679)
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="composition">
+<h3>Composition<a class="headerlink" href="#composition" title="Link to this heading">#</a></h3>
+<p>Show how a workflow can be written as a composition of functions.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">ode_solver</span> <span class="o">=</span> <span class="n">compose</span><span class="p">(</span><span class="n">discretization</span><span class="p">,</span> <span class="n">ipopt</span><span class="p">)</span>
+
+<span class="p">(</span><span class="n">soln</span> <span class="o">:=</span> <span class="n">ode_model_builder</span><span class="p">()</span><span class="o">.</span><span class="n">bind</span><span class="p">(</span><span class="n">ode_solver</span><span class="p">))()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../../_images/fc3c7b3efb94045acc6544fb432c23904ff5bf7f0be235960ae1a392509626ad.png" src="../../_images/fc3c7b3efb94045acc6544fb432c23904ff5bf7f0be235960ae1a392509626ad.png" />
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>(4.023669346632844, 0.6687511956815821)
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="useful-references">
+<h2>Useful references<a class="headerlink" href="#useful-references" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>Wikipedia: <a class="reference external" href="https://en.wikipedia.org/w/index.php?title=Monad_(functional_programming)&amp;amp;oldid=1143728441">Monad (functional programming)</a></p></li>
+<li><p><a class="reference external" href="https://www.philliams.com/posts/functional_programming/python_monads/">https://www.philliams.com/posts/functional_programming/python_monads/</a></p></li>
+<li><p><a class="reference external" href="https://www.codeproject.com/Articles/5290753/Simple-Introduction-to-Monads">https://www.codeproject.com/Articles/5290753/Simple-Introduction-to-Monads</a></p></li>
+</ul>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./notebooks/appendix"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="gamspy-style-guide.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">GAMSPy style guide</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="../../genindex.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Index</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#gamspy-and-optimization-workflows">GAMSPy and optimization workflows</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#functional-programming-and-monad-inspired-containers">Functional programming and monad-inspired containers</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pure-functions">Pure functions</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#function-composition">Function composition</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#map-filter-and-functools-reduce"><code class="docutils literal notranslate"><span class="pre">map</span></code>, <code class="docutils literal notranslate"><span class="pre">filter</span></code>, and <code class="docutils literal notranslate"><span class="pre">functools.reduce</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#why-monad-inspired-containers">Why monad-inspired containers?</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#the-maybe-container">The <strong>Maybe</strong> container</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#the-failure-container">The Failure container</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-gamspy-workflow-container">A GAMSPy workflow container</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#import-gamspy-and-solvers">Import GAMSPy and solvers</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#wrapping-gamspy-solvers-as-functions">Wrapping GAMSPy solvers as functions</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gamspymonad"><strong>GamspyMonad</strong></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#example-production-planning">Example: Production planning</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#example-batch-reactor">Example: Batch reactor</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#problem-statement">Problem statement</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mathematical-model">Mathematical model</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gamspy-model-builder">GAMSPy model builder</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#executing-a-workflow">Executing a workflow</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#alternative-syntax">Alternative syntax</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#composition">Composition</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#useful-references">Useful references</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Adapted from the companion notebooks of the MO Book Group
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2022–2026.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

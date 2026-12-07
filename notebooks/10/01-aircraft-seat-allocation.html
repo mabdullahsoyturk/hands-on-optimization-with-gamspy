@@ -1,0 +1,2732 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>10.1 Aircraft seat allocation problem &#8212; Hands-On Mathematical Optimization with GAMSPy</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="../../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=f281be69"></script>
+    <script src="../../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../../_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'notebooks/10/01-aircraft-seat-allocation';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="10.2 Two-stage production planning using column-and-constraint generation" href="02-two-stage-production-planning.html" />
+    <link rel="prev" title="10. Two-stage problems" href="10.00.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../intro.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">Hands-On Mathematical Optimization with GAMSPy</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../../intro.html">
+                    Hands-On Mathematical Optimization with GAMSPy
+                </a>
+            </li>
+        </ul>
+        <ul class="current nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../01/01.00.html">1. Mathematical optimization</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../01/01-production-planning.html">1.1 A first production planning problem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../01/02-production-planning-basic.html">1.2 A basic GAMSPy model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../01/03-production-planning-advanced.html">1.3 A data-driven GAMSPy model</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../02/02.00.html">2. Linear optimization</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../02/01-bim.html">2.1 BIM production planning using linear optimization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../02/02-lad-regression.html">2.2 Least absolute deviation (LAD) regression</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../02/03-mad-portfolio-optimization.html">2.3 Mean absolute deviation (MAD) portfolio optimization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../02/04-bim-maxmin.html">2.4 BIM production for worst case</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../02/05-bim-fractional.html">2.5 BIM production variants</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../02/06-bim-dual.html">2.6 Dual of the BIM production problem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../02/07-bim-demand-forecast.html">2.7 BIM production using demand forecasts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../02/08-L1-regression-wine-quality.html">Extra material: Wine quality prediction with <span class="math notranslate nohighlight">\(L_1\)</span> regression</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../02/09-production-facility-worst-case.html">Extra material: Multi-product facility production</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../03/03.00.html">3. Mixed-integer linear optimization</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../03/01-bim-perturbed.html">3.1 BIM production with perturbed data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../03/02-shift-scheduling.html">3.2 Workforce shift scheduling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../03/03-recharging-electric-vehicle.html">3.3 Recharging strategy for an electric vehicle</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../03/04-simple-production-model-gdp.html">3.4 Production model using disjunctions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../03/05-machine-scheduling.html">3.5 Machine scheduling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../03/06-facility-location.html">3.6 Facility location problem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../03/07-bim-production-revisited.html">3.7 BIM production revisited</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../03/08-cryptarithms.html">Extra material: Cryptarithms puzzle</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../03/09-strip-packing.html">Extra material: Strip packing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../03/10-job-shop-scheduling.html">Extra material: Job shop scheduling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../03/11-maintenance-planning.html">Extra material: Maintenance planning</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../04/04.00.html">4. Network optimization</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../04/01-dinner-seat-allocation.html">4.1 Dinner seating arrangement</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../04/02-mincost-flow.html">4.2 Minimum-cost flow problem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../04/03-gasoline-distribution.html">4.3 Gasoline distribution</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../04/04-exam-room-scheduling.html">4.4 Exam room scheduling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../04/05-cryptocurrency-arbitrage.html">4.5 Cryptocurrency arbitrage search</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../04/06-power-network.html">Extra material: Energy dispatch problem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../04/07-forex-arbitrage.html">Extra material: Forex arbitrage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../04/08-traveling-salesman-problem.html">Extra material: Traveling salesman problem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../04/09-shortest-path-road-networks.html">Extra material: Shortest path problem in real life</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../05/05.00.html">5. Convex optimization</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../05/01-milk-pooling.html">5.1 Milk pooling and blending</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../05/02-ols-regression.html">5.2 Ordinary least squares (OLS) regression</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../05/03-markowitz-portfolio.html">5.3 Markowitz portfolio optimization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../05/04-svm-binary-classification.html">5.4 Support vector machines for binary classification</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../05/05-refinery-production.html">Extra material: Refinery production and shadow pricing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../05/06-cutting-stock.html">Extra material: Cutting stock</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../06/06.00.html">6. Conic optimization</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../06/01-economic-order-quantity.html">6.1 Economic order quantity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../06/02-kelly-criterion.html">6.2 The Kelly criterion</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../06/03-markowitz-portfolio-revisited.html">6.3 Markowitz portfolio optimization revisited</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../06/04-building-insulation.html">6.4 Optimal design of multilayered building insulation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../06/05-svm-conic.html">Extra material: Support vector machines with conic optimization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../06/06-investment-wheel.html">Extra material: Luenberger’s investment wheel</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../06/07-optimal-growth-portfolios.html">Extra material: Optimal growth portfolios with risk aversion</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../07/07.00.html">7. Accounting for uncertainty: Optimization meets reality</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../07/01-fleet-assignment.html">7.1 Fleet assignment problem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../07/02-bim-robustness-analysis.html">7.2 Robustness analysis of BIM production plan via simulations</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../08/08.00.html">8. Robust optimization: Single-stage problems</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../08/01-bim-robust-optimization.html">8.1 Robust BIM microchip production problem</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../09/09.00.html">9. Stochastic optimization: Single-stage problems</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../09/01-markowitz-portfolio-with-chance-constraint.html">9.1 Markowitz portfolio optimization with chance constraints</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../09/02-pop-up-shop.html">9.2 Pop-up shop</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../09/03-seafood-distribution-center.html">9.3 Stock optimization for seafood distribution center</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../09/04-economic-dispatch.html">9.4 Economic dispatch in renewable energy systems using chance constraints</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="10.00.html">10. Two-stage problems</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">10.1 Aircraft seat allocation problem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="02-two-stage-production-planning.html">10.2 Two-stage production planning using column-and-constraint generation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="03-opf-linear-decision-rule.html">10.3 Optimal power flow problem with recourse actions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="04-farmer-problem.html">Extra material: The farmer’s problem and its variants</a></li>
+<li class="toctree-l2"><a class="reference internal" href="05-opf-wind-curtailment.html">Extra material: Two-stage energy dispatch optimization with wind curtailment</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../appendix/appendix.html">Appendix: Working with GAMSPy</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../appendix/installing-gamspy-and-solvers.html">Solvers used in this book</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../appendix/gamspy-style-guide.html">GAMSPy style guide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../appendix/functional-programming-gamspy.html">Functional programming with GAMSPy</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../genindex.html">Index</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../../_sources/notebooks/10/01-aircraft-seat-allocation.ipynb" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>10.1 Aircraft seat allocation problem</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#preamble-install-gamspy-and-a-solver">Preamble: Install GAMSPy and a solver</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#problem-description">Problem description</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#attribution">Attribution</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#problem-data">Problem data</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#analytics">Analytics</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#model-1-deterministic-solution-for-the-average-demand-scenario">Model 1. Deterministic solution for the average demand scenario</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#model-2-two-stage-stochastic-optimization-and-its-extensive-form">Model 2. Two-stage stochastic optimization and its extensive form</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#model-3-adding-chance-constraints">Model 3. Adding chance constraints</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#model-4-solving-the-case-of-continuous-demand-distributions-using-the-saa-method">Model 4. Solving the case of continuous demand distributions using the SAA method</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#scenario-generation-uncorrelated-case">Scenario generation (uncorrelated case)</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#model-5-adding-correlations-between-different-demand-types">Model 5. Adding correlations between different demand types</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#model-6-tackling-chance-constraints-using-saa-in-the-case-of-correlated-demand">Model 6. Tackling chance constraints using SAA in the case of correlated demand</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="aircraft-seat-allocation-problem">
+<span id="index-7"></span><span id="index-6"></span><span id="index-5"></span><span id="index-4"></span><span id="index-3"></span><span id="index-2"></span><span id="index-1"></span><span id="index-0"></span><h1>10.1 Aircraft seat allocation problem<a class="headerlink" href="#aircraft-seat-allocation-problem" title="Link to this heading">#</a></h1>
+<section id="preamble-install-gamspy-and-a-solver">
+<h2>Preamble: Install GAMSPy and a solver<a class="headerlink" href="#preamble-install-gamspy-and-a-solver" title="Link to this heading">#</a></h2>
+<p>The following cell installs GAMSPy and the HiGHS solver if run on Google Colab, and selects HiGHS as the solver for the notebook. If run elsewhere, it assumes GAMSPy and HiGHS have been previously installed. The solver name is stored in a global variable <code class="docutils literal notranslate"><span class="pre">SOLVER</span></code> for later use. See <a class="reference internal" href="../appendix/installing-gamspy-and-solvers.html"><span class="std std-doc">Solvers used in this book</span></a> for installation and licensing.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+
+<span class="k">if</span> <span class="s2">"google.colab"</span> <span class="ow">in</span> <span class="n">sys</span><span class="o">.</span><span class="n">modules</span><span class="p">:</span>
+    <span class="o">%</span><span class="k">pip</span> install gamspy &gt;/dev/null 2&gt;/dev/null
+    <span class="o">!</span>gamspy<span class="w"> </span>install<span class="w"> </span>solver<span class="w"> </span>highs<span class="w"> </span>&gt;/dev/null<span class="w"> </span><span class="m">2</span>&gt;/dev/null
+
+<span class="n">SOLVER</span> <span class="o">=</span> <span class="s2">"highs"</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="problem-description">
+<h2>Problem description<a class="headerlink" href="#problem-description" title="Link to this heading">#</a></h2>
+<p>An airline is deciding how to partition a new plane for the Amsterdam-Buenos Aires route. This plane can seat 200 economy-class passengers. A section can be created for first-class seats, but each of these seats takes the space of 2 economy-class seats. A business-class section can also be created, but each of these takes the space of 1.5 economy-class seats. The profit for a first-class ticket is three times the profit of an economy ticket, while a business-class ticket has a profit of two times an economy ticket’s profit. Once the plane is partitioned into these seating classes, it cannot be changed.</p>
+<p>The airline knows that the plane will not always be full in every section. The airline has initially identified three scenarios to consider with about equal frequency:</p>
+<ol class="arabic simple">
+<li><p>Weekday morning and evening traffic;</p></li>
+<li><p>Weekend traffic; and</p></li>
+<li><p>Weekday midday traffic.</p></li>
+</ol>
+<p>Under Scenario 1 the airline thinks they can sell as many as 20 first-class tickets, 50 business-class tickets, and 200 economy tickets. Under Scenario 2 these figures are 10, 24, and 175, while under Scenario 3, they are 6, 10, and 150, respectively. The following table summarizes the forecast demand for these three scenarios.</p>
+<center>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Scenario</p></th>
+<th class="head text-center"><p>First-class seats</p></th>
+<th class="head text-center"><p>Business-class seats</p></th>
+<th class="head text-center"><p>Economy-class seats</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p>(1) weekday morning and evening</p></td>
+<td class="text-center"><p>20</p></td>
+<td class="text-center"><p>50</p></td>
+<td class="text-center"><p>200</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>(2) weekend</p></td>
+<td class="text-center"><p>10</p></td>
+<td class="text-center"><p>24</p></td>
+<td class="text-center"><p>175</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>(3) weekday midday</p></td>
+<td class="text-center"><p>6</p></td>
+<td class="text-center"><p>10</p></td>
+<td class="text-center"><p>150</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong>Average Scenario</strong></p></td>
+<td class="text-center"><p><strong>12</strong></p></td>
+<td class="text-center"><p><strong>28</strong></p></td>
+<td class="text-center"><p><strong>175</strong></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</center>
+<p>The goal of the airline is to maximize ticket revenue. For marketing purposes, the airline will not sell more tickets than seats in each of the sections (hence no overbooking strategy). We further assume customers seeking a first-class or business-class seat will not downgrade if those seats are unavailable.</p>
+<section id="attribution">
+<h3>Attribution<a class="headerlink" href="#attribution" title="Link to this heading">#</a></h3>
+<p>This problem statement is adapted from an exercise and examples presented in the following book:</p>
+<ul class="simple">
+<li><p><em>Birge, J. R., &amp; Louveaux, F. (2011). Introduction to stochastic programming. Springer Science &amp; Business Media.</em></p></li>
+</ul>
+<p>The adaptations include a change to parameters for consistency among reformulations of the problem, and additional treatments for sample average approximation (SAA) with chance constraints.</p>
+</section>
+</section>
+<section id="problem-data">
+<h2>Problem data<a class="headerlink" href="#problem-data" title="Link to this heading">#</a></h2>
+<p>Pandas DataFrames and Series are used to encode problem data in the following cell, and to encode problem solutions in subsequent cells.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">gamspy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">gp</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">scipy.stats</span><span class="w"> </span><span class="kn">import</span> <span class="n">norm</span>
+
+<span class="c1"># scenario data</span>
+<span class="n">demand</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span>
+    <span class="p">{</span>
+        <span class="s2">"morning and evening"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"F"</span><span class="p">:</span> <span class="mi">20</span><span class="p">,</span> <span class="s2">"B"</span><span class="p">:</span> <span class="mi">50</span><span class="p">,</span> <span class="s2">"E"</span><span class="p">:</span> <span class="mi">200</span><span class="p">},</span>
+        <span class="s2">"weekend"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"F"</span><span class="p">:</span> <span class="mi">10</span><span class="p">,</span> <span class="s2">"B"</span><span class="p">:</span> <span class="mi">24</span><span class="p">,</span> <span class="s2">"E"</span><span class="p">:</span> <span class="mi">175</span><span class="p">},</span>
+        <span class="s2">"midday"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"F"</span><span class="p">:</span> <span class="mi">6</span><span class="p">,</span> <span class="s2">"B"</span><span class="p">:</span> <span class="mi">10</span><span class="p">,</span> <span class="s2">"E"</span><span class="p">:</span> <span class="mi">150</span><span class="p">},</span>
+    <span class="p">}</span>
+<span class="p">)</span><span class="o">.</span><span class="n">T</span>
+
+<span class="c1"># global revenue and seat factor data</span>
+<span class="n">capacity</span> <span class="o">=</span> <span class="mi">200</span>
+<span class="n">revenue_factor</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">({</span><span class="s2">"F"</span><span class="p">:</span> <span class="mf">3.0</span><span class="p">,</span> <span class="s2">"B"</span><span class="p">:</span> <span class="mf">2.0</span><span class="p">,</span> <span class="s2">"E"</span><span class="p">:</span> <span class="mf">1.0</span><span class="p">})</span>
+<span class="n">seat_factor</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">({</span><span class="s2">"F"</span><span class="p">:</span> <span class="mf">2.0</span><span class="p">,</span> <span class="s2">"B"</span><span class="p">:</span> <span class="mf">1.5</span><span class="p">,</span> <span class="s2">"E"</span><span class="p">:</span> <span class="mf">1.0</span><span class="p">})</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="analytics">
+<h2>Analytics<a class="headerlink" href="#analytics" title="Link to this heading">#</a></h2>
+<p>Prior to optimization, a useful first step is to prepare an analytics function to display performance for any given allocation of seats. The first-stage decision variables are the number of seats allocated for each class <span class="math notranslate nohighlight">\(c\in C\)</span>. We would like to provide an analysis showing the operational consequences for any proposed allocation of seats. For this purpose, we create a function <code class="docutils literal notranslate"><span class="pre">seat_report()</span></code> that shows the tickets that can be sold in each scenario, the resulting revenue, and the unsatisfied demand (‘spillage’).</p>
+<p>To establish a basis for analyzing possible solutions to the airline’s problem, this function first is demonstrated for the case where the airplane is configured as entirely economy-class.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># function to report analytics for any given seat allocations</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">seat_report</span><span class="p">(</span><span class="n">seats</span><span class="p">,</span> <span class="n">demand</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">""</span><span class="p">):</span>
+    <span class="n">classes</span> <span class="o">=</span> <span class="n">seats</span><span class="o">.</span><span class="n">index</span>
+
+    <span class="c1"># report seat allocation</span>
+    <span class="n">equivalent_seats</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span>
+        <span class="p">{</span>
+            <span class="s2">"seat allocation"</span><span class="p">:</span> <span class="p">{</span><span class="n">c</span><span class="p">:</span> <span class="n">seats</span><span class="p">[</span><span class="n">c</span><span class="p">]</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">classes</span><span class="p">},</span>
+            <span class="s2">"economy equivalent seat allocation"</span><span class="p">:</span> <span class="p">{</span><span class="n">c</span><span class="p">:</span> <span class="n">seats</span><span class="p">[</span><span class="n">c</span><span class="p">]</span> <span class="o">*</span> <span class="n">seat_factor</span><span class="p">[</span><span class="n">c</span><span class="p">]</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">classes</span><span class="p">},</span>
+        <span class="p">}</span>
+    <span class="p">)</span><span class="o">.</span><span class="n">T</span>
+    <span class="n">equivalent_seats</span><span class="p">[</span><span class="s2">"TOTAL"</span><span class="p">]</span> <span class="o">=</span> <span class="n">equivalent_seats</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Seat Allocation"</span><span class="p">)</span>
+    <span class="n">display</span><span class="p">(</span><span class="n">equivalent_seats</span><span class="p">)</span>
+
+    <span class="c1"># tickets sold is the minimum of available seats and demand</span>
+    <span class="n">tickets</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">()</span>
+    <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">classes</span><span class="p">:</span>
+        <span class="n">tickets</span><span class="p">[</span><span class="n">c</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">minimum</span><span class="p">(</span><span class="n">seats</span><span class="p">[</span><span class="n">c</span><span class="p">],</span> <span class="n">demand</span><span class="p">[</span><span class="n">c</span><span class="p">])</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Tickets Sold"</span><span class="p">)</span>
+    <span class="n">display</span><span class="p">(</span><span class="n">tickets</span><span class="p">)</span>
+
+    <span class="c1"># seats unsold</span>
+    <span class="n">unsold</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">()</span>
+    <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">classes</span><span class="p">:</span>
+        <span class="n">unsold</span><span class="p">[</span><span class="n">c</span><span class="p">]</span> <span class="o">=</span> <span class="n">seats</span><span class="p">[</span><span class="n">c</span><span class="p">]</span> <span class="o">-</span> <span class="n">tickets</span><span class="p">[</span><span class="n">c</span><span class="p">]</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Seats not Sold"</span><span class="p">)</span>
+    <span class="n">display</span><span class="p">(</span><span class="n">unsold</span><span class="p">)</span>
+
+    <span class="c1"># spillage (unmet demand)</span>
+    <span class="n">spillage</span> <span class="o">=</span> <span class="n">demand</span> <span class="o">-</span> <span class="n">tickets</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Spillage (Unfulfilled Demand)"</span><span class="p">)</span>
+    <span class="n">display</span><span class="p">(</span><span class="n">spillage</span><span class="p">)</span>
+
+    <span class="c1"># compute revenue</span>
+    <span class="n">revenue</span> <span class="o">=</span> <span class="n">tickets</span><span class="o">.</span><span class="n">dot</span><span class="p">(</span><span class="n">revenue_factor</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Expected Revenue (in units of economy ticket price): </span><span class="si">{</span><span class="n">revenue</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+    <span class="c1"># charts</span>
+    <span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mi">6</span><span class="p">))</span>
+    <span class="n">revenue</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">kind</span><span class="o">=</span><span class="s2">"barh"</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="s2">"Revenue by Scenario"</span><span class="p">)</span>
+    <span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">([</span><span class="n">revenue</span><span class="o">.</span><span class="n">mean</span><span class="p">()]</span> <span class="o">*</span> <span class="mi">2</span><span class="p">,</span> <span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">get_ylim</span><span class="p">(),</span> <span class="s2">"--"</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">1.4</span><span class="p">)</span>
+    <span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">"Revenue"</span><span class="p">)</span>
+
+    <span class="n">tickets</span><span class="p">[</span><span class="n">classes</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">kind</span><span class="o">=</span><span class="s2">"barh"</span><span class="p">,</span> <span class="n">rot</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">stacked</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="s2">"Demand Scenarios"</span><span class="p">)</span>
+    <span class="n">demand</span><span class="p">[</span><span class="n">classes</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span>
+        <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span>
+        <span class="n">kind</span><span class="o">=</span><span class="s2">"barh"</span><span class="p">,</span>
+        <span class="n">rot</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
+        <span class="n">stacked</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+        <span class="n">title</span><span class="o">=</span><span class="s2">"Demand Scenarios"</span><span class="p">,</span>
+        <span class="n">alpha</span><span class="o">=</span><span class="mf">0.2</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">classes</span><span class="p">:</span>
+        <span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">([</span><span class="n">seats</span><span class="p">[</span><span class="n">c</span><span class="p">]]</span> <span class="o">*</span> <span class="mi">2</span><span class="p">,</span> <span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">get_ylim</span><span class="p">(),</span> <span class="s2">"--"</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">1.4</span><span class="p">)</span>
+    <span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">"Seats"</span><span class="p">)</span>
+    <span class="n">fig</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+    <span class="k">return</span> <span class="kc">None</span>
+
+
+<span class="c1"># trivial solution (all seats in economy) and report</span>
+<span class="n">seats_all_economy</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">({</span><span class="s2">"F"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">"B"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">"E"</span><span class="p">:</span> <span class="mi">200</span><span class="p">})</span>
+<span class="n">seat_report</span><span class="p">(</span><span class="n">seats_all_economy</span><span class="p">,</span> <span class="n">demand</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Seat Allocation
+</pre></div>
+</div>
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>F</th>
+      <th>B</th>
+      <th>E</th>
+      <th>TOTAL</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>seat allocation</th>
+      <td>0.0</td>
+      <td>0.0</td>
+      <td>200.0</td>
+      <td>200.0</td>
+    </tr>
+    <tr>
+      <th>economy equivalent seat allocation</th>
+      <td>0.0</td>
+      <td>0.0</td>
+      <td>200.0</td>
+      <td>200.0</td>
+    </tr>
+  </tbody>
+</table>
+</div></div><div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Tickets Sold
+</pre></div>
+</div>
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>F</th>
+      <th>B</th>
+      <th>E</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>morning and evening</th>
+      <td>0</td>
+      <td>0</td>
+      <td>200</td>
+    </tr>
+    <tr>
+      <th>weekend</th>
+      <td>0</td>
+      <td>0</td>
+      <td>175</td>
+    </tr>
+    <tr>
+      <th>midday</th>
+      <td>0</td>
+      <td>0</td>
+      <td>150</td>
+    </tr>
+  </tbody>
+</table>
+</div></div><div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Seats not Sold
+</pre></div>
+</div>
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>F</th>
+      <th>B</th>
+      <th>E</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>morning and evening</th>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>weekend</th>
+      <td>0</td>
+      <td>0</td>
+      <td>25</td>
+    </tr>
+    <tr>
+      <th>midday</th>
+      <td>0</td>
+      <td>0</td>
+      <td>50</td>
+    </tr>
+  </tbody>
+</table>
+</div></div><div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Spillage (Unfulfilled Demand)
+</pre></div>
+</div>
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>F</th>
+      <th>B</th>
+      <th>E</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>morning and evening</th>
+      <td>20</td>
+      <td>50</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>weekend</th>
+      <td>10</td>
+      <td>24</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>midday</th>
+      <td>6</td>
+      <td>10</td>
+      <td>0</td>
+    </tr>
+  </tbody>
+</table>
+</div></div><div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Expected Revenue (in units of economy ticket price): 175.00
+</pre></div>
+</div>
+<img alt="../../_images/e3ab65af80ce7b420438afd761e6e88d8c13193213836182d508f8ab1f780756.png" src="../../_images/e3ab65af80ce7b420438afd761e6e88d8c13193213836182d508f8ab1f780756.png" />
+</div>
+</div>
+</section>
+<section id="model-1-deterministic-solution-for-the-average-demand-scenario">
+<h2>Model 1. Deterministic solution for the average demand scenario<a class="headerlink" href="#model-1-deterministic-solution-for-the-average-demand-scenario" title="Link to this heading">#</a></h2>
+<p>A common starting point in stochastic optimization is to solve the deterministic problem where future demands are fixed at their mean values and compute the corresponding optimal solution. Evaluating the resulting allocation under the original demand scenarios gives the <em>expectation of the expected value problem (EEV)</em>, also called the <em>expected value of the mean (EVM)</em> solution.</p>
+<p>Let us introduce the set <span class="math notranslate nohighlight">\(C\)</span> of the three possible classes, i.e., <span class="math notranslate nohighlight">\(C=\{F,B,E\}\)</span>. The objective function is to maximize ticket revenue.</p>
+<div class="math notranslate nohighlight">
+\[
+\max_{s_c, t_c} \quad \sum_{c\in C} r_c t_c
+\]</div>
+<p>where <span class="math notranslate nohighlight">\(r_c\)</span> is the revenue from selling a ticket for a seat in class <span class="math notranslate nohighlight">\(c\in C\)</span>.</p>
+<p>Let <span class="math notranslate nohighlight">\(s_c\)</span> denote the number of seats of class <span class="math notranslate nohighlight">\(c \in C\)</span> installed in the new plane. Let <span class="math notranslate nohighlight">\(f_c\)</span> be the scale factor denoting the number of economy seats displaced by one seat in class <span class="math notranslate nohighlight">\(c \in C\)</span>. Then, since there is a total of 200 economy-class seats that could fit on the plane, the capacity constraint reads as</p>
+<div class="math notranslate nohighlight">
+\[
+    \sum_{c\in C} f_c s_c \leq 200,
+\]</div>
+<p>Let <span class="math notranslate nohighlight">\(\mu_c\)</span> be the mean demand for seats of class <span class="math notranslate nohighlight">\(c\in C\)</span>, and let <span class="math notranslate nohighlight">\(t_c\)</span> be the number of tickets of class <span class="math notranslate nohighlight">\(c\in C\)</span> that are sold. To ensure we do not sell more tickets than available seats nor more than demand, we need to add two more constraints:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{align*}
+    t_c &amp; \leq s_c \qquad \forall \, c\in C \\
+    t_c &amp; \leq \mu_c \qquad \forall \, c\in C
+\end{align*}
+\end{split}\]</div>
+<p>Lastly, both ticket and seat variables need to be nonnegative integers, so we add the constraints <span class="math notranslate nohighlight">\(\boldsymbol{t}, \boldsymbol{s} \in \mathbb{Z}_+\)</span>.</p>
+<p>The following cell presents a GAMSPy model implementing this model. The function creates its own container, with the set of classes and the parameters <span class="math notranslate nohighlight">\(r_c\)</span>, <span class="math notranslate nohighlight">\(f_c\)</span> and <span class="math notranslate nohighlight">\(\mu_c\)</span> indexed by that set, and returns the <code class="docutils literal notranslate"><span class="pre">gp.Model</span></code>. The variables can then be retrieved by name from the model’s container, as done by the helper function <code class="docutils literal notranslate"><span class="pre">get_seats()</span></code>.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">aircraft_deterministic</span><span class="p">(</span><span class="n">demand</span><span class="p">):</span>
+    <span class="n">m</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Container</span><span class="p">()</span>
+
+    <span class="n">c</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Set</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"c"</span><span class="p">,</span> <span class="n">records</span><span class="o">=</span><span class="n">demand</span><span class="o">.</span><span class="n">columns</span><span class="p">,</span> <span class="n">description</span><span class="o">=</span><span class="s2">"seat classes"</span><span class="p">)</span>
+    <span class="n">r</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Parameter</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"r"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="n">c</span><span class="p">,</span> <span class="n">records</span><span class="o">=</span><span class="n">revenue_factor</span><span class="p">,</span> <span class="n">description</span><span class="o">=</span><span class="s2">"revenue factor"</span><span class="p">)</span>
+    <span class="n">f</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Parameter</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"f"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="n">c</span><span class="p">,</span> <span class="n">records</span><span class="o">=</span><span class="n">seat_factor</span><span class="p">,</span> <span class="n">description</span><span class="o">=</span><span class="s2">"seat factor"</span><span class="p">)</span>
+    <span class="n">mu</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Parameter</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"mu"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="n">c</span><span class="p">,</span> <span class="n">records</span><span class="o">=</span><span class="n">demand</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="n">description</span><span class="o">=</span><span class="s2">"mean demand"</span><span class="p">)</span>
+
+    <span class="c1"># first stage variables and constraints</span>
+    <span class="n">seats</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Variable</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"seats"</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="s2">"integer"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="n">c</span><span class="p">)</span>
+    <span class="n">plane_seats</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Equation</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"plane_seats"</span><span class="p">,</span> <span class="n">definition</span><span class="o">=</span><span class="n">gp</span><span class="o">.</span><span class="n">Sum</span><span class="p">(</span><span class="n">c</span><span class="p">,</span> <span class="n">f</span><span class="p">[</span><span class="n">c</span><span class="p">]</span> <span class="o">*</span> <span class="n">seats</span><span class="p">[</span><span class="n">c</span><span class="p">])</span> <span class="o">&lt;=</span> <span class="n">capacity</span><span class="p">)</span>
+
+    <span class="c1"># second stage variable and constraints</span>
+    <span class="n">tickets</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Variable</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"tickets"</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="s2">"integer"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="n">c</span><span class="p">)</span>
+
+    <span class="n">demand_limits</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Equation</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"demand_limits"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="n">c</span><span class="p">)</span>
+    <span class="n">demand_limits</span><span class="p">[</span><span class="n">c</span><span class="p">]</span> <span class="o">=</span> <span class="n">tickets</span><span class="p">[</span><span class="n">c</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="n">mu</span><span class="p">[</span><span class="n">c</span><span class="p">]</span>
+
+    <span class="n">seat_limits</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Equation</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"seat_limits"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="n">c</span><span class="p">)</span>
+    <span class="n">seat_limits</span><span class="p">[</span><span class="n">c</span><span class="p">]</span> <span class="o">=</span> <span class="n">tickets</span><span class="p">[</span><span class="n">c</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="n">seats</span><span class="p">[</span><span class="n">c</span><span class="p">]</span>
+
+    <span class="k">return</span> <span class="n">gp</span><span class="o">.</span><span class="n">Model</span><span class="p">(</span>
+        <span class="n">m</span><span class="p">,</span>
+        <span class="s2">"aircraft_deterministic"</span><span class="p">,</span>
+        <span class="n">equations</span><span class="o">=</span><span class="p">[</span><span class="n">plane_seats</span><span class="p">,</span> <span class="n">demand_limits</span><span class="p">,</span> <span class="n">seat_limits</span><span class="p">],</span>
+        <span class="n">problem</span><span class="o">=</span><span class="s2">"MIP"</span><span class="p">,</span>
+        <span class="n">sense</span><span class="o">=</span><span class="s2">"max"</span><span class="p">,</span>
+        <span class="n">objective</span><span class="o">=</span><span class="n">gp</span><span class="o">.</span><span class="n">Sum</span><span class="p">(</span><span class="n">c</span><span class="p">,</span> <span class="n">r</span><span class="p">[</span><span class="n">c</span><span class="p">]</span> <span class="o">*</span> <span class="n">tickets</span><span class="p">[</span><span class="n">c</span><span class="p">]),</span>
+    <span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">get_seats</span><span class="p">(</span><span class="n">model</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Return the optimal seat allocation of a solved model as a pandas Series."""</span>
+    <span class="k">return</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">container</span><span class="p">[</span><span class="s2">"seats"</span><span class="p">]</span><span class="o">.</span><span class="n">toDict</span><span class="p">())</span>
+
+
+<span class="c1"># Solve the mean-value model; seat_report evaluates its allocation on the scenarios (EEV)</span>
+<span class="n">model_eev</span> <span class="o">=</span> <span class="n">aircraft_deterministic</span><span class="p">(</span><span class="n">demand</span><span class="p">)</span>
+<span class="n">model_eev</span><span class="o">.</span><span class="n">solve</span><span class="p">(</span><span class="n">solver</span><span class="o">=</span><span class="n">SOLVER</span><span class="p">)</span>
+<span class="k">assert</span> <span class="n">model_eev</span><span class="o">.</span><span class="n">status</span> <span class="o">==</span> <span class="n">gp</span><span class="o">.</span><span class="n">ModelStatus</span><span class="o">.</span><span class="n">OptimalGlobal</span>
+<span class="n">seats_eev</span> <span class="o">=</span> <span class="n">get_seats</span><span class="p">(</span><span class="n">model_eev</span><span class="p">)</span>
+<span class="n">seat_report</span><span class="p">(</span><span class="n">seats_eev</span><span class="p">,</span> <span class="n">demand</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Seat Allocation
+</pre></div>
+</div>
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>F</th>
+      <th>B</th>
+      <th>E</th>
+      <th>TOTAL</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>seat allocation</th>
+      <td>12.0</td>
+      <td>28.0</td>
+      <td>134.0</td>
+      <td>174.0</td>
+    </tr>
+    <tr>
+      <th>economy equivalent seat allocation</th>
+      <td>24.0</td>
+      <td>42.0</td>
+      <td>134.0</td>
+      <td>200.0</td>
+    </tr>
+  </tbody>
+</table>
+</div></div><div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Tickets Sold
+</pre></div>
+</div>
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>F</th>
+      <th>B</th>
+      <th>E</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>morning and evening</th>
+      <td>12.0</td>
+      <td>28.0</td>
+      <td>134.0</td>
+    </tr>
+    <tr>
+      <th>weekend</th>
+      <td>10.0</td>
+      <td>24.0</td>
+      <td>134.0</td>
+    </tr>
+    <tr>
+      <th>midday</th>
+      <td>6.0</td>
+      <td>10.0</td>
+      <td>134.0</td>
+    </tr>
+  </tbody>
+</table>
+</div></div><div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Seats not Sold
+</pre></div>
+</div>
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>F</th>
+      <th>B</th>
+      <th>E</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>morning and evening</th>
+      <td>0.0</td>
+      <td>0.0</td>
+      <td>0.0</td>
+    </tr>
+    <tr>
+      <th>weekend</th>
+      <td>2.0</td>
+      <td>4.0</td>
+      <td>0.0</td>
+    </tr>
+    <tr>
+      <th>midday</th>
+      <td>6.0</td>
+      <td>18.0</td>
+      <td>0.0</td>
+    </tr>
+  </tbody>
+</table>
+</div></div><div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Spillage (Unfulfilled Demand)
+</pre></div>
+</div>
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>F</th>
+      <th>B</th>
+      <th>E</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>morning and evening</th>
+      <td>8.0</td>
+      <td>22.0</td>
+      <td>66.0</td>
+    </tr>
+    <tr>
+      <th>weekend</th>
+      <td>0.0</td>
+      <td>0.0</td>
+      <td>41.0</td>
+    </tr>
+    <tr>
+      <th>midday</th>
+      <td>0.0</td>
+      <td>0.0</td>
+      <td>16.0</td>
+    </tr>
+  </tbody>
+</table>
+</div></div><div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Expected Revenue (in units of economy ticket price): 203.33
+</pre></div>
+</div>
+<img alt="../../_images/ca35c66cda74e7131a802b21728d2005cafaec8a15197194eacd07a0d3bc0bba.png" src="../../_images/ca35c66cda74e7131a802b21728d2005cafaec8a15197194eacd07a0d3bc0bba.png" />
+</div>
+</div>
+</section>
+<section id="model-2-two-stage-stochastic-optimization-and-its-extensive-form">
+<h2>Model 2. Two-stage stochastic optimization and its extensive form<a class="headerlink" href="#model-2-two-stage-stochastic-optimization-and-its-extensive-form" title="Link to this heading">#</a></h2>
+<p>If we assume demand is not certain, we can formulate a two-stage stochastic optimization problem. The first-stage or here-and-now variables are the <span class="math notranslate nohighlight">\(s_c\)</span>’s, those related to the seat allocations. Due to their dependence on the realized demand <span class="math notranslate nohighlight">\(\boldsymbol{z}\)</span>, the variables <span class="math notranslate nohighlight">\(t_c\)</span>’s describing the number of tickets sold are second-stage or recourse decision variables. The full problem formulation is as follows: the first stage problem is</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{align*}
+    \max \quad &amp; \mathbb E_{z} Q(\boldsymbol{s},\boldsymbol{z}) \\
+    \text{s.t.} \quad &amp; \sum_{c\in C} f_c s_c \leq 200,\\
+    &amp; \boldsymbol{s} \in \mathbb{Z}_+,
+\end{align*}
+\end{split}\]</div>
+<p>where <span class="math notranslate nohighlight">\(Q(\boldsymbol{s},\boldsymbol{z})\)</span> is the value of the second-stage problem, defined as</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{align*}
+    Q(\boldsymbol{s},\boldsymbol{z}) := \max \quad &amp; \sum_{c\in C} r_c t_{c}\\
+    \text{s.t.} \quad
+    &amp; t_c \leq s_c &amp; \forall \, c\in C \\
+    &amp; t_c \leq z_c &amp; \forall \, c\in C \\
+    &amp; \boldsymbol{t} \in \mathbb{Z}_+.
+\end{align*}
+\end{split}\]</div>
+<p>In view of the assumption that there is only a finite number <span class="math notranslate nohighlight">\(N=|S|\)</span> of scenarios for ticket demand, we can write the extensive form of the two-stage stochastic optimization problem above and solve it exactly. To do so, we modify the second-stage variables <span class="math notranslate nohighlight">\(t_{c,s}\)</span> so that they are indexed by both class <span class="math notranslate nohighlight">\(c\)</span> and scenario <span class="math notranslate nohighlight">\(s\)</span>. The expectation can thus be replaced with the average revenue over the <span class="math notranslate nohighlight">\(N\)</span> scenarios, that is</p>
+<div class="math notranslate nohighlight">
+\[
+\max \quad \sum_{s \in S} \frac{1}{N} \sum_{c\in C}  r_c t_{c, s},
+\]</div>
+<p>where the fraction <span class="math notranslate nohighlight">\(\frac{1}{N}\)</span> appears since we assume that all <span class="math notranslate nohighlight">\(N\)</span> scenarios are equally likely. The first stage constraint remains unchanged, while the second stage constraints are duplicated for each scenario <span class="math notranslate nohighlight">\(s \in S\)</span>, namely</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{align*}
+t_{c,s} &amp; \leq s_c &amp; \forall \, (c,s)\in C\times S \\
+t_{c,s} &amp; \leq z_{c, s} &amp; \forall \, (c, s) \in C \times S
+\end{align*}
+\end{split}\]</div>
+<p>The following cell presents a GAMSPy model implementing this model and solving it for the <span class="math notranslate nohighlight">\(N=3\)</span> equiprobable scenarios introduced above. The scenarios form a GAMSPy set, so the second-stage variables and equations are simply indexed by class and scenario, and <span class="math notranslate nohighlight">\(\frac{1}{N}\)</span> is written with <code class="docutils literal notranslate"><span class="pre">gp.Card()</span></code>, the number of elements of the scenario set.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">expected_revenue</span><span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="n">tickets</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Average ticket revenue over the scenarios, the second index of tickets."""</span>
+    <span class="n">c</span><span class="p">,</span> <span class="n">s</span> <span class="o">=</span> <span class="n">tickets</span><span class="o">.</span><span class="n">domain</span>
+    <span class="k">return</span> <span class="n">gp</span><span class="o">.</span><span class="n">Sum</span><span class="p">([</span><span class="n">c</span><span class="p">,</span> <span class="n">s</span><span class="p">],</span> <span class="n">r</span><span class="p">[</span><span class="n">c</span><span class="p">]</span> <span class="o">*</span> <span class="n">tickets</span><span class="p">[</span><span class="n">c</span><span class="p">,</span> <span class="n">s</span><span class="p">])</span> <span class="o">/</span> <span class="n">gp</span><span class="o">.</span><span class="n">Card</span><span class="p">(</span><span class="n">s</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">aircraft_stochastic</span><span class="p">(</span><span class="n">demand</span><span class="p">):</span>
+    <span class="n">m</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Container</span><span class="p">()</span>
+
+    <span class="n">c</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Set</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"c"</span><span class="p">,</span> <span class="n">records</span><span class="o">=</span><span class="n">demand</span><span class="o">.</span><span class="n">columns</span><span class="p">,</span> <span class="n">description</span><span class="o">=</span><span class="s2">"seat classes"</span><span class="p">)</span>
+    <span class="n">s</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Set</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"s"</span><span class="p">,</span> <span class="n">records</span><span class="o">=</span><span class="n">demand</span><span class="o">.</span><span class="n">index</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">str</span><span class="p">),</span> <span class="n">description</span><span class="o">=</span><span class="s2">"scenarios"</span><span class="p">)</span>
+    <span class="n">r</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Parameter</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"r"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="n">c</span><span class="p">,</span> <span class="n">records</span><span class="o">=</span><span class="n">revenue_factor</span><span class="p">,</span> <span class="n">description</span><span class="o">=</span><span class="s2">"revenue factor"</span><span class="p">)</span>
+    <span class="n">f</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Parameter</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"f"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="n">c</span><span class="p">,</span> <span class="n">records</span><span class="o">=</span><span class="n">seat_factor</span><span class="p">,</span> <span class="n">description</span><span class="o">=</span><span class="s2">"seat factor"</span><span class="p">)</span>
+    <span class="n">z</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Parameter</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"z"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="p">[</span><span class="n">c</span><span class="p">,</span> <span class="n">s</span><span class="p">],</span> <span class="n">records</span><span class="o">=</span><span class="n">demand</span><span class="o">.</span><span class="n">T</span><span class="o">.</span><span class="n">stack</span><span class="p">()</span><span class="o">.</span><span class="n">reset_index</span><span class="p">(),</span> <span class="n">description</span><span class="o">=</span><span class="s2">"demand"</span><span class="p">)</span>
+
+    <span class="c1"># first stage variables and constraints</span>
+    <span class="n">seats</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Variable</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"seats"</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="s2">"integer"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="n">c</span><span class="p">)</span>
+    <span class="n">plane_seats</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Equation</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"plane_seats"</span><span class="p">,</span> <span class="n">definition</span><span class="o">=</span><span class="n">gp</span><span class="o">.</span><span class="n">Sum</span><span class="p">(</span><span class="n">c</span><span class="p">,</span> <span class="n">f</span><span class="p">[</span><span class="n">c</span><span class="p">]</span> <span class="o">*</span> <span class="n">seats</span><span class="p">[</span><span class="n">c</span><span class="p">])</span> <span class="o">&lt;=</span> <span class="n">capacity</span><span class="p">)</span>
+
+    <span class="c1"># second stage variable and constraints</span>
+    <span class="n">tickets</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Variable</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"tickets"</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="s2">"integer"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="p">[</span><span class="n">c</span><span class="p">,</span> <span class="n">s</span><span class="p">])</span>
+
+    <span class="n">demand_limits</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Equation</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"demand_limits"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="p">[</span><span class="n">c</span><span class="p">,</span> <span class="n">s</span><span class="p">])</span>
+    <span class="n">demand_limits</span><span class="p">[</span><span class="n">c</span><span class="p">,</span> <span class="n">s</span><span class="p">]</span> <span class="o">=</span> <span class="n">tickets</span><span class="p">[</span><span class="n">c</span><span class="p">,</span> <span class="n">s</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="n">z</span><span class="p">[</span><span class="n">c</span><span class="p">,</span> <span class="n">s</span><span class="p">]</span>
+
+    <span class="n">seat_limits</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Equation</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"seat_limits"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="p">[</span><span class="n">c</span><span class="p">,</span> <span class="n">s</span><span class="p">])</span>
+    <span class="n">seat_limits</span><span class="p">[</span><span class="n">c</span><span class="p">,</span> <span class="n">s</span><span class="p">]</span> <span class="o">=</span> <span class="n">tickets</span><span class="p">[</span><span class="n">c</span><span class="p">,</span> <span class="n">s</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="n">seats</span><span class="p">[</span><span class="n">c</span><span class="p">]</span>
+
+    <span class="k">return</span> <span class="n">gp</span><span class="o">.</span><span class="n">Model</span><span class="p">(</span>
+        <span class="n">m</span><span class="p">,</span>
+        <span class="s2">"aircraft_stochastic"</span><span class="p">,</span>
+        <span class="n">equations</span><span class="o">=</span><span class="p">[</span><span class="n">plane_seats</span><span class="p">,</span> <span class="n">demand_limits</span><span class="p">,</span> <span class="n">seat_limits</span><span class="p">],</span>
+        <span class="n">problem</span><span class="o">=</span><span class="s2">"MIP"</span><span class="p">,</span>
+        <span class="n">sense</span><span class="o">=</span><span class="s2">"max"</span><span class="p">,</span>
+        <span class="n">objective</span><span class="o">=</span><span class="n">expected_revenue</span><span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="n">tickets</span><span class="p">),</span>
+    <span class="p">)</span>
+
+
+<span class="c1"># create and solve model for the three scenarios defined above</span>
+<span class="n">model_stochastic</span> <span class="o">=</span> <span class="n">aircraft_stochastic</span><span class="p">(</span><span class="n">demand</span><span class="p">)</span>
+<span class="n">model_stochastic</span><span class="o">.</span><span class="n">solve</span><span class="p">(</span><span class="n">solver</span><span class="o">=</span><span class="n">SOLVER</span><span class="p">)</span>
+<span class="k">assert</span> <span class="n">model_stochastic</span><span class="o">.</span><span class="n">status</span> <span class="o">==</span> <span class="n">gp</span><span class="o">.</span><span class="n">ModelStatus</span><span class="o">.</span><span class="n">OptimalGlobal</span>
+<span class="n">seats_stochastic</span> <span class="o">=</span> <span class="n">get_seats</span><span class="p">(</span><span class="n">model_stochastic</span><span class="p">)</span>
+<span class="n">seat_report</span><span class="p">(</span><span class="n">seats_stochastic</span><span class="p">,</span> <span class="n">demand</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Seat Allocation
+</pre></div>
+</div>
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>F</th>
+      <th>B</th>
+      <th>E</th>
+      <th>TOTAL</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>seat allocation</th>
+      <td>10.0</td>
+      <td>20.0</td>
+      <td>150.0</td>
+      <td>180.0</td>
+    </tr>
+    <tr>
+      <th>economy equivalent seat allocation</th>
+      <td>20.0</td>
+      <td>30.0</td>
+      <td>150.0</td>
+      <td>200.0</td>
+    </tr>
+  </tbody>
+</table>
+</div></div><div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Tickets Sold
+</pre></div>
+</div>
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>F</th>
+      <th>B</th>
+      <th>E</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>morning and evening</th>
+      <td>10.0</td>
+      <td>20.0</td>
+      <td>150.0</td>
+    </tr>
+    <tr>
+      <th>weekend</th>
+      <td>10.0</td>
+      <td>20.0</td>
+      <td>150.0</td>
+    </tr>
+    <tr>
+      <th>midday</th>
+      <td>6.0</td>
+      <td>10.0</td>
+      <td>150.0</td>
+    </tr>
+  </tbody>
+</table>
+</div></div><div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Seats not Sold
+</pre></div>
+</div>
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>F</th>
+      <th>B</th>
+      <th>E</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>morning and evening</th>
+      <td>0.0</td>
+      <td>0.0</td>
+      <td>0.0</td>
+    </tr>
+    <tr>
+      <th>weekend</th>
+      <td>0.0</td>
+      <td>0.0</td>
+      <td>0.0</td>
+    </tr>
+    <tr>
+      <th>midday</th>
+      <td>4.0</td>
+      <td>10.0</td>
+      <td>0.0</td>
+    </tr>
+  </tbody>
+</table>
+</div></div><div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Spillage (Unfulfilled Demand)
+</pre></div>
+</div>
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>F</th>
+      <th>B</th>
+      <th>E</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>morning and evening</th>
+      <td>10.0</td>
+      <td>30.0</td>
+      <td>50.0</td>
+    </tr>
+    <tr>
+      <th>weekend</th>
+      <td>0.0</td>
+      <td>4.0</td>
+      <td>25.0</td>
+    </tr>
+    <tr>
+      <th>midday</th>
+      <td>0.0</td>
+      <td>0.0</td>
+      <td>0.0</td>
+    </tr>
+  </tbody>
+</table>
+</div></div><div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Expected Revenue (in units of economy ticket price): 209.33
+</pre></div>
+</div>
+<img alt="../../_images/c353e1628aad898b84e3b1b5747ac92e1ec1dc4e3e86c11d2c318a9e8129b19b.png" src="../../_images/c353e1628aad898b84e3b1b5747ac92e1ec1dc4e3e86c11d2c318a9e8129b19b.png" />
+</div>
+</div>
+</section>
+<section id="model-3-adding-chance-constraints">
+<h2>Model 3. Adding chance constraints<a class="headerlink" href="#model-3-adding-chance-constraints" title="Link to this heading">#</a></h2>
+<p>The airline wishes a special guarantee for its clients enrolled in its loyalty program. In particular, it wants <span class="math notranslate nohighlight">\(98\%\)</span> probability to cover the demand of first-class seats and <span class="math notranslate nohighlight">\(95\%\)</span> probability that first- and business-class seats together cover the combined first- and business-class demand of loyalty-program clients. First-class passengers are covered if they can purchase a first-class seat. Business-class passengers are covered if they purchase a business-class seat or upgrade to a first-class seat. Upgrades enter only this service requirement; the revenue recourse still sells tickets within each class and does not sell unused first-class seats to business passengers.</p>
+<p>Assume the demand of loyalty-program passengers is normally distributed as <span class="math notranslate nohighlight">\(z_F \sim \mathcal N(\mu_F, \sigma_F^2)\)</span> and <span class="math notranslate nohighlight">\(z_B \sim \mathcal N(\mu_B, \sigma_B^2)\)</span> for first-class and business, respectively, where the parameters are given in the table below. For completeness, we also include the parameters for economy-class passengers.</p>
+<center>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-center"><p></p></th>
+<th class="head text-center"><p><span class="math notranslate nohighlight">\(\mu_{\cdot}\)</span></p></th>
+<th class="head text-center"><p><span class="math notranslate nohighlight">\(\sigma_{\cdot}\)</span></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-center"><p>F</p></td>
+<td class="text-center"><p>12</p></td>
+<td class="text-center"><p>4</p></td>
+</tr>
+<tr class="row-odd"><td class="text-center"><p>B</p></td>
+<td class="text-center"><p>28</p></td>
+<td class="text-center"><p>8</p></td>
+</tr>
+<tr class="row-even"><td class="text-center"><p>E</p></td>
+<td class="text-center"><p>175</p></td>
+<td class="text-center"><p>20</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</center>
+<p>We further assume that the demands for first-class and business-class seats are independent of each other and of the scenario (time of the week).</p>
+<p>Let <span class="math notranslate nohighlight">\(s_F\)</span> be the number of first-class seats and <span class="math notranslate nohighlight">\(s_B\)</span> the number of business seats. The probabilistic constraints are</p>
+<div class="math notranslate nohighlight">
+\[
+\mathbb P(s_F \geq z_F ) \geq 0.98, \qquad \text{ and } \qquad \mathbb P(s_F + s_B \geq z_F + z_B ) \geq 0.95.
+\]</div>
+<p>These can be written equivalently as linear constraints, specifically</p>
+<div class="math notranslate nohighlight">
+\[
+\frac{s_F - \mu_F}{\sigma_F} \geq \Phi^{-1}(0.98) \approx 2.054 \qquad \text{ and } \qquad \frac{(s_F + s_B) - (\mu_F + \mu_B)}{\sqrt{\sigma_F^2 + \sigma_B^2}} \geq \Phi^{-1}(0.95) \approx 1.645.
+\]</div>
+<p>For the second constraint, we use the fact that the sum of the two independent random variables <span class="math notranslate nohighlight">\(z_F\)</span> and <span class="math notranslate nohighlight">\(z_B\)</span> is normally distributed with mean <span class="math notranslate nohighlight">\(\mu_F + \mu_B\)</span> and variance <span class="math notranslate nohighlight">\(\sigma_F^2 + \sigma_B^2\)</span>.</p>
+<p>We add these equivalent linear counterparts of the two chance constraints to the stochastic optimization model. Rather than writing a function to create a whole new model, we can use the prior function to create the model, add the two chance constraints as new equations to its container, and create a new <code class="docutils literal notranslate"><span class="pre">gp.Model</span></code> with the equations of the prior model plus the two new ones. The objective is again the expected revenue, written by the helper function <code class="docutils literal notranslate"><span class="pre">expected_revenue()</span></code>. Single elements of an indexed variable are accessed with their labels, e.g. <code class="docutils literal notranslate"><span class="pre">seats[&quot;F&quot;]</span></code>.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># define the mean and standard deviation of the demand for each class</span>
+<span class="n">mu</span> <span class="o">=</span> <span class="n">demand</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
+<span class="n">sigma</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"F"</span><span class="p">:</span> <span class="mi">4</span><span class="p">,</span> <span class="s2">"B"</span><span class="p">:</span> <span class="mi">8</span><span class="p">,</span> <span class="s2">"E"</span><span class="p">:</span> <span class="mi">20</span><span class="p">}</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">aircraft_cc</span><span class="p">(</span><span class="n">demand</span><span class="p">,</span> <span class="n">QoSF</span><span class="o">=</span><span class="mf">0.98</span><span class="p">,</span> <span class="n">QoSFB</span><span class="o">=</span><span class="mf">0.95</span><span class="p">):</span>
+    <span class="c1"># create two-stage stochastic model as before</span>
+    <span class="n">model</span> <span class="o">=</span> <span class="n">aircraft_stochastic</span><span class="p">(</span><span class="n">demand</span><span class="p">)</span>
+    <span class="n">m</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">container</span>
+    <span class="n">seats</span> <span class="o">=</span> <span class="n">m</span><span class="p">[</span><span class="s2">"seats"</span><span class="p">]</span>
+
+    <span class="c1"># add equivalent counterparts of the two chance constraints to the first stage problem</span>
+    <span class="c1"># the coefficients related the inverse CDF of the standard normal are computed using the norm.ppf function</span>
+    <span class="n">first_class</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Equation</span><span class="p">(</span>
+        <span class="n">m</span><span class="p">,</span>
+        <span class="s2">"first_class"</span><span class="p">,</span>
+        <span class="n">definition</span><span class="o">=</span><span class="n">seats</span><span class="p">[</span><span class="s2">"F"</span><span class="p">]</span> <span class="o">-</span> <span class="n">mu</span><span class="p">[</span><span class="s2">"F"</span><span class="p">]</span> <span class="o">&gt;=</span> <span class="n">norm</span><span class="o">.</span><span class="n">ppf</span><span class="p">(</span><span class="n">QoSF</span><span class="p">)</span> <span class="o">*</span> <span class="n">sigma</span><span class="p">[</span><span class="s2">"F"</span><span class="p">],</span>
+    <span class="p">)</span>
+    <span class="n">business_class</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Equation</span><span class="p">(</span>
+        <span class="n">m</span><span class="p">,</span>
+        <span class="s2">"business_class"</span><span class="p">,</span>
+        <span class="n">definition</span><span class="o">=</span><span class="n">seats</span><span class="p">[</span><span class="s2">"F"</span><span class="p">]</span> <span class="o">+</span> <span class="n">seats</span><span class="p">[</span><span class="s2">"B"</span><span class="p">]</span> <span class="o">-</span> <span class="p">(</span><span class="n">mu</span><span class="p">[</span><span class="s2">"F"</span><span class="p">]</span> <span class="o">+</span> <span class="n">mu</span><span class="p">[</span><span class="s2">"B"</span><span class="p">])</span>
+        <span class="o">&gt;=</span> <span class="n">norm</span><span class="o">.</span><span class="n">ppf</span><span class="p">(</span><span class="n">QoSFB</span><span class="p">)</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">sigma</span><span class="p">[</span><span class="s2">"F"</span><span class="p">]</span> <span class="o">**</span> <span class="mi">2</span> <span class="o">+</span> <span class="n">sigma</span><span class="p">[</span><span class="s2">"B"</span><span class="p">]</span> <span class="o">**</span> <span class="mi">2</span><span class="p">),</span>
+    <span class="p">)</span>
+
+    <span class="k">return</span> <span class="n">gp</span><span class="o">.</span><span class="n">Model</span><span class="p">(</span>
+        <span class="n">m</span><span class="p">,</span>
+        <span class="s2">"aircraft_cc"</span><span class="p">,</span>
+        <span class="n">equations</span><span class="o">=</span><span class="p">[</span><span class="o">*</span><span class="n">model</span><span class="o">.</span><span class="n">equations</span><span class="p">,</span> <span class="n">first_class</span><span class="p">,</span> <span class="n">business_class</span><span class="p">],</span>
+        <span class="n">problem</span><span class="o">=</span><span class="s2">"MIP"</span><span class="p">,</span>
+        <span class="n">sense</span><span class="o">=</span><span class="s2">"max"</span><span class="p">,</span>
+        <span class="n">objective</span><span class="o">=</span><span class="n">expected_revenue</span><span class="p">(</span><span class="n">m</span><span class="p">[</span><span class="s2">"r"</span><span class="p">],</span> <span class="n">m</span><span class="p">[</span><span class="s2">"tickets"</span><span class="p">]),</span>
+    <span class="p">)</span>
+
+
+<span class="c1"># create and solve model</span>
+<span class="n">model_cc</span> <span class="o">=</span> <span class="n">aircraft_cc</span><span class="p">(</span><span class="n">demand</span><span class="p">)</span>
+<span class="n">model_cc</span><span class="o">.</span><span class="n">solve</span><span class="p">(</span><span class="n">solver</span><span class="o">=</span><span class="n">SOLVER</span><span class="p">)</span>
+<span class="k">assert</span> <span class="n">model_cc</span><span class="o">.</span><span class="n">status</span> <span class="o">==</span> <span class="n">gp</span><span class="o">.</span><span class="n">ModelStatus</span><span class="o">.</span><span class="n">OptimalGlobal</span>
+<span class="n">seats_cc</span> <span class="o">=</span> <span class="n">get_seats</span><span class="p">(</span><span class="n">model_cc</span><span class="p">)</span>
+<span class="n">seat_report</span><span class="p">(</span><span class="n">seats_cc</span><span class="p">,</span> <span class="n">demand</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Seat Allocation
+</pre></div>
+</div>
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>F</th>
+      <th>B</th>
+      <th>E</th>
+      <th>TOTAL</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>seat allocation</th>
+      <td>21.0</td>
+      <td>34.0</td>
+      <td>107.0</td>
+      <td>162.0</td>
+    </tr>
+    <tr>
+      <th>economy equivalent seat allocation</th>
+      <td>42.0</td>
+      <td>51.0</td>
+      <td>107.0</td>
+      <td>200.0</td>
+    </tr>
+  </tbody>
+</table>
+</div></div><div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Tickets Sold
+</pre></div>
+</div>
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>F</th>
+      <th>B</th>
+      <th>E</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>morning and evening</th>
+      <td>20.0</td>
+      <td>34.0</td>
+      <td>107.0</td>
+    </tr>
+    <tr>
+      <th>weekend</th>
+      <td>10.0</td>
+      <td>24.0</td>
+      <td>107.0</td>
+    </tr>
+    <tr>
+      <th>midday</th>
+      <td>6.0</td>
+      <td>10.0</td>
+      <td>107.0</td>
+    </tr>
+  </tbody>
+</table>
+</div></div><div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Seats not Sold
+</pre></div>
+</div>
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>F</th>
+      <th>B</th>
+      <th>E</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>morning and evening</th>
+      <td>1.0</td>
+      <td>0.0</td>
+      <td>0.0</td>
+    </tr>
+    <tr>
+      <th>weekend</th>
+      <td>11.0</td>
+      <td>10.0</td>
+      <td>0.0</td>
+    </tr>
+    <tr>
+      <th>midday</th>
+      <td>15.0</td>
+      <td>24.0</td>
+      <td>0.0</td>
+    </tr>
+  </tbody>
+</table>
+</div></div><div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Spillage (Unfulfilled Demand)
+</pre></div>
+</div>
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>F</th>
+      <th>B</th>
+      <th>E</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>morning and evening</th>
+      <td>0.0</td>
+      <td>16.0</td>
+      <td>93.0</td>
+    </tr>
+    <tr>
+      <th>weekend</th>
+      <td>0.0</td>
+      <td>0.0</td>
+      <td>68.0</td>
+    </tr>
+    <tr>
+      <th>midday</th>
+      <td>0.0</td>
+      <td>0.0</td>
+      <td>43.0</td>
+    </tr>
+  </tbody>
+</table>
+</div></div><div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Expected Revenue (in units of economy ticket price): 188.33
+</pre></div>
+</div>
+<img alt="../../_images/5cf2816866abeae98477214e4fc88136bfcde58284f92418cad45c70899fff4b.png" src="../../_images/5cf2816866abeae98477214e4fc88136bfcde58284f92418cad45c70899fff4b.png" />
+</div>
+</div>
+</section>
+<section id="model-4-solving-the-case-of-continuous-demand-distributions-using-the-saa-method">
+<h2>Model 4. Solving the case of continuous demand distributions using the SAA method<a class="headerlink" href="#model-4-solving-the-case-of-continuous-demand-distributions-using-the-saa-method" title="Link to this heading">#</a></h2>
+<p>Let us now move past the simplifying assumption that there are only three equally likely scenarios and consider the case where the demand is described by a random vector <span class="math notranslate nohighlight">\((z_F, z_B, z_E)\)</span>, where <span class="math notranslate nohighlight">\(z_c\)</span> is the demand for seats of class <span class="math notranslate nohighlight">\(c\in C\)</span>. The demand for class <span class="math notranslate nohighlight">\(c\)</span> is assumed to be independent and normally distributed with mean <span class="math notranslate nohighlight">\(\mu_c\)</span> and variance <span class="math notranslate nohighlight">\(\sigma_c^2\)</span> as reported in the following table</p>
+<center>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-center"><p></p></th>
+<th class="head text-center"><p><span class="math notranslate nohighlight">\(\mu\)</span></p></th>
+<th class="head text-center"><p><span class="math notranslate nohighlight">\(\sigma\)</span></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-center"><p>F</p></td>
+<td class="text-center"><p>12</p></td>
+<td class="text-center"><p>4</p></td>
+</tr>
+<tr class="row-odd"><td class="text-center"><p>B</p></td>
+<td class="text-center"><p>28</p></td>
+<td class="text-center"><p>8</p></td>
+</tr>
+<tr class="row-even"><td class="text-center"><p>E</p></td>
+<td class="text-center"><p>175</p></td>
+<td class="text-center"><p>20</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</center>
+<p>Note that we model the demand for each class using a continuous random variable, which is a simplification of the real world, where the ticket demand is always a discrete nonnegative number. Therefore, we round the sampled demands to the nearest integer and replace negative values by zero.</p>
+<p>We now use SAA to approximate the expected revenue rather than enumerate demand scenarios. The first step of the SAA is to generate a collection of <span class="math notranslate nohighlight">\(N\)</span> scenarios <span class="math notranslate nohighlight">\((z_{F,s}, z_{B,s}, z_{E,s})\)</span> for <span class="math notranslate nohighlight">\(s=1,\ldots,N\)</span>. We can do this by sampling from the normal distributions with the given means and variances.</p>
+<p>For the sake of generality, we create a script to generate scenarios in which the three demands have a general correlation structure captured by a correlation matrix <span class="math notranslate nohighlight">\(\boldsymbol{\rho}\)</span>.</p>
+<section id="scenario-generation-uncorrelated-case">
+<h3>Scenario generation (uncorrelated case)<a class="headerlink" href="#scenario-generation-uncorrelated-case" title="Link to this heading">#</a></h3>
+<p>We use a fixed seed and <code class="docutils literal notranslate"><span class="pre">method=&quot;cholesky&quot;</span></code> in both sampling cells. Cholesky factorization avoids the singular-vector sign and basis choices of the default SVD method, making this seeded example more reproducible across numerical-library builds. Keep the class order, seed and sampling method fixed to reproduce the values shown here.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># sample size</span>
+<span class="n">N</span> <span class="o">=</span> <span class="mi">1000</span>
+
+<span class="c1"># define the mean mu and standard deviation sigma of the demand for each class</span>
+<span class="n">mu</span> <span class="o">=</span> <span class="n">demand</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
+<span class="n">sigma</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"F"</span><span class="p">:</span> <span class="mi">4</span><span class="p">,</span> <span class="s2">"B"</span><span class="p">:</span> <span class="mi">8</span><span class="p">,</span> <span class="s2">"E"</span><span class="p">:</span> <span class="mi">20</span><span class="p">}</span>
+<span class="n">classes</span> <span class="o">=</span> <span class="n">demand</span><span class="o">.</span><span class="n">columns</span>
+
+<span class="c1"># build covariance matrix from covariances and correlations</span>
+<span class="n">s</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="n">sigma</span><span class="o">.</span><span class="n">values</span><span class="p">()))</span>
+<span class="n">S</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">diag</span><span class="p">(</span><span class="n">s</span><span class="p">)</span> <span class="o">@</span> <span class="n">np</span><span class="o">.</span><span class="n">diag</span><span class="p">(</span><span class="n">s</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Model Covariance"</span><span class="p">)</span>
+<span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">S</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="n">classes</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="n">classes</span><span class="p">)</span>
+<span class="n">display</span><span class="p">(</span><span class="n">df</span><span class="p">)</span>
+
+<span class="c1"># generate N samples, round each demand entry to nearest integer, and replace negative values by zero</span>
+<span class="n">seed</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="n">seed</span><span class="p">)</span>
+<span class="n">samples</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">multivariate_normal</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="n">mu</span><span class="p">),</span> <span class="n">S</span><span class="p">,</span> <span class="n">N</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s2">"cholesky"</span><span class="p">)</span><span class="o">.</span><span class="n">round</span><span class="p">()</span>
+<span class="n">demand_saa</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">samples</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="n">classes</span><span class="p">)</span>
+<span class="n">demand_saa</span><span class="p">[</span><span class="n">demand_saa</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="mi">0</span>
+
+<span class="c1"># report sample means and standard deviations for each class</span>
+<span class="n">demand_saa_stats</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span>
+    <span class="p">{</span>
+        <span class="s2">"mu (mean)"</span><span class="p">:</span> <span class="n">mu</span><span class="p">,</span>
+        <span class="s2">"sample mean"</span><span class="p">:</span> <span class="n">demand_saa</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span>
+        <span class="s2">"sigma (std)"</span><span class="p">:</span> <span class="n">sigma</span><span class="p">,</span>
+        <span class="s2">"sample std"</span><span class="p">:</span> <span class="n">demand_saa</span><span class="o">.</span><span class="n">std</span><span class="p">(),</span>
+    <span class="p">}</span>
+<span class="p">)</span>
+<span class="n">display</span><span class="p">(</span><span class="n">demand_saa_stats</span><span class="p">)</span>
+
+<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">3</span><span class="p">))</span>
+<span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">ci</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">classes</span><span class="p">):</span>
+    <span class="n">demand_saa</span><span class="p">[</span><span class="n">ci</span><span class="p">]</span><span class="o">.</span><span class="n">hist</span><span class="p">(</span><span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="n">bins</span><span class="o">=</span><span class="mi">20</span><span class="p">)</span>
+    <span class="n">ax</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Histogram demand class </span><span class="si">{</span><span class="n">ci</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Model Covariance
+</pre></div>
+</div>
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>F</th>
+      <th>B</th>
+      <th>E</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>F</th>
+      <td>16</td>
+      <td>0</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>B</th>
+      <td>0</td>
+      <td>64</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>E</th>
+      <td>0</td>
+      <td>0</td>
+      <td>400</td>
+    </tr>
+  </tbody>
+</table>
+</div></div><div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>mu (mean)</th>
+      <th>sample mean</th>
+      <th>sigma (std)</th>
+      <th>sample std</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>F</th>
+      <td>12.0</td>
+      <td>11.577</td>
+      <td>4</td>
+      <td>3.975409</td>
+    </tr>
+    <tr>
+      <th>B</th>
+      <td>28.0</td>
+      <td>28.220</td>
+      <td>8</td>
+      <td>7.707724</td>
+    </tr>
+    <tr>
+      <th>E</th>
+      <td>175.0</td>
+      <td>174.416</td>
+      <td>20</td>
+      <td>20.433318</td>
+    </tr>
+  </tbody>
+</table>
+</div></div><img alt="../../_images/f5ca73e112ebe4f660bbc39f2db51183c25cfc55897048f0db6622d8edc9525e.png" src="../../_images/f5ca73e112ebe4f660bbc39f2db51183c25cfc55897048f0db6622d8edc9525e.png" />
+</div>
+</div>
+<p>We also introduce a new function to report the solution and its features in this more general continuous demand case.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># function to report analytics for SAA case</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">seat_report_saa</span><span class="p">(</span><span class="n">seats</span><span class="p">,</span> <span class="n">demand</span><span class="p">):</span>
+    <span class="n">classes</span> <span class="o">=</span> <span class="n">seats</span><span class="o">.</span><span class="n">index</span>
+
+    <span class="c1"># report seat allocation</span>
+    <span class="n">equivalent_seats</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span>
+        <span class="p">{</span>
+            <span class="s2">"seat allocation"</span><span class="p">:</span> <span class="p">{</span><span class="n">c</span><span class="p">:</span> <span class="n">seats</span><span class="p">[</span><span class="n">c</span><span class="p">]</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">classes</span><span class="p">},</span>
+            <span class="s2">"economy equivalent seat allocation"</span><span class="p">:</span> <span class="p">{</span><span class="n">c</span><span class="p">:</span> <span class="n">seats</span><span class="p">[</span><span class="n">c</span><span class="p">]</span> <span class="o">*</span> <span class="n">seat_factor</span><span class="p">[</span><span class="n">c</span><span class="p">]</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">classes</span><span class="p">},</span>
+        <span class="p">}</span>
+    <span class="p">)</span><span class="o">.</span><span class="n">T</span>
+    <span class="n">equivalent_seats</span><span class="p">[</span><span class="s2">"TOTAL"</span><span class="p">]</span> <span class="o">=</span> <span class="n">equivalent_seats</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Seat Allocation"</span><span class="p">)</span>
+    <span class="n">display</span><span class="p">(</span><span class="n">equivalent_seats</span><span class="p">)</span>
+
+    <span class="c1"># tickets sold</span>
+    <span class="n">tickets</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">()</span>
+    <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">classes</span><span class="p">:</span>
+        <span class="n">tickets</span><span class="p">[</span><span class="n">c</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">minimum</span><span class="p">(</span><span class="n">seats</span><span class="p">[</span><span class="n">c</span><span class="p">],</span> <span class="n">demand</span><span class="p">[</span><span class="n">c</span><span class="p">])</span>
+
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Mean Tickets Sold"</span><span class="p">)</span>
+    <span class="n">display</span><span class="p">(</span><span class="n">tickets</span><span class="o">.</span><span class="n">mean</span><span class="p">())</span>
+
+    <span class="c1"># seats unsold</span>
+    <span class="n">unsold</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">()</span>
+    <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">classes</span><span class="p">:</span>
+        <span class="n">unsold</span><span class="p">[</span><span class="n">c</span><span class="p">]</span> <span class="o">=</span> <span class="n">seats</span><span class="p">[</span><span class="n">c</span><span class="p">]</span> <span class="o">-</span> <span class="n">tickets</span><span class="p">[</span><span class="n">c</span><span class="p">]</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Mean Seats not Sold"</span><span class="p">)</span>
+    <span class="n">display</span><span class="p">(</span><span class="n">unsold</span><span class="o">.</span><span class="n">mean</span><span class="p">())</span>
+
+    <span class="c1"># spillage (unmet demand)</span>
+    <span class="n">spillage</span> <span class="o">=</span> <span class="n">demand</span> <span class="o">-</span> <span class="n">tickets</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Mean Spillage (Unfulfilled Demand)"</span><span class="p">)</span>
+    <span class="n">display</span><span class="p">(</span><span class="n">spillage</span><span class="o">.</span><span class="n">mean</span><span class="p">())</span>
+
+    <span class="c1"># compute revenue</span>
+    <span class="n">revenue</span> <span class="o">=</span> <span class="n">tickets</span><span class="o">.</span><span class="n">dot</span><span class="p">(</span><span class="n">revenue_factor</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Expected Revenue (in units of economy ticket price): </span><span class="si">{</span><span class="n">revenue</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+    <span class="c1"># charts</span>
+    <span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mi">4</span><span class="p">))</span>
+    <span class="n">revenue</span><span class="o">.</span><span class="n">hist</span><span class="p">(</span><span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">,</span> <span class="n">bins</span><span class="o">=</span><span class="mi">20</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">"Revenue Histogram"</span><span class="p">)</span>
+
+    <span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="mi">3</span><span class="p">))</span>
+    <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">c</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">classes</span><span class="p">):</span>
+        <span class="n">xmax</span> <span class="o">=</span> <span class="mf">1.05</span> <span class="o">*</span> <span class="nb">max</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">demand</span><span class="p">[</span><span class="n">c</span><span class="p">]</span><span class="o">.</span><span class="n">max</span><span class="p">(),</span> <span class="n">seats</span><span class="p">[</span><span class="n">c</span><span class="p">])</span>
+        <span class="n">bins</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">xmax</span><span class="p">,</span> <span class="mi">31</span><span class="p">)</span>
+        <span class="n">tickets</span><span class="p">[</span><span class="n">c</span><span class="p">]</span><span class="o">.</span><span class="n">hist</span><span class="p">(</span><span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="n">bins</span><span class="o">=</span><span class="n">bins</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.4</span><span class="p">)</span>
+        <span class="n">demand</span><span class="p">[</span><span class="n">c</span><span class="p">]</span><span class="o">.</span><span class="n">hist</span><span class="p">(</span><span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="n">bins</span><span class="o">=</span><span class="n">bins</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.4</span><span class="p">)</span>
+        <span class="n">ax</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">legend</span><span class="p">([</span><span class="s2">"Tickets Sold"</span><span class="p">,</span> <span class="s2">"Demand"</span><span class="p">])</span>
+        <span class="n">ax</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">set_xlim</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">xmax</span><span class="p">)</span>
+        <span class="n">ax</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Class </span><span class="si">{</span><span class="n">c</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="n">ax</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">"Tickets or demand"</span><span class="p">)</span>
+        <span class="n">ax</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">"Scenarios"</span><span class="p">)</span>
+
+    <span class="n">fig</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+    <span class="k">return</span> <span class="kc">None</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>We can now solve the stochastic optimization problem using the generated <span class="math notranslate nohighlight">\(N=1000\)</span> scenarios. Note that we can use the previously defined function <code class="docutils literal notranslate"><span class="pre">aircraft_stochastic</span></code> to solve the model by simply calling it with a different dataframe as argument. The scenario set then has 1000 elements, and the model has the same equations as before, only indexed over a larger set.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">model_saa</span> <span class="o">=</span> <span class="n">aircraft_stochastic</span><span class="p">(</span><span class="n">demand_saa</span><span class="p">)</span>
+<span class="n">model_saa</span><span class="o">.</span><span class="n">solve</span><span class="p">(</span><span class="n">solver</span><span class="o">=</span><span class="n">SOLVER</span><span class="p">)</span>
+<span class="k">assert</span> <span class="n">model_saa</span><span class="o">.</span><span class="n">status</span> <span class="o">==</span> <span class="n">gp</span><span class="o">.</span><span class="n">ModelStatus</span><span class="o">.</span><span class="n">OptimalGlobal</span>
+<span class="n">seats_saa</span> <span class="o">=</span> <span class="n">get_seats</span><span class="p">(</span><span class="n">model_saa</span><span class="p">)</span>
+<span class="n">seat_report_saa</span><span class="p">(</span><span class="n">seats_saa</span><span class="p">,</span> <span class="n">demand_saa</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Seat Allocation
+</pre></div>
+</div>
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>F</th>
+      <th>B</th>
+      <th>E</th>
+      <th>TOTAL</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>seat allocation</th>
+      <td>10.0</td>
+      <td>24.0</td>
+      <td>144.0</td>
+      <td>178.0</td>
+    </tr>
+    <tr>
+      <th>economy equivalent seat allocation</th>
+      <td>20.0</td>
+      <td>36.0</td>
+      <td>144.0</td>
+      <td>200.0</td>
+    </tr>
+  </tbody>
+</table>
+</div></div><div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Mean Tickets Sold
+</pre></div>
+</div>
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>F      9.106
+B     22.637
+E    143.423
+dtype: float64
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Mean Seats not Sold
+</pre></div>
+</div>
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>F    0.894
+B    1.363
+E    0.577
+dtype: float64
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Mean Spillage (Unfulfilled Demand)
+</pre></div>
+</div>
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>F     2.471
+B     5.583
+E    30.993
+dtype: float64
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Expected Revenue (in units of economy ticket price): 216.01
+</pre></div>
+</div>
+<img alt="../../_images/4ffcd14ed8ca9adccf8f7077bad2563a9113a0ff51b88162f418c7e2e773b366.png" src="../../_images/4ffcd14ed8ca9adccf8f7077bad2563a9113a0ff51b88162f418c7e2e773b366.png" />
+<img alt="../../_images/a7c99d743198d3643c1faaba7e3ae3cd8716b22ed678f454237f1bd024648dab.png" src="../../_images/a7c99d743198d3643c1faaba7e3ae3cd8716b22ed678f454237f1bd024648dab.png" />
+</div>
+</div>
+</section>
+</section>
+<section id="model-5-adding-correlations-between-different-demand-types">
+<h2>Model 5. Adding correlations between different demand types<a class="headerlink" href="#model-5-adding-correlations-between-different-demand-types" title="Link to this heading">#</a></h2>
+<p>Now assume the ticket demand for the three categories is captured by a <span class="math notranslate nohighlight">\(3\)</span>-dimensional multivariate normal distribution with mean <span class="math notranslate nohighlight">\(\mu=(\mu_F, \mu_B, \mu_E)\)</span>, variances <span class="math notranslate nohighlight">\((\sigma_F^2, \sigma_B^2, \sigma_E^2)\)</span> and a symmetric correlation matrix</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+P = \left(
+\begin{array}{ccc}
+1 &amp; \rho_{FB} &amp; \rho_{FE} \\
+\rho_{BF} &amp; 1 &amp; \rho_{BE}\\
+\rho_{EF} &amp; \rho_{EB} &amp; 1 \\
+\end{array}
+\right)
+\end{split}\]</div>
+<p>The covariance matrix is given by <span class="math notranslate nohighlight">\(\Sigma = \text{diag}(\sigma)\ P\ \text{diag}(\sigma)\)</span> or</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\Sigma= \left(
+\begin{array}{ccc}
+ \sigma_F^2 &amp; \rho_{FB}\sigma_F\sigma_B &amp; \rho_{FE}\sigma_F\sigma_E \\
+\rho_{BF}\sigma_B\sigma_F &amp; \sigma_B^2 &amp; \rho_{BE}\sigma_B\sigma_E\\
+\rho_{EF}\sigma_E\sigma_F &amp; \rho_{EB}\sigma_E\sigma_B &amp; \sigma_E^2 \\
+\end{array}
+\right)
+\end{split}\]</div>
+<p>We assume <span class="math notranslate nohighlight">\(\rho_{FB} = 0.6\)</span>, <span class="math notranslate nohighlight">\(\rho_{BE} = 0.4\)</span> and <span class="math notranslate nohighlight">\(\rho_{FE} = 0.2\)</span>.</p>
+<p>We now sample <span class="math notranslate nohighlight">\(N=1000\)</span> scenarios from this multivariate correlated normal distribution and use the SAA method to approximate the solution of the two-stage stochastic optimization problem.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># sample size</span>
+<span class="n">N</span> <span class="o">=</span> <span class="mi">1000</span>
+
+<span class="c1"># define the mean mu and standard deviation sigma of the demand for each class</span>
+<span class="n">mu</span> <span class="o">=</span> <span class="n">demand</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
+<span class="n">sigma</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"F"</span><span class="p">:</span> <span class="mi">4</span><span class="p">,</span> <span class="s2">"B"</span><span class="p">:</span> <span class="mi">8</span><span class="p">,</span> <span class="s2">"E"</span><span class="p">:</span> <span class="mi">20</span><span class="p">}</span>
+<span class="n">classes</span> <span class="o">=</span> <span class="n">demand</span><span class="o">.</span><span class="n">columns</span>
+<span class="n">display</span><span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"mu"</span><span class="p">:</span> <span class="n">mu</span><span class="p">,</span> <span class="s2">"sigma"</span><span class="p">:</span> <span class="n">sigma</span><span class="p">}))</span>
+
+<span class="c1"># correlation matrix</span>
+<span class="n">P</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mi">1</span><span class="p">,</span> <span class="mf">0.6</span><span class="p">,</span> <span class="mf">0.2</span><span class="p">],</span> <span class="p">[</span><span class="mf">0.6</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mf">0.4</span><span class="p">],</span> <span class="p">[</span><span class="mf">0.2</span><span class="p">,</span> <span class="mf">0.4</span><span class="p">,</span> <span class="mi">1</span><span class="p">]])</span>
+
+<span class="c1"># build covariance matrix from covariances and correlations</span>
+<span class="n">s</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="n">sigma</span><span class="o">.</span><span class="n">values</span><span class="p">()))</span>
+<span class="n">S</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">diag</span><span class="p">(</span><span class="n">s</span><span class="p">)</span> <span class="o">@</span> <span class="n">P</span> <span class="o">@</span> <span class="n">np</span><span class="o">.</span><span class="n">diag</span><span class="p">(</span><span class="n">s</span><span class="p">)</span>
+
+<span class="c1"># generate N samples, round each demand entry to nearest integer, and replace negative values by zero</span>
+<span class="n">seed</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="n">seed</span><span class="p">)</span>
+<span class="n">samples</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">multivariate_normal</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="n">mu</span><span class="p">),</span> <span class="n">S</span><span class="p">,</span> <span class="n">N</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s2">"cholesky"</span><span class="p">)</span><span class="o">.</span><span class="n">round</span><span class="p">()</span>
+<span class="n">demand_saa</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">samples</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="n">classes</span><span class="p">)</span>
+<span class="n">demand_saa</span><span class="p">[</span><span class="n">demand_saa</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="mi">0</span>
+
+<span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">mu</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">"mu"</span><span class="p">])</span>
+<span class="n">df</span><span class="p">[</span><span class="s2">"sample means"</span><span class="p">]</span> <span class="o">=</span> <span class="n">demand_saa</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
+<span class="n">display</span><span class="p">(</span><span class="n">df</span><span class="p">)</span>
+
+<span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="n">sigma</span><span class="p">),</span> <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">"sigma"</span><span class="p">])</span>
+<span class="n">df</span><span class="p">[</span><span class="s2">"sample std dev"</span><span class="p">]</span> <span class="o">=</span> <span class="n">demand_saa</span><span class="o">.</span><span class="n">std</span><span class="p">()</span>
+<span class="n">display</span><span class="p">(</span><span class="n">df</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Model Covariance"</span><span class="p">)</span>
+<span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">S</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="n">classes</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="n">classes</span><span class="p">)</span>
+<span class="n">display</span><span class="p">(</span><span class="n">df</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Sample Covariance"</span><span class="p">)</span>
+<span class="n">display</span><span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">demand_saa</span><span class="o">.</span><span class="n">cov</span><span class="p">()))</span>
+
+<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">))</span>
+<span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">ci</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">classes</span><span class="p">):</span>
+    <span class="k">for</span> <span class="n">j</span><span class="p">,</span> <span class="n">cj</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">classes</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">i</span> <span class="o">==</span> <span class="n">j</span><span class="p">:</span>
+            <span class="n">demand_saa</span><span class="p">[</span><span class="n">ci</span><span class="p">]</span><span class="o">.</span><span class="n">hist</span><span class="p">(</span><span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">i</span><span class="p">],</span> <span class="n">bins</span><span class="o">=</span><span class="mi">20</span><span class="p">)</span>
+            <span class="n">ax</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Histogram </span><span class="si">{</span><span class="n">ci</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">ax</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">demand_saa</span><span class="p">[</span><span class="n">ci</span><span class="p">],</span> <span class="n">demand_saa</span><span class="p">[</span><span class="n">cj</span><span class="p">],</span> <span class="s2">"."</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.4</span><span class="p">)</span>
+            <span class="n">ax</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">]</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="n">ci</span><span class="p">)</span>
+            <span class="n">ax</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="n">cj</span><span class="p">)</span>
+            <span class="n">ax</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Scatter: </span><span class="si">{</span><span class="n">ci</span><span class="si">}</span><span class="s2"> vs </span><span class="si">{</span><span class="n">cj</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>mu</th>
+      <th>sigma</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>F</th>
+      <td>12.0</td>
+      <td>4</td>
+    </tr>
+    <tr>
+      <th>B</th>
+      <td>28.0</td>
+      <td>8</td>
+    </tr>
+    <tr>
+      <th>E</th>
+      <td>175.0</td>
+      <td>20</td>
+    </tr>
+  </tbody>
+</table>
+</div></div><div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>mu</th>
+      <th>sample means</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>F</th>
+      <td>12.0</td>
+      <td>11.577</td>
+    </tr>
+    <tr>
+      <th>B</th>
+      <td>28.0</td>
+      <td>27.677</td>
+    </tr>
+    <tr>
+      <th>E</th>
+      <td>175.0</td>
+      <td>174.271</td>
+    </tr>
+  </tbody>
+</table>
+</div></div><div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>sigma</th>
+      <th>sample std dev</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>F</th>
+      <td>4</td>
+      <td>3.975409</td>
+    </tr>
+    <tr>
+      <th>B</th>
+      <td>8</td>
+      <td>7.755567</td>
+    </tr>
+    <tr>
+      <th>E</th>
+      <td>20</td>
+      <td>20.133975</td>
+    </tr>
+  </tbody>
+</table>
+</div></div><div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Model Covariance
+</pre></div>
+</div>
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>F</th>
+      <th>B</th>
+      <th>E</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>F</th>
+      <td>16.0</td>
+      <td>19.2</td>
+      <td>16.0</td>
+    </tr>
+    <tr>
+      <th>B</th>
+      <td>19.2</td>
+      <td>64.0</td>
+      <td>64.0</td>
+    </tr>
+    <tr>
+      <th>E</th>
+      <td>16.0</td>
+      <td>64.0</td>
+      <td>400.0</td>
+    </tr>
+  </tbody>
+</table>
+</div></div><div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Sample Covariance
+</pre></div>
+</div>
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>F</th>
+      <th>B</th>
+      <th>E</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>F</th>
+      <td>15.803875</td>
+      <td>18.627999</td>
+      <td>14.976610</td>
+    </tr>
+    <tr>
+      <th>B</th>
+      <td>18.627999</td>
+      <td>60.148820</td>
+      <td>57.563096</td>
+    </tr>
+    <tr>
+      <th>E</th>
+      <td>14.976610</td>
+      <td>57.563096</td>
+      <td>405.376936</td>
+    </tr>
+  </tbody>
+</table>
+</div></div><img alt="../../_images/f9a5e17e918b0d9ae918b5a1dd33b9c08ba8be8f4344fe6786d675f62b536a3a.png" src="../../_images/f9a5e17e918b0d9ae918b5a1dd33b9c08ba8be8f4344fe6786d675f62b536a3a.png" />
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">model_saa</span> <span class="o">=</span> <span class="n">aircraft_stochastic</span><span class="p">(</span><span class="n">demand_saa</span><span class="p">)</span>
+<span class="n">model_saa</span><span class="o">.</span><span class="n">solve</span><span class="p">(</span><span class="n">solver</span><span class="o">=</span><span class="n">SOLVER</span><span class="p">)</span>
+<span class="k">assert</span> <span class="n">model_saa</span><span class="o">.</span><span class="n">status</span> <span class="o">==</span> <span class="n">gp</span><span class="o">.</span><span class="n">ModelStatus</span><span class="o">.</span><span class="n">OptimalGlobal</span>
+<span class="n">seats_saa</span> <span class="o">=</span> <span class="n">get_seats</span><span class="p">(</span><span class="n">model_saa</span><span class="p">)</span>
+<span class="n">seat_report_saa</span><span class="p">(</span><span class="n">seats_saa</span><span class="p">,</span> <span class="n">demand_saa</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Seat Allocation
+</pre></div>
+</div>
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>F</th>
+      <th>B</th>
+      <th>E</th>
+      <th>TOTAL</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>seat allocation</th>
+      <td>10.0</td>
+      <td>24.0</td>
+      <td>144.0</td>
+      <td>178.0</td>
+    </tr>
+    <tr>
+      <th>economy equivalent seat allocation</th>
+      <td>20.0</td>
+      <td>36.0</td>
+      <td>144.0</td>
+      <td>200.0</td>
+    </tr>
+  </tbody>
+</table>
+</div></div><div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Mean Tickets Sold
+</pre></div>
+</div>
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>F      9.106
+B     22.373
+E    143.402
+dtype: float64
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Mean Seats not Sold
+</pre></div>
+</div>
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>F    0.894
+B    1.627
+E    0.598
+dtype: float64
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Mean Spillage (Unfulfilled Demand)
+</pre></div>
+</div>
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>F     2.471
+B     5.304
+E    30.869
+dtype: float64
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Expected Revenue (in units of economy ticket price): 215.47
+</pre></div>
+</div>
+<img alt="../../_images/23d74fcfc3a084a1590fcb936180a4b4f6a1c930c2e9b0b949ee625ca2c6b2c7.png" src="../../_images/23d74fcfc3a084a1590fcb936180a4b4f6a1c930c2e9b0b949ee625ca2c6b2c7.png" />
+<img alt="../../_images/23e1bf9f8404e020ceca54c300faed7c3c652822e5ad5897fe3bda521b8846ab.png" src="../../_images/23e1bf9f8404e020ceca54c300faed7c3c652822e5ad5897fe3bda521b8846ab.png" />
+</div>
+</div>
+<p>Without service requirements, the expected revenue for given seats is</p>
+<div class="math notranslate nohighlight">
+\[
+\mathbb E[Q(\boldsymbol s,\boldsymbol z)]
+=\sum_{c\in C}r_c\,\mathbb E[\min(s_c,z_c)].
+\]</div>
+<p>It therefore depends only on the marginal demand distributions. Correlation leaves the population optimization problems in Models 4 and 5 unchanged; differences between their sample results reflect sampling variation. Rounding each class’s demand and replacing negative values by zero preserves this dependence on the marginals alone.</p>
+</section>
+<section id="model-6-tackling-chance-constraints-using-saa-in-the-case-of-correlated-demand">
+<h2>Model 6. Tackling chance constraints using SAA in the case of correlated demand<a class="headerlink" href="#model-6-tackling-chance-constraints-using-saa-in-the-case-of-correlated-demand" title="Link to this heading">#</a></h2>
+<p>The linear counterparts in Model 3 used independent normal demand. For jointly normal demand before rounding, the combined requirement still has a closed-form counterpart, now using the variance</p>
+<div class="math notranslate nohighlight">
+\[
+\operatorname{Var}(z_F+z_B)
+=\sigma_F^2+\sigma_B^2+2\rho_{FB}\sigma_F\sigma_B.
+\]</div>
+<p>Positive first-/business-class correlation increases this variance and the seats needed for a given upper-tail service level. The sample-based formulation below does not rely on normality and uses the rounded, nonnegative samples directly.</p>
+<p>This final model replaces the chance constraints by approximating them using two families of service constraints with separate violation budgets. In doing so, we introduce two new sets of binary variables <span class="math notranslate nohighlight">\(y_s\)</span> and <span class="math notranslate nohighlight">\(w_s\)</span> and scenario-specific big-M bounds and approximate the true multivariate distribution with the empirical one obtained from the sample.</p>
+<p>The first stage remains unchanged and so does the second-stage objective. The adjusted second-stage constraints are:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{align*}
+    t_{c,s} &amp; \leq s_c &amp; \forall (c,s)\in C\times S \\
+    t_{c,s} &amp; \leq z_{c, s} &amp; \forall (c, s) \in C \times S \\
+    s_F + M_{F,s} y_s &amp; \geq z_{F, s} &amp; \forall s \in  S\\
+    s_F + s_B + M_{FB,s} w_s &amp; \geq z_{F, s} + z_{B,s} &amp; \forall s \in  S \\
+    \frac{1}{N} \sum_{s\in S} y_s &amp; \leq 1 - 0.98 \\
+    \frac{1}{N} \sum_{s\in S} w_s &amp; \leq 1 - 0.95
+\end{align*}
+\end{split}\]</div>
+<p>where <span class="math notranslate nohighlight">\(y_s\)</span> and <span class="math notranslate nohighlight">\(w_s\)</span> are binary variables that permit a violation of the first-class and combined first-/business-class requirements in scenario <span class="math notranslate nohighlight">\(s\)</span>. A zero value enforces the corresponding requirement; a value of one permits a violation but need not imply one. The two budgets apply separately.</p>
+<p>For the nonnegative sampled demands, we use <span class="math notranslate nohighlight">\(M_{F,s}=z_{F,s}\)</span> and <span class="math notranslate nohighlight">\(M_{FB,s}=z_{F,s}+z_{B,s}\)</span>. These bounds fully relax the corresponding row when its indicator is one, since installed seat counts are nonnegative. A fixed <span class="math notranslate nohighlight">\(M\)</span> chosen to deactivate every row for arbitrary nonnegative seat counts must be at least the largest sampled demand in each row. In the Cholesky sample here, these maxima are 24 for first class and 71 for combined first-/business-class demand, so 100 would suffice for this sample; the scenario-specific bounds avoid relying on that arbitrary constant. The empirical service rates reported below describe this sample; they are not an out-of-sample guarantee.</p>
+<p>The following cell implements this new model. In GAMSPy, the scenario-specific bounds are simply the demand parameter itself, so the big-M equations are written directly with <code class="docutils literal notranslate"><span class="pre">z[&quot;F&quot;,</span> <span class="pre">s]</span></code> and <code class="docutils literal notranslate"><span class="pre">z[&quot;F&quot;,</span> <span class="pre">s]</span> <span class="pre">+</span> <span class="pre">z[&quot;B&quot;,</span> <span class="pre">s]</span></code> as coefficients of the binary variables. Note that the running time for the cell can be up to a few minutes for a large number of scenarios.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">aircraft_final</span><span class="p">(</span><span class="n">demand</span><span class="p">):</span>
+    <span class="n">m</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Container</span><span class="p">()</span>
+
+    <span class="n">c</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Set</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"c"</span><span class="p">,</span> <span class="n">records</span><span class="o">=</span><span class="n">demand</span><span class="o">.</span><span class="n">columns</span><span class="p">,</span> <span class="n">description</span><span class="o">=</span><span class="s2">"seat classes"</span><span class="p">)</span>
+    <span class="n">s</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Set</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"s"</span><span class="p">,</span> <span class="n">records</span><span class="o">=</span><span class="n">demand</span><span class="o">.</span><span class="n">index</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">str</span><span class="p">),</span> <span class="n">description</span><span class="o">=</span><span class="s2">"scenarios"</span><span class="p">)</span>
+    <span class="n">r</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Parameter</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"r"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="n">c</span><span class="p">,</span> <span class="n">records</span><span class="o">=</span><span class="n">revenue_factor</span><span class="p">,</span> <span class="n">description</span><span class="o">=</span><span class="s2">"revenue factor"</span><span class="p">)</span>
+    <span class="n">f</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Parameter</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"f"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="n">c</span><span class="p">,</span> <span class="n">records</span><span class="o">=</span><span class="n">seat_factor</span><span class="p">,</span> <span class="n">description</span><span class="o">=</span><span class="s2">"seat factor"</span><span class="p">)</span>
+    <span class="n">z</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Parameter</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"z"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="p">[</span><span class="n">c</span><span class="p">,</span> <span class="n">s</span><span class="p">],</span> <span class="n">records</span><span class="o">=</span><span class="n">demand</span><span class="o">.</span><span class="n">T</span><span class="o">.</span><span class="n">stack</span><span class="p">()</span><span class="o">.</span><span class="n">reset_index</span><span class="p">(),</span> <span class="n">description</span><span class="o">=</span><span class="s2">"demand"</span><span class="p">)</span>
+
+    <span class="c1"># first stage variables and constraints</span>
+    <span class="n">seats</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Variable</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"seats"</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="s2">"integer"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="n">c</span><span class="p">)</span>
+    <span class="n">plane_seats</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Equation</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"plane_seats"</span><span class="p">,</span> <span class="n">definition</span><span class="o">=</span><span class="n">gp</span><span class="o">.</span><span class="n">Sum</span><span class="p">(</span><span class="n">c</span><span class="p">,</span> <span class="n">f</span><span class="p">[</span><span class="n">c</span><span class="p">]</span> <span class="o">*</span> <span class="n">seats</span><span class="p">[</span><span class="n">c</span><span class="p">])</span> <span class="o">&lt;=</span> <span class="n">capacity</span><span class="p">)</span>
+
+    <span class="c1"># Scenario-specific bounds deactivate each service row completely.</span>
+    <span class="n">bigM_F</span> <span class="o">=</span> <span class="n">z</span><span class="p">[</span><span class="s2">"F"</span><span class="p">,</span> <span class="n">s</span><span class="p">]</span>
+    <span class="n">bigM_FB</span> <span class="o">=</span> <span class="n">z</span><span class="p">[</span><span class="s2">"F"</span><span class="p">,</span> <span class="n">s</span><span class="p">]</span> <span class="o">+</span> <span class="n">z</span><span class="p">[</span><span class="s2">"B"</span><span class="p">,</span> <span class="n">s</span><span class="p">]</span>
+
+    <span class="c1"># second stage variable and constraints</span>
+    <span class="n">tickets</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Variable</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"tickets"</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="s2">"integer"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="p">[</span><span class="n">c</span><span class="p">,</span> <span class="n">s</span><span class="p">])</span>
+    <span class="n">first_class</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Variable</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"first_class"</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="s2">"binary"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="n">s</span><span class="p">)</span>
+    <span class="n">business_class</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Variable</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"business_class"</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="s2">"binary"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="n">s</span><span class="p">)</span>
+
+    <span class="n">demand_limits</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Equation</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"demand_limits"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="p">[</span><span class="n">c</span><span class="p">,</span> <span class="n">s</span><span class="p">])</span>
+    <span class="n">demand_limits</span><span class="p">[</span><span class="n">c</span><span class="p">,</span> <span class="n">s</span><span class="p">]</span> <span class="o">=</span> <span class="n">tickets</span><span class="p">[</span><span class="n">c</span><span class="p">,</span> <span class="n">s</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="n">z</span><span class="p">[</span><span class="n">c</span><span class="p">,</span> <span class="n">s</span><span class="p">]</span>
+
+    <span class="n">seat_limits</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Equation</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"seat_limits"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="p">[</span><span class="n">c</span><span class="p">,</span> <span class="n">s</span><span class="p">])</span>
+    <span class="n">seat_limits</span><span class="p">[</span><span class="n">c</span><span class="p">,</span> <span class="n">s</span><span class="p">]</span> <span class="o">=</span> <span class="n">tickets</span><span class="p">[</span><span class="n">c</span><span class="p">,</span> <span class="n">s</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="n">seats</span><span class="p">[</span><span class="n">c</span><span class="p">]</span>
+
+    <span class="n">first_class_loyalty</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Equation</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"first_class_loyalty"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="n">s</span><span class="p">)</span>
+    <span class="n">first_class_loyalty</span><span class="p">[</span><span class="n">s</span><span class="p">]</span> <span class="o">=</span> <span class="n">seats</span><span class="p">[</span><span class="s2">"F"</span><span class="p">]</span> <span class="o">+</span> <span class="n">bigM_F</span> <span class="o">*</span> <span class="n">first_class</span><span class="p">[</span><span class="n">s</span><span class="p">]</span> <span class="o">&gt;=</span> <span class="n">z</span><span class="p">[</span><span class="s2">"F"</span><span class="p">,</span> <span class="n">s</span><span class="p">]</span>
+
+    <span class="n">first_class_loyalty_rate</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Equation</span><span class="p">(</span>
+        <span class="n">m</span><span class="p">,</span>
+        <span class="s2">"first_class_loyalty_rate"</span><span class="p">,</span>
+        <span class="n">definition</span><span class="o">=</span><span class="n">gp</span><span class="o">.</span><span class="n">Sum</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">first_class</span><span class="p">[</span><span class="n">s</span><span class="p">])</span> <span class="o">&lt;=</span> <span class="mf">0.02</span> <span class="o">*</span> <span class="n">gp</span><span class="o">.</span><span class="n">Card</span><span class="p">(</span><span class="n">s</span><span class="p">),</span>
+    <span class="p">)</span>
+
+    <span class="n">business_class_loyalty</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Equation</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"business_class_loyalty"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="n">s</span><span class="p">)</span>
+    <span class="n">business_class_loyalty</span><span class="p">[</span><span class="n">s</span><span class="p">]</span> <span class="o">=</span> <span class="n">seats</span><span class="p">[</span><span class="s2">"F"</span><span class="p">]</span> <span class="o">+</span> <span class="n">seats</span><span class="p">[</span><span class="s2">"B"</span><span class="p">]</span> <span class="o">+</span> <span class="n">bigM_FB</span> <span class="o">*</span> <span class="n">business_class</span><span class="p">[</span><span class="n">s</span><span class="p">]</span> <span class="o">&gt;=</span> <span class="n">z</span><span class="p">[</span><span class="s2">"B"</span><span class="p">,</span> <span class="n">s</span><span class="p">]</span> <span class="o">+</span> <span class="n">z</span><span class="p">[</span><span class="s2">"F"</span><span class="p">,</span> <span class="n">s</span><span class="p">]</span>
+
+    <span class="n">business_class_loyalty_rate</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Equation</span><span class="p">(</span>
+        <span class="n">m</span><span class="p">,</span>
+        <span class="s2">"business_class_loyalty_rate"</span><span class="p">,</span>
+        <span class="n">definition</span><span class="o">=</span><span class="n">gp</span><span class="o">.</span><span class="n">Sum</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">business_class</span><span class="p">[</span><span class="n">s</span><span class="p">])</span> <span class="o">&lt;=</span> <span class="mf">0.05</span> <span class="o">*</span> <span class="n">gp</span><span class="o">.</span><span class="n">Card</span><span class="p">(</span><span class="n">s</span><span class="p">),</span>
+    <span class="p">)</span>
+
+    <span class="k">return</span> <span class="n">gp</span><span class="o">.</span><span class="n">Model</span><span class="p">(</span>
+        <span class="n">m</span><span class="p">,</span>
+        <span class="s2">"aircraft_final"</span><span class="p">,</span>
+        <span class="n">equations</span><span class="o">=</span><span class="p">[</span>
+            <span class="n">plane_seats</span><span class="p">,</span>
+            <span class="n">demand_limits</span><span class="p">,</span>
+            <span class="n">seat_limits</span><span class="p">,</span>
+            <span class="n">first_class_loyalty</span><span class="p">,</span>
+            <span class="n">first_class_loyalty_rate</span><span class="p">,</span>
+            <span class="n">business_class_loyalty</span><span class="p">,</span>
+            <span class="n">business_class_loyalty_rate</span><span class="p">,</span>
+        <span class="p">],</span>
+        <span class="n">problem</span><span class="o">=</span><span class="s2">"MIP"</span><span class="p">,</span>
+        <span class="n">sense</span><span class="o">=</span><span class="s2">"max"</span><span class="p">,</span>
+        <span class="n">objective</span><span class="o">=</span><span class="n">expected_revenue</span><span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="n">tickets</span><span class="p">),</span>
+    <span class="p">)</span>
+
+
+<span class="c1"># create model</span>
+<span class="n">model</span> <span class="o">=</span> <span class="n">aircraft_final</span><span class="p">(</span><span class="n">demand_saa</span><span class="p">)</span>
+<span class="n">model</span><span class="o">.</span><span class="n">solve</span><span class="p">(</span><span class="n">solver</span><span class="o">=</span><span class="n">SOLVER</span><span class="p">)</span>
+<span class="k">assert</span> <span class="n">model</span><span class="o">.</span><span class="n">status</span> <span class="o">==</span> <span class="n">gp</span><span class="o">.</span><span class="n">ModelStatus</span><span class="o">.</span><span class="n">OptimalGlobal</span>
+<span class="n">seats</span> <span class="o">=</span> <span class="n">get_seats</span><span class="p">(</span><span class="n">model</span><span class="p">)</span>
+<span class="n">seat_report_saa</span><span class="p">(</span><span class="n">seats</span><span class="p">,</span> <span class="n">demand_saa</span><span class="p">)</span>
+
+<span class="c1"># Check the actual sample violations, independently of the indicator values.</span>
+<span class="n">first_violations</span> <span class="o">=</span> <span class="p">(</span><span class="n">demand_saa</span><span class="p">[</span><span class="s2">"F"</span><span class="p">]</span> <span class="o">&gt;</span> <span class="n">seats</span><span class="p">[</span><span class="s2">"F"</span><span class="p">]</span> <span class="o">+</span> <span class="mf">1e-6</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
+<span class="n">combined_violations</span> <span class="o">=</span> <span class="p">(</span><span class="n">demand_saa</span><span class="p">[</span><span class="s2">"F"</span><span class="p">]</span> <span class="o">+</span> <span class="n">demand_saa</span><span class="p">[</span><span class="s2">"B"</span><span class="p">]</span> <span class="o">&gt;</span> <span class="n">seats</span><span class="p">[</span><span class="s2">"F"</span><span class="p">]</span> <span class="o">+</span> <span class="n">seats</span><span class="p">[</span><span class="s2">"B"</span><span class="p">]</span> <span class="o">+</span> <span class="mf">1e-6</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
+<span class="k">assert</span> <span class="n">first_violations</span> <span class="o">&lt;=</span> <span class="mf">0.02</span> <span class="o">*</span> <span class="nb">len</span><span class="p">(</span><span class="n">demand_saa</span><span class="p">)</span> <span class="o">+</span> <span class="mf">1e-6</span>
+<span class="k">assert</span> <span class="n">combined_violations</span> <span class="o">&lt;=</span> <span class="mf">0.05</span> <span class="o">*</span> <span class="nb">len</span><span class="p">(</span><span class="n">demand_saa</span><span class="p">)</span> <span class="o">+</span> <span class="mf">1e-6</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Sample first-class service: </span><span class="si">{</span><span class="mi">1</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">first_violations</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="nb">len</span><span class="p">(</span><span class="n">demand_saa</span><span class="p">)</span><span class="si">:</span><span class="s2">.1%</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Sample combined service: </span><span class="si">{</span><span class="mi">1</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">combined_violations</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="nb">len</span><span class="p">(</span><span class="n">demand_saa</span><span class="p">)</span><span class="si">:</span><span class="s2">.1%</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Seat Allocation
+</pre></div>
+</div>
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>F</th>
+      <th>B</th>
+      <th>E</th>
+      <th>TOTAL</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>seat allocation</th>
+      <td>20.0</td>
+      <td>36.0</td>
+      <td>106.0</td>
+      <td>162.0</td>
+    </tr>
+    <tr>
+      <th>economy equivalent seat allocation</th>
+      <td>40.0</td>
+      <td>54.0</td>
+      <td>106.0</td>
+      <td>200.0</td>
+    </tr>
+  </tbody>
+</table>
+</div></div><div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Mean Tickets Sold
+</pre></div>
+</div>
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>F     11.549
+B     27.145
+E    106.000
+dtype: float64
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Mean Seats not Sold
+</pre></div>
+</div>
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>F    8.451
+B    8.855
+E    0.000
+dtype: float64
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Mean Spillage (Unfulfilled Demand)
+</pre></div>
+</div>
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>F     0.028
+B     0.532
+E    68.271
+dtype: float64
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Expected Revenue (in units of economy ticket price): 194.94
+Sample first-class service: 98.4%
+Sample combined service: 95.3%
+</pre></div>
+</div>
+<img alt="../../_images/640b75add4b9e4f659dc15b3eadee3d8550faec239598aa8fcd18cc4b2aeb542.png" src="../../_images/640b75add4b9e4f659dc15b3eadee3d8550faec239598aa8fcd18cc4b2aeb542.png" />
+<img alt="../../_images/5618bbf811b784b6f2e9cd82da37c701868937c34ee248a2391870ce5426daf1.png" src="../../_images/5618bbf811b784b6f2e9cd82da37c701868937c34ee248a2391870ce5426daf1.png" />
+</div>
+</div>
+<p><strong>Exercise</strong></p>
+<p>Solve Model 6 with <span class="math notranslate nohighlight">\(\rho_{FB}=-0.6\)</span>, <span class="math notranslate nohighlight">\(0\)</span> and <span class="math notranslate nohighlight">\(0.6\)</span>, keeping <span class="math notranslate nohighlight">\(\rho_{FE}=0.2\)</span> and <span class="math notranslate nohighlight">\(\rho_{BE}=0.4\)</span>. All three correlation matrices are positive definite. Repeat the comparison with several seeds, using Cholesky sampling. How do the combined first- and business-class seats and the sample expected revenue change? Explain the effect using the variance of <span class="math notranslate nohighlight">\(z_F+z_B\)</span>, and distinguish this service-level effect from sampling variation in Models 4 and 5.</p>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./notebooks/10"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="10.00.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">10. Two-stage problems</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="02-two-stage-production-planning.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">10.2 Two-stage production planning using column-and-constraint generation</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#preamble-install-gamspy-and-a-solver">Preamble: Install GAMSPy and a solver</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#problem-description">Problem description</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#attribution">Attribution</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#problem-data">Problem data</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#analytics">Analytics</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#model-1-deterministic-solution-for-the-average-demand-scenario">Model 1. Deterministic solution for the average demand scenario</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#model-2-two-stage-stochastic-optimization-and-its-extensive-form">Model 2. Two-stage stochastic optimization and its extensive form</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#model-3-adding-chance-constraints">Model 3. Adding chance constraints</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#model-4-solving-the-case-of-continuous-demand-distributions-using-the-saa-method">Model 4. Solving the case of continuous demand distributions using the SAA method</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#scenario-generation-uncorrelated-case">Scenario generation (uncorrelated case)</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#model-5-adding-correlations-between-different-demand-types">Model 5. Adding correlations between different demand types</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#model-6-tackling-chance-constraints-using-saa-in-the-case-of-correlated-demand">Model 6. Tackling chance constraints using SAA in the case of correlated demand</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Adapted from the companion notebooks of the MO Book Group
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2022–2026.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

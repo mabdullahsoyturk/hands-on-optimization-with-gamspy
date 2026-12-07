@@ -1,0 +1,1393 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>3.5 Machine scheduling &#8212; Hands-On Mathematical Optimization with GAMSPy</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="../../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=f281be69"></script>
+    <script src="../../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../../_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'notebooks/03/05-machine-scheduling';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="3.6 Facility location problem" href="06-facility-location.html" />
+    <link rel="prev" title="3.4 Production model using disjunctions" href="04-simple-production-model-gdp.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../intro.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">Hands-On Mathematical Optimization with GAMSPy</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../../intro.html">
+                    Hands-On Mathematical Optimization with GAMSPy
+                </a>
+            </li>
+        </ul>
+        <ul class="current nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../01/01.00.html">1. Mathematical optimization</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../01/01-production-planning.html">1.1 A first production planning problem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../01/02-production-planning-basic.html">1.2 A basic GAMSPy model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../01/03-production-planning-advanced.html">1.3 A data-driven GAMSPy model</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../02/02.00.html">2. Linear optimization</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../02/01-bim.html">2.1 BIM production planning using linear optimization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../02/02-lad-regression.html">2.2 Least absolute deviation (LAD) regression</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../02/03-mad-portfolio-optimization.html">2.3 Mean absolute deviation (MAD) portfolio optimization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../02/04-bim-maxmin.html">2.4 BIM production for worst case</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../02/05-bim-fractional.html">2.5 BIM production variants</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../02/06-bim-dual.html">2.6 Dual of the BIM production problem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../02/07-bim-demand-forecast.html">2.7 BIM production using demand forecasts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../02/08-L1-regression-wine-quality.html">Extra material: Wine quality prediction with <span class="math notranslate nohighlight">\(L_1\)</span> regression</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../02/09-production-facility-worst-case.html">Extra material: Multi-product facility production</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="03.00.html">3. Mixed-integer linear optimization</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="01-bim-perturbed.html">3.1 BIM production with perturbed data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="02-shift-scheduling.html">3.2 Workforce shift scheduling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="03-recharging-electric-vehicle.html">3.3 Recharging strategy for an electric vehicle</a></li>
+<li class="toctree-l2"><a class="reference internal" href="04-simple-production-model-gdp.html">3.4 Production model using disjunctions</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">3.5 Machine scheduling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="06-facility-location.html">3.6 Facility location problem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="07-bim-production-revisited.html">3.7 BIM production revisited</a></li>
+<li class="toctree-l2"><a class="reference internal" href="08-cryptarithms.html">Extra material: Cryptarithms puzzle</a></li>
+<li class="toctree-l2"><a class="reference internal" href="09-strip-packing.html">Extra material: Strip packing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="10-job-shop-scheduling.html">Extra material: Job shop scheduling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="11-maintenance-planning.html">Extra material: Maintenance planning</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../04/04.00.html">4. Network optimization</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../04/01-dinner-seat-allocation.html">4.1 Dinner seating arrangement</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../04/02-mincost-flow.html">4.2 Minimum-cost flow problem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../04/03-gasoline-distribution.html">4.3 Gasoline distribution</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../04/04-exam-room-scheduling.html">4.4 Exam room scheduling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../04/05-cryptocurrency-arbitrage.html">4.5 Cryptocurrency arbitrage search</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../04/06-power-network.html">Extra material: Energy dispatch problem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../04/07-forex-arbitrage.html">Extra material: Forex arbitrage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../04/08-traveling-salesman-problem.html">Extra material: Traveling salesman problem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../04/09-shortest-path-road-networks.html">Extra material: Shortest path problem in real life</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../05/05.00.html">5. Convex optimization</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../05/01-milk-pooling.html">5.1 Milk pooling and blending</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../05/02-ols-regression.html">5.2 Ordinary least squares (OLS) regression</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../05/03-markowitz-portfolio.html">5.3 Markowitz portfolio optimization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../05/04-svm-binary-classification.html">5.4 Support vector machines for binary classification</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../05/05-refinery-production.html">Extra material: Refinery production and shadow pricing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../05/06-cutting-stock.html">Extra material: Cutting stock</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../06/06.00.html">6. Conic optimization</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../06/01-economic-order-quantity.html">6.1 Economic order quantity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../06/02-kelly-criterion.html">6.2 The Kelly criterion</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../06/03-markowitz-portfolio-revisited.html">6.3 Markowitz portfolio optimization revisited</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../06/04-building-insulation.html">6.4 Optimal design of multilayered building insulation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../06/05-svm-conic.html">Extra material: Support vector machines with conic optimization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../06/06-investment-wheel.html">Extra material: Luenberger’s investment wheel</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../06/07-optimal-growth-portfolios.html">Extra material: Optimal growth portfolios with risk aversion</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../07/07.00.html">7. Accounting for uncertainty: Optimization meets reality</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../07/01-fleet-assignment.html">7.1 Fleet assignment problem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../07/02-bim-robustness-analysis.html">7.2 Robustness analysis of BIM production plan via simulations</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../08/08.00.html">8. Robust optimization: Single-stage problems</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../08/01-bim-robust-optimization.html">8.1 Robust BIM microchip production problem</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../09/09.00.html">9. Stochastic optimization: Single-stage problems</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../09/01-markowitz-portfolio-with-chance-constraint.html">9.1 Markowitz portfolio optimization with chance constraints</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../09/02-pop-up-shop.html">9.2 Pop-up shop</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../09/03-seafood-distribution-center.html">9.3 Stock optimization for seafood distribution center</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../09/04-economic-dispatch.html">9.4 Economic dispatch in renewable energy systems using chance constraints</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../10/10.00.html">10. Two-stage problems</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../10/01-aircraft-seat-allocation.html">10.1 Aircraft seat allocation problem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../10/02-two-stage-production-planning.html">10.2 Two-stage production planning using column-and-constraint generation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../10/03-opf-linear-decision-rule.html">10.3 Optimal power flow problem with recourse actions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../10/04-farmer-problem.html">Extra material: The farmer’s problem and its variants</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../10/05-opf-wind-curtailment.html">Extra material: Two-stage energy dispatch optimization with wind curtailment</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../appendix/appendix.html">Appendix: Working with GAMSPy</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../appendix/installing-gamspy-and-solvers.html">Solvers used in this book</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../appendix/gamspy-style-guide.html">GAMSPy style guide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../appendix/functional-programming-gamspy.html">Functional programming with GAMSPy</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../genindex.html">Index</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../../_sources/notebooks/03/05-machine-scheduling.ipynb" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>3.5 Machine scheduling</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#preamble-install-gamspy-and-a-solver">Preamble: Install GAMSPy and a solver</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#problem-description">Problem description</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#job-data">Job data</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#schedule-data">Schedule data</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gantt-chart">Gantt chart</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#empirical-scheduling-rules">Empirical scheduling rules</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#first-in-first-out-fifo">First-in, first-out (FIFO)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#earliest-due-date-edd">Earliest due date (EDD)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#shortest-processing-time-spt">Shortest processing time (SPT)</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#optimal-scheduling-using-disjunctive-programming">Optimal scheduling using disjunctive programming</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="machine-scheduling">
+<span id="index-5"></span><span id="index-4"></span><span id="index-3"></span><span id="index-2"></span><span id="index-1"></span><span id="index-0"></span><h1>3.5 Machine scheduling<a class="headerlink" href="#machine-scheduling" title="Link to this heading">#</a></h1>
+<section id="preamble-install-gamspy-and-a-solver">
+<h2>Preamble: Install GAMSPy and a solver<a class="headerlink" href="#preamble-install-gamspy-and-a-solver" title="Link to this heading">#</a></h2>
+<p>If run on Google Colab, the following cell installs GAMSPy and the HiGHS solver, while, if run elsewhere, it assumes GAMSPy and HiGHS have been previously installed. It then selects HiGHS as the solver, stored in a global variable <code class="docutils literal notranslate"><span class="pre">SOLVER</span></code> for later use. See <a class="reference internal" href="../appendix/installing-gamspy-and-solvers.html"><span class="std std-doc">Solvers used in this book</span></a> for installation, licensing and the available solvers.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+
+<span class="k">if</span> <span class="s2">"google.colab"</span> <span class="ow">in</span> <span class="n">sys</span><span class="o">.</span><span class="n">modules</span><span class="p">:</span>
+    <span class="o">%</span><span class="k">pip</span> install gamspy &gt;/dev/null 2&gt;/dev/null
+    <span class="o">!</span>gamspy<span class="w"> </span>install<span class="w"> </span>solver<span class="w"> </span>highs<span class="w"> </span>&gt;/dev/null<span class="w"> </span><span class="m">2</span>&gt;/dev/null
+
+<span class="n">SOLVER</span> <span class="o">=</span> <span class="s2">"highs"</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">gamspy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">gp</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">matplotlib.lines</span><span class="w"> </span><span class="kn">import</span> <span class="n">Line2D</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="problem-description">
+<h2>Problem description<a class="headerlink" href="#problem-description" title="Link to this heading">#</a></h2>
+<p>“Which job should be done next?” is a question one faces in modern life, whether for a busy student working on course assignments, a courier delivering packages, a server waiting on tables in a busy restaurant, a computer processing threads, or a machine on a complex assembly line. There are well-known empirical rules or heuristics to address this question, including “first in, first out”, “last in, first out”, or “shortest job first”.</p>
+<p>This notebook models and solves single-machine scheduling problems using disjunctive programming in GAMSPy. Data for the example problem is from Chapter 5 of the book by Christelle Guéret, Christian Prins, Marc Sevaux titled <a class="reference external" href="https://www2.isye.gatech.edu/~sahmed/isye3133b/XpressBook.pdf">Applications of Optimization with Xpress-MP</a> (Dash Optimization, 2000).</p>
+<p>Consider the problem of scheduling a set of jobs on a single machine given the release time, duration, and due time for each job. Our goal is to find a sequence of the jobs on the machine that meets the due dates. If no such schedule exists, then the objective is to find the least bad schedule that minimizes a designated performance metric.</p>
+<section id="job-data">
+<h3>Job data<a class="headerlink" href="#job-data" title="Link to this heading">#</a></h3>
+<p>The data is given as a Pandas dataframe in which each row corresponds to a job, its release time, duration, and due date.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">jobs</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span>
+    <span class="p">{</span>
+        <span class="s2">"A"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"release"</span><span class="p">:</span> <span class="mi">2</span><span class="p">,</span> <span class="s2">"duration"</span><span class="p">:</span> <span class="mi">5</span><span class="p">,</span> <span class="s2">"due"</span><span class="p">:</span> <span class="mi">10</span><span class="p">},</span>
+        <span class="s2">"B"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"release"</span><span class="p">:</span> <span class="mi">5</span><span class="p">,</span> <span class="s2">"duration"</span><span class="p">:</span> <span class="mi">6</span><span class="p">,</span> <span class="s2">"due"</span><span class="p">:</span> <span class="mi">21</span><span class="p">},</span>
+        <span class="s2">"C"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"release"</span><span class="p">:</span> <span class="mi">4</span><span class="p">,</span> <span class="s2">"duration"</span><span class="p">:</span> <span class="mi">8</span><span class="p">,</span> <span class="s2">"due"</span><span class="p">:</span> <span class="mi">15</span><span class="p">},</span>
+        <span class="s2">"D"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"release"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">"duration"</span><span class="p">:</span> <span class="mi">4</span><span class="p">,</span> <span class="s2">"due"</span><span class="p">:</span> <span class="mi">10</span><span class="p">},</span>
+        <span class="s2">"E"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"release"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">"duration"</span><span class="p">:</span> <span class="mi">2</span><span class="p">,</span> <span class="s2">"due"</span><span class="p">:</span> <span class="mi">5</span><span class="p">},</span>
+        <span class="s2">"F"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"release"</span><span class="p">:</span> <span class="mi">8</span><span class="p">,</span> <span class="s2">"duration"</span><span class="p">:</span> <span class="mi">3</span><span class="p">,</span> <span class="s2">"due"</span><span class="p">:</span> <span class="mi">15</span><span class="p">},</span>
+        <span class="s2">"G"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"release"</span><span class="p">:</span> <span class="mi">9</span><span class="p">,</span> <span class="s2">"duration"</span><span class="p">:</span> <span class="mi">2</span><span class="p">,</span> <span class="s2">"due"</span><span class="p">:</span> <span class="mi">22</span><span class="p">},</span>
+    <span class="p">}</span>
+<span class="p">)</span><span class="o">.</span><span class="n">T</span>
+<span class="n">display</span><span class="p">(</span><span class="n">jobs</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>release</th>
+      <th>duration</th>
+      <th>due</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>A</th>
+      <td>2</td>
+      <td>5</td>
+      <td>10</td>
+    </tr>
+    <tr>
+      <th>B</th>
+      <td>5</td>
+      <td>6</td>
+      <td>21</td>
+    </tr>
+    <tr>
+      <th>C</th>
+      <td>4</td>
+      <td>8</td>
+      <td>15</td>
+    </tr>
+    <tr>
+      <th>D</th>
+      <td>0</td>
+      <td>4</td>
+      <td>10</td>
+    </tr>
+    <tr>
+      <th>E</th>
+      <td>0</td>
+      <td>2</td>
+      <td>5</td>
+    </tr>
+    <tr>
+      <th>F</th>
+      <td>8</td>
+      <td>3</td>
+      <td>15</td>
+    </tr>
+    <tr>
+      <th>G</th>
+      <td>9</td>
+      <td>2</td>
+      <td>22</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+</section>
+<section id="schedule-data">
+<h3>Schedule data<a class="headerlink" href="#schedule-data" title="Link to this heading">#</a></h3>
+<p>A schedule is also represented here by a Pandas dataframe indexed by job names. The columns indicate the start, finish, and the amount by which each job is past due. The following function creates the schedule corresponding to the scenario in which jobs are executed in the order given by the <code class="docutils literal notranslate"><span class="pre">jobs</span></code> dataframe.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">schedule_jobs</span><span class="p">(</span><span class="n">jobs</span><span class="p">,</span> <span class="n">seq</span><span class="p">):</span>
+    <span class="n">schedule</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">index</span><span class="o">=</span><span class="n">jobs</span><span class="o">.</span><span class="n">index</span><span class="p">)</span>
+    <span class="n">t</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="k">for</span> <span class="n">job</span> <span class="ow">in</span> <span class="n">seq</span><span class="p">:</span>
+        <span class="n">t</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="n">jobs</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">job</span><span class="p">][</span><span class="s2">"release"</span><span class="p">])</span>
+        <span class="n">schedule</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">job</span><span class="p">,</span> <span class="s2">"start"</span><span class="p">]</span> <span class="o">=</span> <span class="n">t</span>
+        <span class="n">t</span> <span class="o">+=</span> <span class="n">jobs</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">job</span><span class="p">,</span> <span class="s2">"duration"</span><span class="p">]</span>
+        <span class="n">schedule</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">job</span><span class="p">,</span> <span class="s2">"finish"</span><span class="p">]</span> <span class="o">=</span> <span class="n">t</span>
+        <span class="n">schedule</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">job</span><span class="p">,</span> <span class="s2">"past"</span><span class="p">]</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">t</span> <span class="o">-</span> <span class="n">jobs</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">job</span><span class="p">,</span> <span class="s2">"due"</span><span class="p">])</span>
+
+    <span class="k">return</span> <span class="n">schedule</span>
+
+
+<span class="n">schedule</span> <span class="o">=</span> <span class="n">schedule_jobs</span><span class="p">(</span><span class="n">jobs</span><span class="p">,</span> <span class="n">jobs</span><span class="o">.</span><span class="n">index</span><span class="p">)</span>
+<span class="n">schedule</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>start</th>
+      <th>finish</th>
+      <th>past</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>A</th>
+      <td>2.0</td>
+      <td>7.0</td>
+      <td>0.0</td>
+    </tr>
+    <tr>
+      <th>B</th>
+      <td>7.0</td>
+      <td>13.0</td>
+      <td>0.0</td>
+    </tr>
+    <tr>
+      <th>C</th>
+      <td>13.0</td>
+      <td>21.0</td>
+      <td>6.0</td>
+    </tr>
+    <tr>
+      <th>D</th>
+      <td>21.0</td>
+      <td>25.0</td>
+      <td>15.0</td>
+    </tr>
+    <tr>
+      <th>E</th>
+      <td>25.0</td>
+      <td>27.0</td>
+      <td>22.0</td>
+    </tr>
+    <tr>
+      <th>F</th>
+      <td>27.0</td>
+      <td>30.0</td>
+      <td>15.0</td>
+    </tr>
+    <tr>
+      <th>G</th>
+      <td>30.0</td>
+      <td>32.0</td>
+      <td>10.0</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+</section>
+<section id="gantt-chart">
+<h3>Gantt chart<a class="headerlink" href="#gantt-chart" title="Link to this heading">#</a></h3>
+<p>A classical way of visualizing scheduling data is a Gantt chart. The next cell defines a function <code class="docutils literal notranslate"><span class="pre">gantt</span></code> that plots a Gantt chart given jobs and schedule information.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">gantt</span><span class="p">(</span><span class="n">jobs</span><span class="p">,</span> <span class="n">schedule</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="s2">""</span><span class="p">):</span>
+    <span class="n">w</span> <span class="o">=</span> <span class="mf">0.25</span>  <span class="c1"># bar width</span>
+
+    <span class="n">plt</span><span class="o">.</span><span class="n">rcParams</span><span class="o">.</span><span class="n">update</span><span class="p">({</span><span class="s2">"font.size"</span><span class="p">:</span> <span class="mi">13</span><span class="p">})</span>
+    <span class="n">_</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">13</span><span class="p">,</span> <span class="mf">0.7</span> <span class="o">*</span> <span class="nb">len</span><span class="p">(</span><span class="n">jobs</span><span class="o">.</span><span class="n">index</span><span class="p">)))</span>
+
+    <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">job</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">jobs</span><span class="o">.</span><span class="n">index</span><span class="p">):</span>
+        <span class="n">r</span> <span class="o">=</span> <span class="n">jobs</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">job</span><span class="p">,</span> <span class="s2">"release"</span><span class="p">]</span>
+        <span class="n">d</span> <span class="o">=</span> <span class="n">jobs</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">job</span><span class="p">,</span> <span class="s2">"due"</span><span class="p">]</span>
+        <span class="n">s</span> <span class="o">=</span> <span class="n">schedule</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">job</span><span class="p">,</span> <span class="s2">"start"</span><span class="p">]</span>
+        <span class="n">f</span> <span class="o">=</span> <span class="n">schedule</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">job</span><span class="p">,</span> <span class="s2">"finish"</span><span class="p">]</span>
+
+        <span class="c1"># Show job release-due window</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">fill_between</span><span class="p">([</span><span class="n">r</span><span class="p">,</span> <span class="n">d</span><span class="p">],</span> <span class="p">[</span><span class="o">-</span><span class="n">k</span> <span class="o">-</span> <span class="n">w</span><span class="p">,</span> <span class="o">-</span><span class="n">k</span> <span class="o">-</span> <span class="n">w</span><span class="p">],</span> <span class="p">[</span><span class="o">-</span><span class="n">k</span> <span class="o">+</span> <span class="n">w</span><span class="p">,</span> <span class="o">-</span><span class="n">k</span> <span class="o">+</span> <span class="n">w</span><span class="p">],</span> <span class="n">lw</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"k"</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.2</span><span class="p">)</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">([</span><span class="n">r</span><span class="p">,</span> <span class="n">r</span><span class="p">,</span> <span class="n">d</span><span class="p">,</span> <span class="n">d</span><span class="p">,</span> <span class="n">r</span><span class="p">],</span> <span class="p">[</span><span class="o">-</span><span class="n">k</span> <span class="o">-</span> <span class="n">w</span><span class="p">,</span> <span class="o">-</span><span class="n">k</span> <span class="o">+</span> <span class="n">w</span><span class="p">,</span> <span class="o">-</span><span class="n">k</span> <span class="o">+</span> <span class="n">w</span><span class="p">,</span> <span class="o">-</span><span class="n">k</span> <span class="o">-</span> <span class="n">w</span><span class="p">,</span> <span class="o">-</span><span class="n">k</span> <span class="o">-</span> <span class="n">w</span><span class="p">],</span> <span class="n">lw</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"k"</span><span class="p">)</span>
+
+        <span class="c1"># Show job start-finish window</span>
+        <span class="n">color</span> <span class="o">=</span> <span class="s2">"g"</span> <span class="k">if</span> <span class="n">f</span> <span class="o">&lt;=</span> <span class="n">d</span> <span class="k">else</span> <span class="s2">"r"</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">fill_between</span><span class="p">([</span><span class="n">s</span><span class="p">,</span> <span class="n">f</span><span class="p">],</span> <span class="p">[</span><span class="o">-</span><span class="n">k</span> <span class="o">-</span> <span class="n">w</span><span class="p">,</span> <span class="o">-</span><span class="n">k</span> <span class="o">-</span> <span class="n">w</span><span class="p">],</span> <span class="p">[</span><span class="o">-</span><span class="n">k</span> <span class="o">+</span> <span class="n">w</span><span class="p">,</span> <span class="o">-</span><span class="n">k</span> <span class="o">+</span> <span class="n">w</span><span class="p">],</span> <span class="n">color</span><span class="o">=</span><span class="n">color</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.6</span><span class="p">)</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">text</span><span class="p">(</span>
+            <span class="p">(</span><span class="n">s</span> <span class="o">+</span> <span class="n">f</span><span class="p">)</span> <span class="o">/</span> <span class="mf">2.0</span><span class="p">,</span>
+            <span class="o">-</span><span class="n">k</span><span class="p">,</span>
+            <span class="s2">"Job "</span> <span class="o">+</span> <span class="n">job</span><span class="p">,</span>
+            <span class="n">color</span><span class="o">=</span><span class="s2">"white"</span><span class="p">,</span>
+            <span class="n">weight</span><span class="o">=</span><span class="s2">"bold"</span><span class="p">,</span>
+            <span class="n">ha</span><span class="o">=</span><span class="s2">"center"</span><span class="p">,</span>
+            <span class="n">va</span><span class="o">=</span><span class="s2">"center"</span><span class="p">,</span>
+        <span class="p">)</span>
+
+        <span class="c1"># If past due</span>
+        <span class="k">if</span> <span class="n">f</span> <span class="o">&gt;</span> <span class="n">d</span><span class="p">:</span>
+            <span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">([</span><span class="n">d</span><span class="p">]</span> <span class="o">*</span> <span class="mi">2</span><span class="p">,</span> <span class="p">[</span><span class="o">-</span><span class="n">k</span> <span class="o">+</span> <span class="n">w</span><span class="p">,</span> <span class="o">-</span><span class="n">k</span> <span class="o">+</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">w</span><span class="p">],</span> <span class="n">lw</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"k"</span><span class="p">)</span>
+            <span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">([</span><span class="n">f</span><span class="p">]</span> <span class="o">*</span> <span class="mi">2</span><span class="p">,</span> <span class="p">[</span><span class="o">-</span><span class="n">k</span> <span class="o">+</span> <span class="n">w</span><span class="p">,</span> <span class="o">-</span><span class="n">k</span> <span class="o">+</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">w</span><span class="p">],</span> <span class="n">lw</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"k"</span><span class="p">)</span>
+            <span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">([</span><span class="n">d</span><span class="p">,</span> <span class="n">f</span><span class="p">],</span> <span class="p">[</span><span class="o">-</span><span class="n">k</span> <span class="o">+</span> <span class="mf">1.5</span> <span class="o">*</span> <span class="n">w</span><span class="p">]</span> <span class="o">*</span> <span class="mi">2</span><span class="p">,</span> <span class="n">solid_capstyle</span><span class="o">=</span><span class="s2">"butt"</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"k"</span><span class="p">)</span>
+            <span class="n">ax</span><span class="o">.</span><span class="n">text</span><span class="p">(</span>
+                <span class="n">f</span> <span class="o">+</span> <span class="mf">0.5</span><span class="p">,</span>
+                <span class="o">-</span><span class="n">k</span> <span class="o">+</span> <span class="mf">1.5</span> <span class="o">*</span> <span class="n">w</span><span class="p">,</span>
+                <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">schedule</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">job</span><span class="p">,</span><span class="w"> </span><span class="s1">'past'</span><span class="p">]</span><span class="si">}</span><span class="s2"> past due"</span><span class="p">,</span>
+                <span class="n">va</span><span class="o">=</span><span class="s2">"center"</span><span class="p">,</span>
+            <span class="p">)</span>
+
+    <span class="n">total_past_due</span> <span class="o">=</span> <span class="n">schedule</span><span class="p">[</span><span class="s2">"past"</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_ylim</span><span class="p">(</span><span class="o">-</span><span class="nb">len</span><span class="p">(</span><span class="n">jobs</span><span class="o">.</span><span class="n">index</span><span class="p">),</span> <span class="mi">1</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'Using the "</span><span class="si">{</span><span class="n">title</span><span class="si">}</span><span class="s1">" strategy, the total past due is </span><span class="si">{</span><span class="n">total_past_due</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">"Time"</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">"Jobs"</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_yticks</span><span class="p">([])</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">spines</span><span class="p">[</span><span class="s2">"right"</span><span class="p">]</span><span class="o">.</span><span class="n">set_visible</span><span class="p">(</span><span class="kc">False</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">spines</span><span class="p">[</span><span class="s2">"left"</span><span class="p">]</span><span class="o">.</span><span class="n">set_visible</span><span class="p">(</span><span class="kc">False</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">spines</span><span class="p">[</span><span class="s2">"top"</span><span class="p">]</span><span class="o">.</span><span class="n">set_visible</span><span class="p">(</span><span class="kc">False</span><span class="p">)</span>
+
+    <span class="n">custom_lines</span> <span class="o">=</span> <span class="p">[</span>
+        <span class="n">Line2D</span><span class="p">([</span><span class="mi">0</span><span class="p">],</span> <span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">c</span><span class="o">=</span><span class="s2">"k"</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.2</span><span class="p">),</span>
+        <span class="n">Line2D</span><span class="p">([</span><span class="mi">0</span><span class="p">],</span> <span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">c</span><span class="o">=</span><span class="s2">"g"</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.6</span><span class="p">),</span>
+        <span class="n">Line2D</span><span class="p">([</span><span class="mi">0</span><span class="p">],</span> <span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">c</span><span class="o">=</span><span class="s2">"r"</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.6</span><span class="p">),</span>
+    <span class="p">]</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span>
+        <span class="n">custom_lines</span><span class="p">,</span>
+        <span class="p">[</span><span class="s2">"Job release/due window"</span><span class="p">,</span> <span class="s2">"Completed on time"</span><span class="p">,</span> <span class="s2">"Completed past due"</span><span class="p">],</span>
+        <span class="n">bbox_to_anchor</span><span class="o">=</span><span class="p">(</span><span class="mf">1.05</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span>
+        <span class="n">loc</span><span class="o">=</span><span class="s2">"upper left"</span><span class="p">,</span>
+    <span class="p">)</span>
+
+    <span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+    <span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+
+
+<span class="n">gantt</span><span class="p">(</span><span class="n">jobs</span><span class="p">,</span> <span class="n">schedule</span><span class="p">,</span> <span class="s2">"job order"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Using the "job order" strategy, the total past due is 68.0
+</pre></div>
+</div>
+<img alt="../../_images/23107d6a1853dce0d4daccf9f7787cff4072adfea4b1f9794b47bb26b0872da2.png" src="../../_images/23107d6a1853dce0d4daccf9f7787cff4072adfea4b1f9794b47bb26b0872da2.png" />
+</div>
+</div>
+</section>
+</section>
+<section id="empirical-scheduling-rules">
+<h2>Empirical scheduling rules<a class="headerlink" href="#empirical-scheduling-rules" title="Link to this heading">#</a></h2>
+<p>To provide a comparison to scheduling using a MILO model, we first implement three well-known and accepted empirical rules for scheduling jobs on a single machine:</p>
+<ul class="simple">
+<li><p>First in, first out (FIFO)</p></li>
+<li><p>Earliest due date (EDD)</p></li>
+<li><p>Shortest processing time (SPT)</p></li>
+</ul>
+<p>The examples use stable sorting, so jobs tied on the selected criterion retain their order in the input table.</p>
+<section id="first-in-first-out-fifo">
+<h3>First-in, first-out (FIFO)<a class="headerlink" href="#first-in-first-out-fifo" title="Link to this heading">#</a></h3>
+<p>One of the most common scheduling rules is to execute jobs in the order they are released for processing, in other words “first-in, first-out” (FIFO). The following cell constructs and plots the FIFO schedule, showing each job’s start, finish and tardiness.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fifo</span> <span class="o">=</span> <span class="n">schedule_jobs</span><span class="p">(</span><span class="n">jobs</span><span class="p">,</span> <span class="n">jobs</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="n">by</span><span class="o">=</span><span class="s2">"release"</span><span class="p">,</span> <span class="n">kind</span><span class="o">=</span><span class="s2">"stable"</span><span class="p">)</span><span class="o">.</span><span class="n">index</span><span class="p">)</span>
+<span class="n">gantt</span><span class="p">(</span><span class="n">jobs</span><span class="p">,</span> <span class="n">fifo</span><span class="p">,</span> <span class="s2">"First in, First out"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Using the "First in, First out" strategy, the total past due is 31.0
+</pre></div>
+</div>
+<img alt="../../_images/09e4b6dbe043adc1c8310fec5a84349fc7e91a6a61207c7818e5091e96556ff3.png" src="../../_images/09e4b6dbe043adc1c8310fec5a84349fc7e91a6a61207c7818e5091e96556ff3.png" />
+</div>
+</div>
+</section>
+<section id="earliest-due-date-edd">
+<h3>Earliest due date (EDD)<a class="headerlink" href="#earliest-due-date-edd" title="Link to this heading">#</a></h3>
+<p>When due dates are known, a common scheduling rule is to prioritize jobs by due date. This strategy will be familiar to any student deciding which homework assignment to work on next.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">edd</span> <span class="o">=</span> <span class="n">schedule_jobs</span><span class="p">(</span><span class="n">jobs</span><span class="p">,</span> <span class="n">jobs</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="n">by</span><span class="o">=</span><span class="s2">"due"</span><span class="p">,</span> <span class="n">kind</span><span class="o">=</span><span class="s2">"stable"</span><span class="p">)</span><span class="o">.</span><span class="n">index</span><span class="p">)</span>
+<span class="n">gantt</span><span class="p">(</span><span class="n">jobs</span><span class="p">,</span> <span class="n">edd</span><span class="p">,</span> <span class="s2">"Earliest due date"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Using the "Earliest due date" strategy, the total past due is 27.0
+</pre></div>
+</div>
+<img alt="../../_images/735f6dc98bd6fa5fc7afff05f60394d8106854ddb855e779a370dd520dd8528b.png" src="../../_images/735f6dc98bd6fa5fc7afff05f60394d8106854ddb855e779a370dd520dd8528b.png" />
+</div>
+</div>
+</section>
+<section id="shortest-processing-time-spt">
+<h3>Shortest processing time (SPT)<a class="headerlink" href="#shortest-processing-time-spt" title="Link to this heading">#</a></h3>
+<p>When the job durations are known, another common scheduling rule is to prioritize jobs by their (remaining) processing time.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">spt</span> <span class="o">=</span> <span class="n">schedule_jobs</span><span class="p">(</span><span class="n">jobs</span><span class="p">,</span> <span class="n">jobs</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="n">by</span><span class="o">=</span><span class="s2">"duration"</span><span class="p">,</span> <span class="n">kind</span><span class="o">=</span><span class="s2">"stable"</span><span class="p">)</span><span class="o">.</span><span class="n">index</span><span class="p">)</span>
+<span class="n">gantt</span><span class="p">(</span><span class="n">jobs</span><span class="p">,</span> <span class="n">spt</span><span class="p">,</span> <span class="s2">"Shortest Processing Time"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Using the "Shortest Processing Time" strategy, the total past due is 51.0
+</pre></div>
+</div>
+<img alt="../../_images/d4d1f750b50c40fc8b6dec753b62ace5faf6cf41550ec14438c9fbbf00119691.png" src="../../_images/d4d1f750b50c40fc8b6dec753b62ace5faf6cf41550ec14438c9fbbf00119691.png" />
+</div>
+</div>
+</section>
+</section>
+<section id="optimal-scheduling-using-disjunctive-programming">
+<h2>Optimal scheduling using disjunctive programming<a class="headerlink" href="#optimal-scheduling-using-disjunctive-programming" title="Link to this heading">#</a></h2>
+<p>The modeling starts by defining the problem data.</p>
+<div align="center">
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Symbol</p></th>
+<th class="head text-left"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p><span class="math notranslate nohighlight">\(\text{release}_j\)</span></p></td>
+<td class="text-left"><p>when job <span class="math notranslate nohighlight">\(j\)</span> is available</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><span class="math notranslate nohighlight">\(\text{duration}_j\)</span></p></td>
+<td class="text-left"><p>how long job <span class="math notranslate nohighlight">\(j\)</span> takes</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><span class="math notranslate nohighlight">\(\text{due}_j\)</span></p></td>
+<td class="text-left"><p>when job <span class="math notranslate nohighlight">\(j\)</span> is due</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p>The essential decision variables are the times at which each job starts processing, but it is convenient to add auxiliary variables defining the times at which each job finishes and the amount by which each job is past due.</p>
+<div align="center">
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Symbol</p></th>
+<th class="head text-left"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p><span class="math notranslate nohighlight">\(\text{start}_j\)</span></p></td>
+<td class="text-left"><p>when job <span class="math notranslate nohighlight">\(j\)</span> starts</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><span class="math notranslate nohighlight">\(\text{finish}_j\)</span></p></td>
+<td class="text-left"><p>when job <span class="math notranslate nohighlight">\(j\)</span> finishes</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><span class="math notranslate nohighlight">\(\text{past}_j\)</span></p></td>
+<td class="text-left"><p>how long job <span class="math notranslate nohighlight">\(j\)</span> is past due</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p>Depending on application and circumstances, various objectives can be considered. Suitable objectives include the total number of late jobs, the longest past due interval, or the sum of all past due intervals. We consider an optimization problem that minimizes the sum of past due intervals, that is</p>
+<div class="math notranslate nohighlight">
+\[
+\min \sum_j \text{past}_j
+\]</div>
+<p>Constraints describe the required logical relationships among the decision variables. For example, a job cannot start until it is released for processing</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{align*}
+\text{start}_{j} &amp; \geq \text{release}_{j}\\
+\end{align*}
+\end{split}\]</div>
+<p>Once started, machine processing continues until the job is finished. The finish time for each job is compared to the due time, and any past due interval is stored in the <span class="math notranslate nohighlight">\(\text{past}_j\)</span> decision variable.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{align*}
+\text{finish}_j &amp; = \text{start}_j + \text{duration}_j \\
+\text{past}_{j} &amp; \geq \text{finish}_j - \text{due}_{j} \\
+\text{past}_{j} &amp; \geq 0
+\end{align*}
+\end{split}\]</div>
+<p>The final set of constraints requires that no pair of jobs be operating on the same machine at the same time. For this purpose, we consider each pair <span class="math notranslate nohighlight">\((i,j)\)</span> with <span class="math notranslate nohighlight">\(i&lt;j\)</span>, so that no pair is considered twice. Then for any unique pair <span class="math notranslate nohighlight">\(i\)</span> and <span class="math notranslate nohighlight">\(j\)</span>,  either <span class="math notranslate nohighlight">\(i\)</span> finishes before <span class="math notranslate nohighlight">\(j\)</span> starts, or <span class="math notranslate nohighlight">\(j\)</span> finishes before <span class="math notranslate nohighlight">\(i\)</span> starts. This is expressed as the family of disjunctions</p>
+<div class="math notranslate nohighlight">
+\[
+\begin{align*}
+\begin{bmatrix}
+\text{finish}_i \leq \text{start}_j
+\end{bmatrix}
+&amp; \veebar
+\begin{bmatrix}
+\text{finish}_j \leq \text{start}_i
+\end{bmatrix}
+&amp; \forall i &lt; j
+\end{align*}
+\]</div>
+<p>To pass the disjunctions to a MILO solver, each disjunct is given a binary indicator variable that equals 1 if the disjunct is selected: <span class="math notranslate nohighlight">\(\text{before}_{ij}\)</span> for “<span class="math notranslate nohighlight">\(i\)</span> finishes before <span class="math notranslate nohighlight">\(j\)</span> starts” and <span class="math notranslate nohighlight">\(\text{after}_{ij}\)</span> for “<span class="math notranslate nohighlight">\(j\)</span> finishes before <span class="math notranslate nohighlight">\(i\)</span> starts”. The exclusive or requires that exactly one of them is selected, and the constraint of each disjunct must hold only if its indicator variable is 1. These implications are written as big-M constraints:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{align*}
+\text{finish}_i &amp; \leq \text{start}_j + M (1 - \text{before}_{ij}) &amp; \forall i &lt; j \\
+\text{finish}_j &amp; \leq \text{start}_i + M (1 - \text{after}_{ij}) &amp; \forall i &lt; j \\
+\text{before}_{ij} + \text{after}_{ij} &amp; = 1 &amp; \forall i &lt; j \\
+\text{before}_{ij}, \text{after}_{ij} &amp; \in \{0, 1\} &amp; \forall i &lt; j.
+\end{align*}
+\end{split}\]</div>
+<p>All start and finish times are bounded by the time horizon <span class="math notranslate nohighlight">\(0 \leq \text{start}_j, \text{finish}_j \leq 100\)</span>. Therefore <span class="math notranslate nohighlight">\(\text{finish}_i - \text{start}_j \leq 100\)</span>, and <span class="math notranslate nohighlight">\(M = 100\)</span> is large enough to relax a constraint whose disjunct is not selected.</p>
+<p>In GAMSPy, the pairs <span class="math notranslate nohighlight">\(i &lt; j\)</span> are a two-dimensional set over the jobs and an alias of the jobs, defined with the condition <code class="docutils literal notranslate"><span class="pre">gp.Ord(i)</span> <span class="pre">&lt;</span> <span class="pre">gp.Ord(j)</span></code>. The function <code class="docutils literal notranslate"><span class="pre">gp.formulations.indicator(before[i,</span> <span class="pre">j],</span> <span class="pre">1,</span> <span class="pre">constraint,</span> <span class="pre">big_m=maxtime)</span></code> generates the big-M constraint of each disjunct, and the condition <code class="docutils literal notranslate"><span class="pre">.where[PAIRS[i,</span> <span class="pre">j]]</span></code> limits the constraints to the pairs.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">machine_schedule</span><span class="p">(</span><span class="n">jobs</span><span class="p">):</span>
+    <span class="n">m</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Container</span><span class="p">()</span>
+
+    <span class="c1"># Create a set of jobs using the dataframe index and a</span>
+    <span class="c1"># set of ordered pairs of distinct jobs (i,j) with i &lt; j</span>
+    <span class="n">JOBS</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Set</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"JOBS"</span><span class="p">,</span> <span class="n">records</span><span class="o">=</span><span class="n">jobs</span><span class="o">.</span><span class="n">index</span><span class="p">)</span>
+    <span class="n">i</span> <span class="o">=</span> <span class="n">JOBS</span>
+    <span class="n">j</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Alias</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"j"</span><span class="p">,</span> <span class="n">JOBS</span><span class="p">)</span>
+    <span class="n">PAIRS</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Set</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"PAIRS"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="p">[</span><span class="n">JOBS</span><span class="p">,</span> <span class="n">JOBS</span><span class="p">])</span>
+    <span class="n">PAIRS</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">]</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Ord</span><span class="p">(</span><span class="n">i</span><span class="p">)</span> <span class="o">&lt;</span> <span class="n">gp</span><span class="o">.</span><span class="n">Ord</span><span class="p">(</span><span class="n">j</span><span class="p">)</span>
+
+    <span class="n">release</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Parameter</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"release"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="n">JOBS</span><span class="p">,</span> <span class="n">records</span><span class="o">=</span><span class="n">jobs</span><span class="p">[</span><span class="s2">"release"</span><span class="p">]</span><span class="o">.</span><span class="n">reset_index</span><span class="p">())</span>
+    <span class="n">duration</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Parameter</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"duration"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="n">JOBS</span><span class="p">,</span> <span class="n">records</span><span class="o">=</span><span class="n">jobs</span><span class="p">[</span><span class="s2">"duration"</span><span class="p">]</span><span class="o">.</span><span class="n">reset_index</span><span class="p">())</span>
+    <span class="n">due</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Parameter</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"due"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="n">JOBS</span><span class="p">,</span> <span class="n">records</span><span class="o">=</span><span class="n">jobs</span><span class="p">[</span><span class="s2">"due"</span><span class="p">]</span><span class="o">.</span><span class="n">reset_index</span><span class="p">())</span>
+
+    <span class="c1"># We set an upper bound on the time horizon to 100</span>
+    <span class="n">maxtime</span> <span class="o">=</span> <span class="mi">100</span>
+    <span class="n">start</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Variable</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"start"</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="s2">"positive"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="n">JOBS</span><span class="p">)</span>
+    <span class="n">finish</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Variable</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"finish"</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="s2">"positive"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="n">JOBS</span><span class="p">)</span>
+    <span class="n">past</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Variable</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"past"</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="s2">"positive"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="n">JOBS</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">var</span> <span class="ow">in</span> <span class="p">[</span><span class="n">start</span><span class="p">,</span> <span class="n">finish</span><span class="p">,</span> <span class="n">past</span><span class="p">]:</span>
+        <span class="n">var</span><span class="o">.</span><span class="n">up</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">maxtime</span>
+
+    <span class="n">job_release</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Equation</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"job_release"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="n">JOBS</span><span class="p">)</span>
+    <span class="n">job_release</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">start</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">&gt;=</span> <span class="n">release</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
+
+    <span class="n">job_duration</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Equation</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"job_duration"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="n">JOBS</span><span class="p">)</span>
+    <span class="n">job_duration</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">finish</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">==</span> <span class="n">start</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">+</span> <span class="n">duration</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
+
+    <span class="n">past_due_constraint</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Equation</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"past_due_constraint"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="n">JOBS</span><span class="p">)</span>
+    <span class="n">past_due_constraint</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">past</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">&gt;=</span> <span class="n">finish</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">-</span> <span class="n">due</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
+
+    <span class="c1"># One binary indicator variable per disjunct, exactly one per pair is selected</span>
+    <span class="n">before</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Variable</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"before"</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="s2">"binary"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="p">[</span><span class="n">JOBS</span><span class="p">,</span> <span class="n">JOBS</span><span class="p">])</span>
+    <span class="n">after</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Variable</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"after"</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="s2">"binary"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="p">[</span><span class="n">JOBS</span><span class="p">,</span> <span class="n">JOBS</span><span class="p">])</span>
+    <span class="n">machine_deconflict</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Equation</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"machine_deconflict"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="p">[</span><span class="n">JOBS</span><span class="p">,</span> <span class="n">JOBS</span><span class="p">])</span>
+    <span class="n">machine_deconflict</span><span class="p">[</span><span class="n">PAIRS</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">]]</span> <span class="o">=</span> <span class="n">before</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">]</span> <span class="o">+</span> <span class="n">after</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">]</span> <span class="o">==</span> <span class="mi">1</span>
+
+    <span class="n">gp</span><span class="o">.</span><span class="n">formulations</span><span class="o">.</span><span class="n">indicator</span><span class="p">(</span><span class="n">before</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">],</span> <span class="mi">1</span><span class="p">,</span> <span class="p">(</span><span class="n">finish</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="n">start</span><span class="p">[</span><span class="n">j</span><span class="p">])</span><span class="o">.</span><span class="n">where</span><span class="p">[</span><span class="n">PAIRS</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">]],</span> <span class="n">big_m</span><span class="o">=</span><span class="n">maxtime</span><span class="p">)</span>
+    <span class="n">gp</span><span class="o">.</span><span class="n">formulations</span><span class="o">.</span><span class="n">indicator</span><span class="p">(</span><span class="n">after</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">],</span> <span class="mi">1</span><span class="p">,</span> <span class="p">(</span><span class="n">finish</span><span class="p">[</span><span class="n">j</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="n">start</span><span class="p">[</span><span class="n">i</span><span class="p">])</span><span class="o">.</span><span class="n">where</span><span class="p">[</span><span class="n">PAIRS</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">]],</span> <span class="n">big_m</span><span class="o">=</span><span class="n">maxtime</span><span class="p">)</span>
+
+    <span class="k">return</span> <span class="n">gp</span><span class="o">.</span><span class="n">Model</span><span class="p">(</span>
+        <span class="n">m</span><span class="p">,</span>
+        <span class="s2">"machine_schedule"</span><span class="p">,</span>
+        <span class="n">equations</span><span class="o">=</span><span class="n">m</span><span class="o">.</span><span class="n">getEquations</span><span class="p">(),</span>
+        <span class="n">problem</span><span class="o">=</span><span class="s2">"MIP"</span><span class="p">,</span>
+        <span class="n">sense</span><span class="o">=</span><span class="s2">"min"</span><span class="p">,</span>
+        <span class="n">objective</span><span class="o">=</span><span class="n">gp</span><span class="o">.</span><span class="n">Sum</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="n">past</span><span class="p">[</span><span class="n">i</span><span class="p">]),</span>
+    <span class="p">)</span>
+
+
+<span class="n">model</span> <span class="o">=</span> <span class="n">machine_schedule</span><span class="p">(</span><span class="n">jobs</span><span class="p">)</span>
+<span class="n">model</span><span class="o">.</span><span class="n">solve</span><span class="p">(</span><span class="n">solver</span><span class="o">=</span><span class="n">SOLVER</span><span class="p">)</span>
+<span class="k">assert</span> <span class="n">model</span><span class="o">.</span><span class="n">status</span> <span class="o">==</span> <span class="n">gp</span><span class="o">.</span><span class="n">ModelStatus</span><span class="o">.</span><span class="n">OptimalGlobal</span>
+
+<span class="n">m</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">container</span>
+<span class="n">optimalschedule</span> <span class="o">=</span> <span class="p">(</span>
+    <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span>
+        <span class="p">{</span>
+            <span class="s2">"start"</span><span class="p">:</span> <span class="n">m</span><span class="p">[</span><span class="s2">"start"</span><span class="p">]</span><span class="o">.</span><span class="n">toDict</span><span class="p">(),</span>
+            <span class="s2">"finish"</span><span class="p">:</span> <span class="n">m</span><span class="p">[</span><span class="s2">"finish"</span><span class="p">]</span><span class="o">.</span><span class="n">toDict</span><span class="p">(),</span>
+            <span class="s2">"past"</span><span class="p">:</span> <span class="n">m</span><span class="p">[</span><span class="s2">"past"</span><span class="p">]</span><span class="o">.</span><span class="n">toDict</span><span class="p">(),</span>
+        <span class="p">},</span>
+        <span class="n">index</span><span class="o">=</span><span class="n">jobs</span><span class="o">.</span><span class="n">index</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="o">.</span><span class="n">fillna</span><span class="p">(</span><span class="mf">0.0</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+<span class="p">)</span>
+
+<span class="n">display</span><span class="p">(</span><span class="n">optimalschedule</span><span class="p">)</span>
+<span class="n">gantt</span><span class="p">(</span><span class="n">jobs</span><span class="p">,</span> <span class="n">optimalschedule</span><span class="p">,</span> <span class="s2">"Minimize total past due"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>start</th>
+      <th>finish</th>
+      <th>past</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>A</th>
+      <td>6.0</td>
+      <td>11.0</td>
+      <td>1.0</td>
+    </tr>
+    <tr>
+      <th>B</th>
+      <td>14.0</td>
+      <td>20.0</td>
+      <td>0.0</td>
+    </tr>
+    <tr>
+      <th>C</th>
+      <td>22.0</td>
+      <td>30.0</td>
+      <td>15.0</td>
+    </tr>
+    <tr>
+      <th>D</th>
+      <td>2.0</td>
+      <td>6.0</td>
+      <td>0.0</td>
+    </tr>
+    <tr>
+      <th>E</th>
+      <td>0.0</td>
+      <td>2.0</td>
+      <td>0.0</td>
+    </tr>
+    <tr>
+      <th>F</th>
+      <td>11.0</td>
+      <td>14.0</td>
+      <td>0.0</td>
+    </tr>
+    <tr>
+      <th>G</th>
+      <td>20.0</td>
+      <td>22.0</td>
+      <td>0.0</td>
+    </tr>
+  </tbody>
+</table>
+</div></div><div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Using the "Minimize total past due" strategy, the total past due is 16.0
+</pre></div>
+</div>
+<img alt="../../_images/20bc8f0bcec9bf7666b648abf6119fedf0293389fb9f95dc4a545ed8c369f696.png" src="../../_images/20bc8f0bcec9bf7666b648abf6119fedf0293389fb9f95dc4a545ed8c369f696.png" />
+</div>
+</div>
+<p>The solution obtained solving the optimization problem outperforms that derived from any of the rules outlined above. Nonetheless, heuristic techniques become essential when tackling large scheduling problems.</p>
+<p>For comparison, we also implement a standard MILO using the big-M method with a single binary variable per pair. Since exactly one disjunct is selected, <span class="math notranslate nohighlight">\(\text{after}_{ij} = 1 - \text{before}_{ij}\)</span>, so one binary variable <span class="math notranslate nohighlight">\(z_{ij} \in \{0,1\}\)</span> suffices for each disjunctive constraint above. Here <span class="math notranslate nohighlight">\(z_{ij}=1\)</span> means that job <span class="math notranslate nohighlight">\(i\)</span> precedes job <span class="math notranslate nohighlight">\(j\)</span>.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{align*}
+\text{finish}_i &amp; \leq  \text{start}_j + M (1 - z_{ij}) \\
+\text{finish}_j &amp; \leq  \text{start}_i + M z_{ij}.
+\end{align*}
+\end{split}\]</div>
+<p>This time we write the big-M constraints explicitly as equations, with the much larger value <span class="math notranslate nohighlight">\(M = 10000\)</span>, which is also valid. Both formulations attain the same optimal objective value, though their optimal schedules can differ. For this seven-job instance, the single-binary formulation has 42 variables, including 21 binaries; the formulation with one indicator variable per disjunct has 63 variables, including 42 binaries. Solve time depends on the instance, formulation and solver.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">machine_scheduleMILO</span><span class="p">(</span><span class="n">jobs</span><span class="p">):</span>
+    <span class="n">m</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Container</span><span class="p">()</span>
+
+    <span class="n">JOBS</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Set</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"JOBS"</span><span class="p">,</span> <span class="n">records</span><span class="o">=</span><span class="n">jobs</span><span class="o">.</span><span class="n">index</span><span class="p">)</span>
+    <span class="n">i</span> <span class="o">=</span> <span class="n">JOBS</span>
+    <span class="n">j</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Alias</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"j"</span><span class="p">,</span> <span class="n">JOBS</span><span class="p">)</span>
+    <span class="n">PAIRS</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Set</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"PAIRS"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="p">[</span><span class="n">JOBS</span><span class="p">,</span> <span class="n">JOBS</span><span class="p">])</span>
+    <span class="n">PAIRS</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">]</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Ord</span><span class="p">(</span><span class="n">i</span><span class="p">)</span> <span class="o">&lt;</span> <span class="n">gp</span><span class="o">.</span><span class="n">Ord</span><span class="p">(</span><span class="n">j</span><span class="p">)</span>
+
+    <span class="n">release</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Parameter</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"release"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="n">JOBS</span><span class="p">,</span> <span class="n">records</span><span class="o">=</span><span class="n">jobs</span><span class="p">[</span><span class="s2">"release"</span><span class="p">]</span><span class="o">.</span><span class="n">reset_index</span><span class="p">())</span>
+    <span class="n">duration</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Parameter</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"duration"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="n">JOBS</span><span class="p">,</span> <span class="n">records</span><span class="o">=</span><span class="n">jobs</span><span class="p">[</span><span class="s2">"duration"</span><span class="p">]</span><span class="o">.</span><span class="n">reset_index</span><span class="p">())</span>
+    <span class="n">due</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Parameter</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"due"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="n">JOBS</span><span class="p">,</span> <span class="n">records</span><span class="o">=</span><span class="n">jobs</span><span class="p">[</span><span class="s2">"due"</span><span class="p">]</span><span class="o">.</span><span class="n">reset_index</span><span class="p">())</span>
+
+    <span class="n">maxtime</span> <span class="o">=</span> <span class="mi">100</span>
+    <span class="n">start</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Variable</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"start"</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="s2">"positive"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="n">JOBS</span><span class="p">)</span>
+    <span class="n">finish</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Variable</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"finish"</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="s2">"positive"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="n">JOBS</span><span class="p">)</span>
+    <span class="n">past</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Variable</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"past"</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="s2">"positive"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="n">JOBS</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">var</span> <span class="ow">in</span> <span class="p">[</span><span class="n">start</span><span class="p">,</span> <span class="n">finish</span><span class="p">,</span> <span class="n">past</span><span class="p">]:</span>
+        <span class="n">var</span><span class="o">.</span><span class="n">up</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">maxtime</span>
+
+    <span class="c1"># Auxiliary binary variables to linearize the disjunction using the big-M approach</span>
+    <span class="n">z</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Variable</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"z"</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="s2">"binary"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="p">[</span><span class="n">JOBS</span><span class="p">,</span> <span class="n">JOBS</span><span class="p">])</span>
+    <span class="n">bigM</span> <span class="o">=</span> <span class="mi">10000</span>
+
+    <span class="n">job_release</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Equation</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"job_release"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="n">JOBS</span><span class="p">)</span>
+    <span class="n">job_release</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">start</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">&gt;=</span> <span class="n">release</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
+
+    <span class="n">job_duration</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Equation</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"job_duration"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="n">JOBS</span><span class="p">)</span>
+    <span class="n">job_duration</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">finish</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">==</span> <span class="n">start</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">+</span> <span class="n">duration</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
+
+    <span class="n">past_due_constraint</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Equation</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"past_due_constraint"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="n">JOBS</span><span class="p">)</span>
+    <span class="n">past_due_constraint</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">past</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">&gt;=</span> <span class="n">finish</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">-</span> <span class="n">due</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
+
+    <span class="n">machine_deconflict_a</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Equation</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"machine_deconflict_a"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="p">[</span><span class="n">JOBS</span><span class="p">,</span> <span class="n">JOBS</span><span class="p">])</span>
+    <span class="n">machine_deconflict_a</span><span class="p">[</span><span class="n">PAIRS</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">]]</span> <span class="o">=</span> <span class="n">finish</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="n">start</span><span class="p">[</span><span class="n">j</span><span class="p">]</span> <span class="o">+</span> <span class="n">bigM</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">z</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">])</span>
+
+    <span class="n">machine_deconflict_b</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Equation</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"machine_deconflict_b"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="p">[</span><span class="n">JOBS</span><span class="p">,</span> <span class="n">JOBS</span><span class="p">])</span>
+    <span class="n">machine_deconflict_b</span><span class="p">[</span><span class="n">PAIRS</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">]]</span> <span class="o">=</span> <span class="n">finish</span><span class="p">[</span><span class="n">j</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="n">start</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">+</span> <span class="n">bigM</span> <span class="o">*</span> <span class="n">z</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">]</span>
+
+    <span class="n">model</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Model</span><span class="p">(</span>
+        <span class="n">m</span><span class="p">,</span>
+        <span class="s2">"machine_schedule_milo"</span><span class="p">,</span>
+        <span class="n">equations</span><span class="o">=</span><span class="n">m</span><span class="o">.</span><span class="n">getEquations</span><span class="p">(),</span>
+        <span class="n">problem</span><span class="o">=</span><span class="s2">"MIP"</span><span class="p">,</span>
+        <span class="n">sense</span><span class="o">=</span><span class="s2">"min"</span><span class="p">,</span>
+        <span class="n">objective</span><span class="o">=</span><span class="n">gp</span><span class="o">.</span><span class="n">Sum</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="n">past</span><span class="p">[</span><span class="n">i</span><span class="p">]),</span>
+    <span class="p">)</span>
+    <span class="n">model</span><span class="o">.</span><span class="n">solve</span><span class="p">(</span><span class="n">solver</span><span class="o">=</span><span class="n">SOLVER</span><span class="p">)</span>
+    <span class="k">assert</span> <span class="n">model</span><span class="o">.</span><span class="n">status</span> <span class="o">==</span> <span class="n">gp</span><span class="o">.</span><span class="n">ModelStatus</span><span class="o">.</span><span class="n">OptimalGlobal</span>
+
+    <span class="k">return</span> <span class="n">model</span>
+
+
+<span class="n">model</span> <span class="o">=</span> <span class="n">machine_scheduleMILO</span><span class="p">(</span><span class="n">jobs</span><span class="p">)</span>
+
+<span class="n">m</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">container</span>
+<span class="n">optimalschedule_MILO</span> <span class="o">=</span> <span class="p">(</span>
+    <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span>
+        <span class="p">{</span>
+            <span class="s2">"start"</span><span class="p">:</span> <span class="n">m</span><span class="p">[</span><span class="s2">"start"</span><span class="p">]</span><span class="o">.</span><span class="n">toDict</span><span class="p">(),</span>
+            <span class="s2">"finish"</span><span class="p">:</span> <span class="n">m</span><span class="p">[</span><span class="s2">"finish"</span><span class="p">]</span><span class="o">.</span><span class="n">toDict</span><span class="p">(),</span>
+            <span class="s2">"past"</span><span class="p">:</span> <span class="n">m</span><span class="p">[</span><span class="s2">"past"</span><span class="p">]</span><span class="o">.</span><span class="n">toDict</span><span class="p">(),</span>
+        <span class="p">},</span>
+        <span class="n">index</span><span class="o">=</span><span class="n">jobs</span><span class="o">.</span><span class="n">index</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="o">.</span><span class="n">fillna</span><span class="p">(</span><span class="mf">0.0</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+<span class="p">)</span>
+
+<span class="n">display</span><span class="p">(</span><span class="n">optimalschedule_MILO</span><span class="p">)</span>
+<span class="n">gantt</span><span class="p">(</span><span class="n">jobs</span><span class="p">,</span> <span class="n">optimalschedule_MILO</span><span class="p">,</span> <span class="s2">"Minimize total past due"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>start</th>
+      <th>finish</th>
+      <th>past</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>A</th>
+      <td>2.0</td>
+      <td>7.0</td>
+      <td>0.0</td>
+    </tr>
+    <tr>
+      <th>B</th>
+      <td>14.0</td>
+      <td>20.0</td>
+      <td>0.0</td>
+    </tr>
+    <tr>
+      <th>C</th>
+      <td>22.0</td>
+      <td>30.0</td>
+      <td>15.0</td>
+    </tr>
+    <tr>
+      <th>D</th>
+      <td>7.0</td>
+      <td>11.0</td>
+      <td>1.0</td>
+    </tr>
+    <tr>
+      <th>E</th>
+      <td>0.0</td>
+      <td>2.0</td>
+      <td>0.0</td>
+    </tr>
+    <tr>
+      <th>F</th>
+      <td>11.0</td>
+      <td>14.0</td>
+      <td>0.0</td>
+    </tr>
+    <tr>
+      <th>G</th>
+      <td>20.0</td>
+      <td>22.0</td>
+      <td>0.0</td>
+    </tr>
+  </tbody>
+</table>
+</div></div><div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Using the "Minimize total past due" strategy, the total past due is 16.0
+</pre></div>
+</div>
+<img alt="../../_images/02d89a712d6672d3343a25078fe72f20ad21cc030b6854a4cfd10a3ecdceb713.png" src="../../_images/02d89a712d6672d3343a25078fe72f20ad21cc030b6854a4cfd10a3ecdceb713.png" />
+</div>
+</div>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./notebooks/03"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="04-simple-production-model-gdp.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">3.4 Production model using disjunctions</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="06-facility-location.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">3.6 Facility location problem</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#preamble-install-gamspy-and-a-solver">Preamble: Install GAMSPy and a solver</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#problem-description">Problem description</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#job-data">Job data</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#schedule-data">Schedule data</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gantt-chart">Gantt chart</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#empirical-scheduling-rules">Empirical scheduling rules</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#first-in-first-out-fifo">First-in, first-out (FIFO)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#earliest-due-date-edd">Earliest due date (EDD)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#shortest-processing-time-spt">Shortest processing time (SPT)</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#optimal-scheduling-using-disjunctive-programming">Optimal scheduling using disjunctive programming</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Adapted from the companion notebooks of the MO Book Group
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2022–2026.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

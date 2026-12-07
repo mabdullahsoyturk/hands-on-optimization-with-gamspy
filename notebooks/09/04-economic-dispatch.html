@@ -1,0 +1,1028 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>9.4 Economic dispatch in renewable energy systems using chance constraints &#8212; Hands-On Mathematical Optimization with GAMSPy</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="../../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=f281be69"></script>
+    <script src="../../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../../_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'notebooks/09/04-economic-dispatch';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="10. Two-stage problems" href="../10/10.00.html" />
+    <link rel="prev" title="9.3 Stock optimization for seafood distribution center" href="03-seafood-distribution-center.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../intro.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">Hands-On Mathematical Optimization with GAMSPy</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../../intro.html">
+                    Hands-On Mathematical Optimization with GAMSPy
+                </a>
+            </li>
+        </ul>
+        <ul class="current nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../01/01.00.html">1. Mathematical optimization</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../01/01-production-planning.html">1.1 A first production planning problem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../01/02-production-planning-basic.html">1.2 A basic GAMSPy model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../01/03-production-planning-advanced.html">1.3 A data-driven GAMSPy model</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../02/02.00.html">2. Linear optimization</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../02/01-bim.html">2.1 BIM production planning using linear optimization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../02/02-lad-regression.html">2.2 Least absolute deviation (LAD) regression</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../02/03-mad-portfolio-optimization.html">2.3 Mean absolute deviation (MAD) portfolio optimization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../02/04-bim-maxmin.html">2.4 BIM production for worst case</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../02/05-bim-fractional.html">2.5 BIM production variants</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../02/06-bim-dual.html">2.6 Dual of the BIM production problem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../02/07-bim-demand-forecast.html">2.7 BIM production using demand forecasts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../02/08-L1-regression-wine-quality.html">Extra material: Wine quality prediction with <span class="math notranslate nohighlight">\(L_1\)</span> regression</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../02/09-production-facility-worst-case.html">Extra material: Multi-product facility production</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../03/03.00.html">3. Mixed-integer linear optimization</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../03/01-bim-perturbed.html">3.1 BIM production with perturbed data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../03/02-shift-scheduling.html">3.2 Workforce shift scheduling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../03/03-recharging-electric-vehicle.html">3.3 Recharging strategy for an electric vehicle</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../03/04-simple-production-model-gdp.html">3.4 Production model using disjunctions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../03/05-machine-scheduling.html">3.5 Machine scheduling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../03/06-facility-location.html">3.6 Facility location problem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../03/07-bim-production-revisited.html">3.7 BIM production revisited</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../03/08-cryptarithms.html">Extra material: Cryptarithms puzzle</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../03/09-strip-packing.html">Extra material: Strip packing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../03/10-job-shop-scheduling.html">Extra material: Job shop scheduling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../03/11-maintenance-planning.html">Extra material: Maintenance planning</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../04/04.00.html">4. Network optimization</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../04/01-dinner-seat-allocation.html">4.1 Dinner seating arrangement</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../04/02-mincost-flow.html">4.2 Minimum-cost flow problem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../04/03-gasoline-distribution.html">4.3 Gasoline distribution</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../04/04-exam-room-scheduling.html">4.4 Exam room scheduling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../04/05-cryptocurrency-arbitrage.html">4.5 Cryptocurrency arbitrage search</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../04/06-power-network.html">Extra material: Energy dispatch problem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../04/07-forex-arbitrage.html">Extra material: Forex arbitrage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../04/08-traveling-salesman-problem.html">Extra material: Traveling salesman problem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../04/09-shortest-path-road-networks.html">Extra material: Shortest path problem in real life</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../05/05.00.html">5. Convex optimization</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../05/01-milk-pooling.html">5.1 Milk pooling and blending</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../05/02-ols-regression.html">5.2 Ordinary least squares (OLS) regression</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../05/03-markowitz-portfolio.html">5.3 Markowitz portfolio optimization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../05/04-svm-binary-classification.html">5.4 Support vector machines for binary classification</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../05/05-refinery-production.html">Extra material: Refinery production and shadow pricing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../05/06-cutting-stock.html">Extra material: Cutting stock</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../06/06.00.html">6. Conic optimization</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../06/01-economic-order-quantity.html">6.1 Economic order quantity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../06/02-kelly-criterion.html">6.2 The Kelly criterion</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../06/03-markowitz-portfolio-revisited.html">6.3 Markowitz portfolio optimization revisited</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../06/04-building-insulation.html">6.4 Optimal design of multilayered building insulation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../06/05-svm-conic.html">Extra material: Support vector machines with conic optimization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../06/06-investment-wheel.html">Extra material: Luenberger’s investment wheel</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../06/07-optimal-growth-portfolios.html">Extra material: Optimal growth portfolios with risk aversion</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../07/07.00.html">7. Accounting for uncertainty: Optimization meets reality</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../07/01-fleet-assignment.html">7.1 Fleet assignment problem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../07/02-bim-robustness-analysis.html">7.2 Robustness analysis of BIM production plan via simulations</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../08/08.00.html">8. Robust optimization: Single-stage problems</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../08/01-bim-robust-optimization.html">8.1 Robust BIM microchip production problem</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="09.00.html">9. Stochastic optimization: Single-stage problems</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="01-markowitz-portfolio-with-chance-constraint.html">9.1 Markowitz portfolio optimization with chance constraints</a></li>
+<li class="toctree-l2"><a class="reference internal" href="02-pop-up-shop.html">9.2 Pop-up shop</a></li>
+<li class="toctree-l2"><a class="reference internal" href="03-seafood-distribution-center.html">9.3 Stock optimization for seafood distribution center</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">9.4 Economic dispatch in renewable energy systems using chance constraints</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../10/10.00.html">10. Two-stage problems</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../10/01-aircraft-seat-allocation.html">10.1 Aircraft seat allocation problem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../10/02-two-stage-production-planning.html">10.2 Two-stage production planning using column-and-constraint generation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../10/03-opf-linear-decision-rule.html">10.3 Optimal power flow problem with recourse actions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../10/04-farmer-problem.html">Extra material: The farmer’s problem and its variants</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../10/05-opf-wind-curtailment.html">Extra material: Two-stage energy dispatch optimization with wind curtailment</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../appendix/appendix.html">Appendix: Working with GAMSPy</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../appendix/installing-gamspy-and-solvers.html">Solvers used in this book</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../appendix/gamspy-style-guide.html">GAMSPy style guide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../appendix/functional-programming-gamspy.html">Functional programming with GAMSPy</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../genindex.html">Index</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../../_sources/notebooks/09/04-economic-dispatch.ipynb" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>9.4 Economic dispatch in renewable energy systems using chance constraints</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#preamble-install-gamspy-and-a-solver">Preamble: Install GAMSPy and a solver</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#problem-description">Problem description</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#data-import">Data import</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#milo-reformulation-for-the-chance-constrained-ed-problem">MILO reformulation for the chance-constrained ED problem</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#visualizing-and-understanding-the-solution">Visualizing and understanding the solution</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#sensitivity-analysis">Sensitivity analysis</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="economic-dispatch-in-renewable-energy-systems-using-chance-constraints">
+<span id="index-6"></span><span id="index-5"></span><span id="index-4"></span><span id="index-3"></span><span id="index-2"></span><span id="index-1"></span><span id="index-0"></span><h1>9.4 Economic dispatch in renewable energy systems using chance constraints<a class="headerlink" href="#economic-dispatch-in-renewable-energy-systems-using-chance-constraints" title="Link to this heading">#</a></h1>
+<section id="preamble-install-gamspy-and-a-solver">
+<h2>Preamble: Install GAMSPy and a solver<a class="headerlink" href="#preamble-install-gamspy-and-a-solver" title="Link to this heading">#</a></h2>
+<p>This notebook uses HiGHS to solve a mixed-integer linear optimization (MILO) model. On Google Colab, the following cell installs GAMSPy and the HiGHS solver. Elsewhere, these must already be installed. No commercial solver licence is required.</p>
+<p>The scenario indicators below are binary: a continuous nonlinear solver such as Ipopt would relax their integrality and would not enforce the stated limit on the number of violated scenarios.</p>
+<p>See <a class="reference internal" href="../appendix/installing-gamspy-and-solvers.html"><span class="std std-doc">Solvers used in this book</span></a> for installation, licensing and the available solvers.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+
+<span class="k">if</span> <span class="s2">"google.colab"</span> <span class="ow">in</span> <span class="n">sys</span><span class="o">.</span><span class="n">modules</span><span class="p">:</span>
+    <span class="o">%</span><span class="k">pip</span> install gamspy &gt;/dev/null 2&gt;/dev/null
+    <span class="o">!</span>gamspy<span class="w"> </span>install<span class="w"> </span>solver<span class="w"> </span>highs<span class="w"> </span>&gt;/dev/null<span class="w"> </span><span class="m">2</span>&gt;/dev/null
+
+<span class="n">SOLVER</span> <span class="o">=</span> <span class="s2">"highs"</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="problem-description">
+<h2>Problem description<a class="headerlink" href="#problem-description" title="Link to this heading">#</a></h2>
+<p>In this notebook, we will explore the applications of chance constraints to an area where high-probability guarantees on the system’s functioning are required - the <em>economic dispatch (ED)</em> problem.</p>
+<p>The problem considers the short-term determination of the optimal production of energy to meet all energy demands. Let <span class="math notranslate nohighlight">\(V\)</span> denote a set of nodes, each of which is representing cities, industrial districts, power generators, or combinations of these. Each node <span class="math notranslate nohighlight">\(i \in V\)</span> may have:</p>
+<ul class="simple">
+<li><p>a certain energy demand <span class="math notranslate nohighlight">\(d_i \geq 0\)</span>;</p></li>
+<li><p>a power generator whose energy production needs to be between <span class="math notranslate nohighlight">\(p_i^{min}\)</span> and <span class="math notranslate nohighlight">\(p_i^{max}\)</span> units of power. The cost of producing one unit of power at node <span class="math notranslate nohighlight">\(i\)</span> is given by a variable cost <span class="math notranslate nohighlight">\(c_i \geq 0\)</span>.
+Importantly, not all the nodes have demand and generation, more specifically it is possible for a node to have only generation or only demand.</p></li>
+</ul>
+<p>The goal is to determine for each node <span class="math notranslate nohighlight">\(i \in V\)</span> the optimal production level <span class="math notranslate nohighlight">\(p_i\)</span>, such that</p>
+<ul class="simple">
+<li><p>the total energy demand is met</p></li>
+<li><p>no production limits are exceeded</p></li>
+<li><p>the total energy production costs are minimized.</p></li>
+</ul>
+<p>If we fully control the energy production and the customer demand is known, we can formulate the problem as the following linear optimization (LO) problem:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{align}
+\begin{array}{llll}
+\min        &amp; \sum_{i \in V} c_i p_i\\
+\text{s.t.} &amp; \sum_{i \in V} p_i = \sum_{i \in V} d_i,\\
+&amp; p_{i}^{min} \leq p_{i} \leq p_{i}^{max} &amp; \forall i \in V.
+\end{array}
+\end{align}
+\end{split}\]</div>
+<p>Now, assume that we have built several offshore wind turbines. These wind turbines combined together produce a random non-negative amount of extra energy, denoted by <span class="math notranslate nohighlight">\(\omega\)</span>. For a fixed value of <span class="math notranslate nohighlight">\(\omega\)</span>, the optimization problem to be solved is thus to ‘fill in’ to the remaining energy demand not satisfied by wind power:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{align}
+\begin{array}{llll}
+\min        &amp; \sum_{i \in V} c_i p_i\\
+\text{s.t.} &amp; \omega + \sum_{i \in V} p_i = \sum_{i \in V} d_i,\\
+&amp; p_{i}^{min} \leq p_{i} \leq p_{i}^{max} &amp; \forall i \in V.
+\end{array}
+\end{align}
+\end{split}\]</div>
+<p>The problem, however, is that <span class="math notranslate nohighlight">\(\omega\)</span> is a random variable and is typically not fully known before the generation levels <span class="math notranslate nohighlight">\(p_i\)</span> of conventional generators have to be set. Because of stochastic fluctuations in wind power generation, the ED problem is best modeled as a stochastic optimization problem. The intermittency of wind generation makes it almost impossible to perfectly balance supply and demand on a real-time basis, but in practice there is some tolerance for error, i.e., certain degree of mismatch between supply and demand can be easily adjusted for.</p>
+<p>To formulate the problem under this assumption, let us denote by:</p>
+<ul class="simple">
+<li><p><span class="math notranslate nohighlight">\(\Delta \geq 0\)</span> the tolerance of the absolute power mismatch between supply and demand;</p></li>
+<li><p><span class="math notranslate nohighlight">\(\varepsilon \in [0,1]\)</span> is the maximum probability we allow for supply to deviate from demand by more than <span class="math notranslate nohighlight">\(\Delta\)</span>;</p></li>
+<li><p><span class="math notranslate nohighlight">\(\omega\)</span> the non-negative random variable describing the total power production of offshore wind turbines.</p></li>
+</ul>
+<p>In this setting, instead of requiring that the supply and demand are matched perfectly, we require that the absolute difference remains below power threshold <span class="math notranslate nohighlight">\(\Delta\)</span> using the following chance constraint:</p>
+<div class="math notranslate nohighlight">
+\[
+\begin{align}
+  \mathbb{P} \Big ( \Big | \omega + \sum_{i \in V } p_i  - \sum_{i \in V} d_i \Big | \leq \Delta \Big) \geq 1 - \varepsilon.
+\end{align}
+\]</div>
+<p>We retain this <strong>joint</strong> chance constraint: a scenario is successful only when both the upper and lower mismatch limits hold. Requiring each one-sided limit separately with probability <span class="math notranslate nohighlight">\(1-\varepsilon\)</span> would instead allow a total violation probability of up to <span class="math notranslate nohighlight">\(2\varepsilon\)</span> (capped at one), and would therefore be a relaxation.</p>
+<p>We use sample average approximation (SAA) with 500 historical wind production outcomes. The MILO below requires at least a fraction <span class="math notranslate nohighlight">\(1-\varepsilon\)</span> of these outcomes to satisfy both limits. This is an empirical guarantee on the supplied sample, not a guarantee for unseen wind outcomes.</p>
+</section>
+<section id="data-import">
+<h2>Data import<a class="headerlink" href="#data-import" title="Link to this heading">#</a></h2>
+<p>We first import the necessary packages and define a function that reads all the necessary node and wind production random sample data.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">gamspy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">gp</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">seaborn</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sns</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">read_economic_dispatch_data</span><span class="p">():</span>
+    <span class="c1"># Prefer the data shipped with a local checkout; use the same snapshot on Colab.</span>
+    <span class="n">data_dir</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s2">"data"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="p">(</span><span class="n">data_dir</span> <span class="o">/</span> <span class="s2">"discrete_wind.csv"</span><span class="p">)</span><span class="o">.</span><span class="n">is_file</span><span class="p">():</span>
+        <span class="n">data_dir</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s2">"notebooks/09/data"</span><span class="p">)</span>
+    <span class="n">base_url</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="s2">"https://raw.githubusercontent.com/mobook/MO-book/44c737a7ef000779b9af34efbfd72140cc95b508/notebooks/09/data/"</span>
+    <span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">read_csv</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+        <span class="n">source</span> <span class="o">=</span> <span class="n">data_dir</span> <span class="o">/</span> <span class="n">name</span>
+        <span class="k">return</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">source</span> <span class="k">if</span> <span class="n">source</span><span class="o">.</span><span class="n">is_file</span><span class="p">()</span> <span class="k">else</span> <span class="n">base_url</span> <span class="o">+</span> <span class="n">name</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
+
+    <span class="n">nodes_df</span> <span class="o">=</span> <span class="n">read_csv</span><span class="p">(</span><span class="s2">"nodes.csv"</span><span class="p">,</span> <span class="n">index_col</span><span class="o">=</span><span class="mi">0</span><span class="p">)[[</span><span class="s2">"node_id"</span><span class="p">,</span> <span class="s2">"d"</span><span class="p">,</span> <span class="s2">"p_min"</span><span class="p">,</span> <span class="s2">"p_max"</span><span class="p">,</span> <span class="s2">"c_var"</span><span class="p">]]</span>
+    <span class="n">wind_production_samples_df</span> <span class="o">=</span> <span class="n">read_csv</span><span class="p">(</span><span class="s2">"discrete_wind.csv"</span><span class="p">)</span><span class="o">.</span><span class="n">T</span>
+    <span class="n">nodes</span> <span class="o">=</span> <span class="n">nodes_df</span><span class="o">.</span><span class="n">set_index</span><span class="p">(</span><span class="s2">"node_id"</span><span class="p">)</span><span class="o">.</span><span class="n">T</span><span class="o">.</span><span class="n">to_dict</span><span class="p">()</span>
+    <span class="n">wind_production_samples</span> <span class="o">=</span> <span class="p">[</span><span class="nb">sum</span><span class="p">(</span><span class="n">d</span><span class="o">.</span><span class="n">values</span><span class="p">())</span> <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">wind_production_samples_df</span><span class="o">.</span><span class="n">to_dict</span><span class="p">()</span><span class="o">.</span><span class="n">values</span><span class="p">()]</span>
+    <span class="k">return</span> <span class="n">nodes</span><span class="p">,</span> <span class="n">wind_production_samples</span>
+
+
+<span class="n">nodes</span><span class="p">,</span> <span class="n">wind_production_samples</span> <span class="o">=</span> <span class="n">read_economic_dispatch_data</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>The wind production samples can be accessed through the <code class="docutils literal notranslate"><span class="pre">wind_production_samples</span></code> variable - a list of 500 equiprobable outcomes for the wind generation.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">wind_production_samples</span><span class="p">[</span><span class="mi">4</span><span class="p">]</span>  <span class="c1"># fifth outcome</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>196.94632359541376
+</pre></div>
+</div>
+</div>
+</div>
+<p>Let us take a look into the wind production data, including a Kernel Density Estimate.
+We see that is has two modes.
+This <a class="reference external" href="https://link.springer.com/article/10.1007/s40565-015-0172-5">paper</a> explains what one could do with this.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">sns</span><span class="o">.</span><span class="n">set_style</span><span class="p">(</span><span class="s2">"darkgrid"</span><span class="p">)</span>
+<span class="n">sns</span><span class="o">.</span><span class="n">histplot</span><span class="p">(</span><span class="n">wind_production_samples</span><span class="p">,</span> <span class="n">kde</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">stat</span><span class="o">=</span><span class="s2">"density"</span><span class="p">,</span> <span class="n">kde_kws</span><span class="o">=</span><span class="nb">dict</span><span class="p">(</span><span class="n">cut</span><span class="o">=</span><span class="mi">1</span><span class="p">))</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">"wind production"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../../_images/284fb16016ea0f93a31e6717c091ebb0b614ce9b3d24d89799f8f90f3e8254dd.png" src="../../_images/284fb16016ea0f93a31e6717c091ebb0b614ce9b3d24d89799f8f90f3e8254dd.png" />
+</div>
+</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">nodes</span></code> dictionary contains for every <span class="math notranslate nohighlight">\(i \in V\)</span> information about <span class="math notranslate nohighlight">\(p_i^{min}\)</span>, <span class="math notranslate nohighlight">\(p_i^{max}\)</span>, <span class="math notranslate nohighlight">\(c_i\)</span>, <span class="math notranslate nohighlight">\(d_i\)</span>. In our dataset, there is a clear separation of the nodes into nodes that only consume power, and nodes that only produce power, which can be seen by inspecting the node properties.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">nodes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>  <span class="c1"># first node properties</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>{'d': 44.23034433319671, 'p_min': 0.0, 'p_max': 0.0, 'c_var': 0.0}
+</pre></div>
+</div>
+</div>
+</div>
+<p>Let us now provide some locations to our producers and consumers and visualize the data, using bubbles proportional to the size of demand (for consumers) and maximum generation capacity (for producers).</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">df_nodes</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="o">.</span><span class="n">from_dict</span><span class="p">(</span><span class="n">nodes</span><span class="p">,</span> <span class="n">orient</span><span class="o">=</span><span class="s2">"index"</span><span class="p">)</span>
+<span class="n">df_nodes</span><span class="p">[</span><span class="s2">"type"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"consumer"</span>
+<span class="n">df_nodes</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">df_nodes</span><span class="o">.</span><span class="n">p_max</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">"type"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"producer"</span>
+<span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">RandomState</span><span class="p">(</span><span class="mi">2023</span><span class="p">)</span>
+<span class="n">df_nodes</span><span class="p">[</span><span class="s2">"x"</span><span class="p">]</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">randint</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">nodes</span><span class="p">))</span>
+<span class="n">df_nodes</span><span class="p">[</span><span class="s2">"y"</span><span class="p">]</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">randint</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">nodes</span><span class="p">))</span>
+<span class="n">df_nodes</span><span class="p">[</span><span class="s2">"size"</span><span class="p">]</span> <span class="o">=</span> <span class="n">df_nodes</span><span class="p">[[</span><span class="s2">"d"</span><span class="p">,</span> <span class="s2">"p_max"</span><span class="p">]]</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">ShowInstance</span><span class="p">(</span><span class="n">df_nodes</span><span class="p">):</span>
+    <span class="c1"># Define the size of the figure</span>
+    <span class="n">_</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mi">6</span><span class="p">))</span>
+
+    <span class="c1"># Set the scales of the x and y axes</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_xlim</span><span class="p">([</span><span class="nb">min</span><span class="p">(</span><span class="n">df_nodes</span><span class="p">[</span><span class="s2">"x"</span><span class="p">])</span> <span class="o">-</span> <span class="mi">10</span><span class="p">,</span> <span class="nb">max</span><span class="p">(</span><span class="n">df_nodes</span><span class="p">[</span><span class="s2">"x"</span><span class="p">])</span> <span class="o">+</span> <span class="mi">10</span><span class="p">])</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_ylim</span><span class="p">([</span><span class="nb">min</span><span class="p">(</span><span class="n">df_nodes</span><span class="p">[</span><span class="s2">"y"</span><span class="p">])</span> <span class="o">-</span> <span class="mi">10</span><span class="p">,</span> <span class="nb">max</span><span class="p">(</span><span class="n">df_nodes</span><span class="p">[</span><span class="s2">"y"</span><span class="p">])</span> <span class="o">+</span> <span class="mi">10</span><span class="p">])</span>
+
+    <span class="c1"># Create a scatter plot with bubbles proportional to size</span>
+    <span class="k">for</span> <span class="p">(</span><span class="n">category</span><span class="p">,</span> <span class="n">group</span><span class="p">),</span> <span class="n">z</span><span class="p">,</span> <span class="n">color</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">df_nodes</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">"type"</span><span class="p">),</span> <span class="p">[</span><span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="p">[</span><span class="s2">"red"</span><span class="p">,</span> <span class="s2">"green"</span><span class="p">],</span> <span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span>
+            <span class="n">group</span><span class="o">.</span><span class="n">x</span><span class="p">,</span>
+            <span class="n">group</span><span class="o">.</span><span class="n">y</span><span class="p">,</span>
+            <span class="n">s</span><span class="o">=</span><span class="n">group</span><span class="p">[</span><span class="s2">"size"</span><span class="p">]</span> <span class="o">*</span> <span class="mi">1</span><span class="p">,</span>
+            <span class="n">label</span><span class="o">=</span><span class="n">category</span><span class="p">,</span>
+            <span class="n">alpha</span><span class="o">=</span><span class="mf">0.2</span><span class="p">,</span>
+            <span class="n">zorder</span><span class="o">=</span><span class="n">z</span><span class="p">,</span>
+            <span class="n">color</span><span class="o">=</span><span class="n">color</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="k">if</span> <span class="s2">"sol"</span> <span class="ow">in</span> <span class="n">group</span><span class="p">:</span>
+            <span class="n">ax</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span>
+                <span class="n">group</span><span class="o">.</span><span class="n">x</span><span class="p">,</span>
+                <span class="n">group</span><span class="o">.</span><span class="n">y</span><span class="p">,</span>
+                <span class="n">s</span><span class="o">=</span><span class="n">group</span><span class="p">[</span><span class="s2">"sol"</span><span class="p">]</span> <span class="o">*</span> <span class="mi">1</span><span class="p">,</span>
+                <span class="n">label</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+                <span class="n">alpha</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
+                <span class="n">zorder</span><span class="o">=</span><span class="n">z</span><span class="p">,</span>
+                <span class="n">color</span><span class="o">=</span><span class="n">color</span><span class="p">,</span>
+            <span class="p">)</span>
+
+    <span class="n">plt</span><span class="o">.</span><span class="n">legend</span><span class="p">()</span>
+    <span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+
+
+<span class="n">ShowInstance</span><span class="p">(</span><span class="n">df_nodes</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../../_images/7569e13cb55fd7c08c30d0ecc71b088455d628b73cff6bb63910dcd6369d808f.png" src="../../_images/7569e13cb55fd7c08c30d0ecc71b088455d628b73cff6bb63910dcd6369d808f.png" />
+</div>
+</div>
+</section>
+<section id="milo-reformulation-for-the-chance-constrained-ed-problem">
+<h2>MILO reformulation for the chance-constrained ED problem<a class="headerlink" href="#milo-reformulation-for-the-chance-constrained-ed-problem" title="Link to this heading">#</a></h2>
+<p>For each of the <span class="math notranslate nohighlight">\(N\)</span> equiprobable wind outcomes, introduce one binary variable <span class="math notranslate nohighlight">\(u_j\)</span>. When <span class="math notranslate nohighlight">\(u_j=0\)</span>, both mismatch limits must hold. When <span class="math notranslate nohighlight">\(u_j=1\)</span>, both limits may be relaxed. The shared indicator therefore counts a scenario only once, whether its mismatch is too high or too low. We allow at most <span class="math notranslate nohighlight">\(\lfloor\varepsilon N\rfloor\)</span> such scenarios.</p>
+<p>Writing <span class="math notranslate nohighlight">\(D=\sum_{i\in V}d_i\)</span>, the resulting MILO is</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{aligned}
+\min\quad &amp; \sum_{i\in V}c_i p_i\\
+\text{s.t.}\quad
+&amp; \omega_j+\sum_{i\in V}p_i-D \leq \Delta+M_j^+u_j
+&amp;&amp; j=1,\ldots,N,\\
+&amp; \omega_j+\sum_{i\in V}p_i-D \geq -\Delta-M_j^-u_j
+&amp;&amp; j=1,\ldots,N,\\
+&amp; \sum_{j=1}^N u_j\leq\varepsilon N,\\
+&amp; p_i^{min}\leq p_i\leq p_i^{max} &amp;&amp; i\in V,\\
+&amp; u_j\in\{0,1\} &amp;&amp; j=1,\ldots,N.
+\end{aligned}
+\end{split}\]</div>
+<p>Separate nonnegative big-<span class="math notranslate nohighlight">\(M\)</span> constants for the two inequalities follow directly from the generation bounds:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{aligned}
+M_j^+ &amp;= \max\left\{0,\ \omega_j+\sum_{i\in V}p_i^{max}-D\right\},\\
+M_j^- &amp;= \max\left\{0,\ D-\omega_j-\sum_{i\in V}p_i^{min}\right\}.
+\end{aligned}
+\end{split}\]</div>
+<p>These constants already deactivate the corresponding inequalities at <span class="math notranslate nohighlight">\(\Delta=0\)</span> when <span class="math notranslate nohighlight">\(u_j=1\)</span>. Increasing <span class="math notranslate nohighlight">\(\Delta\)</span> only relaxes the inequalities, so the same constants remain valid throughout the sensitivity analysis. Only <span class="math notranslate nohighlight">\(\varepsilon\)</span> and <span class="math notranslate nohighlight">\(\Delta\)</span> need to be mutable parameters.</p>
+<p>In GAMSPy, the nodes and the wind outcomes are the sets <code class="docutils literal notranslate"><span class="pre">V</span></code> and <code class="docutils literal notranslate"><span class="pre">J</span></code>, and the node data, the wind outcomes and the big-<span class="math notranslate nohighlight">\(M\)</span> constants are parameters indexed by these sets. The big-<span class="math notranslate nohighlight">\(M\)</span> constants are computed by GAMSPy assignments from the other parameters, and <code class="docutils literal notranslate"><span class="pre">gp.Card(J)</span></code> gives the number of outcomes <span class="math notranslate nohighlight">\(N\)</span>. The risk level <span class="math notranslate nohighlight">\(\varepsilon\)</span> and the tolerance <span class="math notranslate nohighlight">\(\Delta\)</span> are the scalar parameters <code class="docutils literal notranslate"><span class="pre">epsilon</span></code> and <code class="docutils literal notranslate"><span class="pre">Delta</span></code> (<code class="docutils literal notranslate"><span class="pre">eps</span></code> is a reserved word in GAMS): their values can be changed with <code class="docutils literal notranslate"><span class="pre">setRecords()</span></code>, and the next <code class="docutils literal notranslate"><span class="pre">solve()</span></code> uses the new values without rebuilding the model.</p>
+<p>The solver helper asks for a proven optimal solution (a relative optimality gap of zero) and returns <code class="docutils literal notranslate"><span class="pre">True</span></code> after an optimal solve. Infeasible parameter combinations return <code class="docutils literal notranslate"><span class="pre">False</span></code>; any other model status raises an error rather than being silently omitted from the plots.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">economic_dispatch</span><span class="p">(</span><span class="n">nodes</span><span class="p">,</span> <span class="n">samples</span><span class="p">,</span> <span class="n">eps</span><span class="p">,</span> <span class="n">Delta</span><span class="p">):</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">samples</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"At least one wind production sample is required."</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="mi">0</span> <span class="o">&lt;=</span> <span class="n">eps</span> <span class="o">&lt;=</span> <span class="mi">1</span> <span class="ow">or</span> <span class="n">Delta</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"eps must lie in [0, 1] and Delta must be nonnegative."</span><span class="p">)</span>
+
+    <span class="n">m</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Container</span><span class="p">()</span>
+    <span class="n">node_data</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="o">.</span><span class="n">from_dict</span><span class="p">(</span><span class="n">nodes</span><span class="p">,</span> <span class="n">orient</span><span class="o">=</span><span class="s2">"index"</span><span class="p">)</span>
+
+    <span class="n">V</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Set</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"V"</span><span class="p">,</span> <span class="n">records</span><span class="o">=</span><span class="n">node_data</span><span class="o">.</span><span class="n">index</span><span class="p">,</span> <span class="n">description</span><span class="o">=</span><span class="s2">"nodes"</span><span class="p">)</span>
+    <span class="n">J</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Set</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"J"</span><span class="p">,</span> <span class="n">records</span><span class="o">=</span><span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">samples</span><span class="p">)),</span> <span class="n">description</span><span class="o">=</span><span class="s2">"wind outcomes"</span><span class="p">)</span>
+
+    <span class="n">d</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Parameter</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"d"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="n">V</span><span class="p">,</span> <span class="n">records</span><span class="o">=</span><span class="n">node_data</span><span class="p">[</span><span class="s2">"d"</span><span class="p">]</span><span class="o">.</span><span class="n">reset_index</span><span class="p">())</span>
+    <span class="n">p_min</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Parameter</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"p_min"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="n">V</span><span class="p">,</span> <span class="n">records</span><span class="o">=</span><span class="n">node_data</span><span class="p">[</span><span class="s2">"p_min"</span><span class="p">]</span><span class="o">.</span><span class="n">reset_index</span><span class="p">())</span>
+    <span class="n">p_max</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Parameter</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"p_max"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="n">V</span><span class="p">,</span> <span class="n">records</span><span class="o">=</span><span class="n">node_data</span><span class="p">[</span><span class="s2">"p_max"</span><span class="p">]</span><span class="o">.</span><span class="n">reset_index</span><span class="p">())</span>
+    <span class="n">c_var</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Parameter</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"c_var"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="n">V</span><span class="p">,</span> <span class="n">records</span><span class="o">=</span><span class="n">node_data</span><span class="p">[</span><span class="s2">"c_var"</span><span class="p">]</span><span class="o">.</span><span class="n">reset_index</span><span class="p">())</span>
+    <span class="n">omega</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Parameter</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"omega"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="n">J</span><span class="p">,</span> <span class="n">records</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">samples</span><span class="p">),</span> <span class="n">description</span><span class="o">=</span><span class="s2">"wind production"</span><span class="p">)</span>
+
+    <span class="n">eps_</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Parameter</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"epsilon"</span><span class="p">,</span> <span class="n">records</span><span class="o">=</span><span class="n">eps</span><span class="p">,</span> <span class="n">description</span><span class="o">=</span><span class="s2">"maximum violation probability"</span><span class="p">)</span>
+    <span class="n">Delta_</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Parameter</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"Delta"</span><span class="p">,</span> <span class="n">records</span><span class="o">=</span><span class="n">Delta</span><span class="p">,</span> <span class="n">description</span><span class="o">=</span><span class="s2">"mismatch tolerance"</span><span class="p">)</span>
+
+    <span class="n">demand</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Sum</span><span class="p">(</span><span class="n">V</span><span class="p">,</span> <span class="n">d</span><span class="p">[</span><span class="n">V</span><span class="p">])</span>
+    <span class="n">M_plus</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Parameter</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"M_plus"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="n">J</span><span class="p">)</span>
+    <span class="n">M_plus</span><span class="p">[</span><span class="n">J</span><span class="p">]</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">math</span><span class="o">.</span><span class="n">Max</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">omega</span><span class="p">[</span><span class="n">J</span><span class="p">]</span> <span class="o">+</span> <span class="n">gp</span><span class="o">.</span><span class="n">Sum</span><span class="p">(</span><span class="n">V</span><span class="p">,</span> <span class="n">p_max</span><span class="p">[</span><span class="n">V</span><span class="p">])</span> <span class="o">-</span> <span class="n">demand</span><span class="p">)</span>
+    <span class="n">M_minus</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Parameter</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"M_minus"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="n">J</span><span class="p">)</span>
+    <span class="n">M_minus</span><span class="p">[</span><span class="n">J</span><span class="p">]</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">math</span><span class="o">.</span><span class="n">Max</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">demand</span> <span class="o">-</span> <span class="n">omega</span><span class="p">[</span><span class="n">J</span><span class="p">]</span> <span class="o">-</span> <span class="n">gp</span><span class="o">.</span><span class="n">Sum</span><span class="p">(</span><span class="n">V</span><span class="p">,</span> <span class="n">p_min</span><span class="p">[</span><span class="n">V</span><span class="p">]))</span>
+
+    <span class="n">p</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Variable</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"p"</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="s2">"positive"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="n">V</span><span class="p">,</span> <span class="n">description</span><span class="o">=</span><span class="s2">"production"</span><span class="p">)</span>
+    <span class="n">p</span><span class="o">.</span><span class="n">lo</span><span class="p">[</span><span class="n">V</span><span class="p">]</span> <span class="o">=</span> <span class="n">p_min</span><span class="p">[</span><span class="n">V</span><span class="p">]</span>
+    <span class="n">p</span><span class="o">.</span><span class="n">up</span><span class="p">[</span><span class="n">V</span><span class="p">]</span> <span class="o">=</span> <span class="n">p_max</span><span class="p">[</span><span class="n">V</span><span class="p">]</span>
+    <span class="n">u</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Variable</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"u"</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="s2">"binary"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="n">J</span><span class="p">,</span> <span class="n">description</span><span class="o">=</span><span class="s2">"violation indicator"</span><span class="p">)</span>
+
+    <span class="n">mismatch</span> <span class="o">=</span> <span class="n">omega</span><span class="p">[</span><span class="n">J</span><span class="p">]</span> <span class="o">+</span> <span class="n">gp</span><span class="o">.</span><span class="n">Sum</span><span class="p">(</span><span class="n">V</span><span class="p">,</span> <span class="n">p</span><span class="p">[</span><span class="n">V</span><span class="p">])</span> <span class="o">-</span> <span class="n">demand</span>
+
+    <span class="n">supply_demand_leq</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Equation</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"supply_demand_leq"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="n">J</span><span class="p">)</span>
+    <span class="n">supply_demand_leq</span><span class="p">[</span><span class="n">J</span><span class="p">]</span> <span class="o">=</span> <span class="n">mismatch</span> <span class="o">&lt;=</span> <span class="n">Delta_</span> <span class="o">+</span> <span class="n">M_plus</span><span class="p">[</span><span class="n">J</span><span class="p">]</span> <span class="o">*</span> <span class="n">u</span><span class="p">[</span><span class="n">J</span><span class="p">]</span>
+
+    <span class="n">supply_demand_geq</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Equation</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"supply_demand_geq"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="n">J</span><span class="p">)</span>
+    <span class="n">supply_demand_geq</span><span class="p">[</span><span class="n">J</span><span class="p">]</span> <span class="o">=</span> <span class="n">mismatch</span> <span class="o">&gt;=</span> <span class="o">-</span><span class="n">Delta_</span> <span class="o">-</span> <span class="n">M_minus</span><span class="p">[</span><span class="n">J</span><span class="p">]</span> <span class="o">*</span> <span class="n">u</span><span class="p">[</span><span class="n">J</span><span class="p">]</span>
+
+    <span class="n">success_probability</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Equation</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"success_probability"</span><span class="p">)</span>
+    <span class="n">success_probability</span><span class="p">[</span><span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Sum</span><span class="p">(</span><span class="n">J</span><span class="p">,</span> <span class="n">u</span><span class="p">[</span><span class="n">J</span><span class="p">])</span> <span class="o">&lt;=</span> <span class="n">eps_</span> <span class="o">*</span> <span class="n">gp</span><span class="o">.</span><span class="n">Card</span><span class="p">(</span><span class="n">J</span><span class="p">)</span>
+
+    <span class="k">return</span> <span class="n">gp</span><span class="o">.</span><span class="n">Model</span><span class="p">(</span>
+        <span class="n">m</span><span class="p">,</span>
+        <span class="s2">"economic_dispatch"</span><span class="p">,</span>
+        <span class="n">equations</span><span class="o">=</span><span class="n">m</span><span class="o">.</span><span class="n">getEquations</span><span class="p">(),</span>
+        <span class="n">problem</span><span class="o">=</span><span class="s2">"MIP"</span><span class="p">,</span>
+        <span class="n">sense</span><span class="o">=</span><span class="s2">"min"</span><span class="p">,</span>
+        <span class="n">objective</span><span class="o">=</span><span class="n">gp</span><span class="o">.</span><span class="n">Sum</span><span class="p">(</span><span class="n">V</span><span class="p">,</span> <span class="n">c_var</span><span class="p">[</span><span class="n">V</span><span class="p">]</span> <span class="o">*</span> <span class="n">p</span><span class="p">[</span><span class="n">V</span><span class="p">]),</span>
+    <span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">solve_dispatch</span><span class="p">(</span><span class="n">model</span><span class="p">):</span>
+    <span class="n">model</span><span class="o">.</span><span class="n">solve</span><span class="p">(</span><span class="n">solver</span><span class="o">=</span><span class="n">SOLVER</span><span class="p">,</span> <span class="n">options</span><span class="o">=</span><span class="n">gp</span><span class="o">.</span><span class="n">Options</span><span class="p">(</span><span class="n">relative_optimality_gap</span><span class="o">=</span><span class="mi">0</span><span class="p">))</span>
+    <span class="k">if</span> <span class="n">model</span><span class="o">.</span><span class="n">status</span> <span class="o">==</span> <span class="n">gp</span><span class="o">.</span><span class="n">ModelStatus</span><span class="o">.</span><span class="n">OptimalGlobal</span><span class="p">:</span>
+        <span class="k">return</span> <span class="kc">True</span>
+    <span class="k">if</span> <span class="n">model</span><span class="o">.</span><span class="n">status</span> <span class="ow">in</span> <span class="p">(</span><span class="n">gp</span><span class="o">.</span><span class="n">ModelStatus</span><span class="o">.</span><span class="n">InfeasibleGlobal</span><span class="p">,</span> <span class="n">gp</span><span class="o">.</span><span class="n">ModelStatus</span><span class="o">.</span><span class="n">IntegerInfeasible</span><span class="p">):</span>
+        <span class="k">return</span> <span class="kc">False</span>
+    <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Dispatch solve terminated with model status </span><span class="si">{</span><span class="n">model</span><span class="o">.</span><span class="n">status</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>For demonstration purposes, we solve the model for <span class="math notranslate nohighlight">\(\varepsilon=0.20\)</span> and <span class="math notranslate nohighlight">\(\Delta=1000\)</span>. Thus at most 100 of the 500 wind outcomes may violate the joint mismatch limit. We report both the production cost and the actual number of sample violations, checked with a numerical tolerance of <span class="math notranslate nohighlight">\(10^{-5}\)</span>.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">eps</span> <span class="o">=</span> <span class="mf">0.20</span>
+<span class="n">Delta</span> <span class="o">=</span> <span class="mi">1000</span>
+<span class="n">model</span> <span class="o">=</span> <span class="n">economic_dispatch</span><span class="p">(</span><span class="n">nodes</span><span class="p">,</span> <span class="n">wind_production_samples</span><span class="p">,</span> <span class="n">eps</span><span class="p">,</span> <span class="n">Delta</span><span class="p">)</span>
+<span class="k">if</span> <span class="ow">not</span> <span class="n">solve_dispatch</span><span class="p">(</span><span class="n">model</span><span class="p">):</span>
+    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"The demonstration dispatch problem is infeasible."</span><span class="p">)</span>
+
+<span class="n">p</span><span class="p">,</span> <span class="n">u</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">container</span><span class="p">[</span><span class="s2">"p"</span><span class="p">],</span> <span class="n">model</span><span class="o">.</span><span class="n">container</span><span class="p">[</span><span class="s2">"u"</span><span class="p">]</span>
+<span class="n">sum_production</span> <span class="o">=</span> <span class="n">p</span><span class="o">.</span><span class="n">records</span><span class="p">[</span><span class="s2">"level"</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
+<span class="n">sum_demand</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">data</span><span class="p">[</span><span class="s2">"d"</span><span class="p">]</span> <span class="k">for</span> <span class="n">data</span> <span class="ow">in</span> <span class="n">nodes</span><span class="o">.</span><span class="n">values</span><span class="p">())</span>
+<span class="n">tolerance</span> <span class="o">=</span> <span class="mf">1e-5</span>
+<span class="n">mismatches</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">wind_production_samples</span><span class="p">)</span> <span class="o">+</span> <span class="n">sum_production</span> <span class="o">-</span> <span class="n">sum_demand</span>
+<span class="n">violations</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">count_nonzero</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">mismatches</span><span class="p">)</span> <span class="o">&gt;</span> <span class="n">Delta</span> <span class="o">+</span> <span class="n">tolerance</span><span class="p">)</span>
+<span class="k">assert</span> <span class="n">violations</span> <span class="o">&lt;=</span> <span class="n">eps</span> <span class="o">*</span> <span class="nb">len</span><span class="p">(</span><span class="n">wind_production_samples</span><span class="p">)</span> <span class="o">+</span> <span class="n">tolerance</span>
+<span class="k">assert</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">u</span><span class="o">.</span><span class="n">records</span><span class="p">[</span><span class="s2">"level"</span><span class="p">]</span> <span class="o">-</span> <span class="n">u</span><span class="o">.</span><span class="n">records</span><span class="p">[</span><span class="s2">"level"</span><span class="p">]</span><span class="o">.</span><span class="n">round</span><span class="p">())</span> <span class="o">&lt;=</span> <span class="n">tolerance</span><span class="p">)</span><span class="o">.</span><span class="n">all</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Total energy demand: </span><span class="si">{</span><span class="n">sum_demand</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Total optimal energy production: </span><span class="si">{</span><span class="n">sum_production</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Total energy production cost: </span><span class="si">{</span><span class="n">model</span><span class="o">.</span><span class="n">objective_value</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Joint mismatch violations: </span><span class="si">{</span><span class="n">violations</span><span class="si">}</span><span class="s2"> / </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">wind_production_samples</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Total energy demand: 3007.112
+Total optimal energy production: 1733.393
+Total energy production cost: 7850.601
+Joint mismatch violations: 100 / 500
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="visualizing-and-understanding-the-solution">
+<h2>Visualizing and understanding the solution<a class="headerlink" href="#visualizing-and-understanding-the-solution" title="Link to this heading">#</a></h2>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">df_nodes</span><span class="p">[</span><span class="s2">"sol"</span><span class="p">]</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">({</span><span class="nb">int</span><span class="p">(</span><span class="n">i</span><span class="p">):</span> <span class="n">level</span> <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">level</span> <span class="ow">in</span> <span class="n">p</span><span class="o">.</span><span class="n">toDict</span><span class="p">()</span><span class="o">.</span><span class="n">items</span><span class="p">()})</span>
+<span class="n">ShowInstance</span><span class="p">(</span><span class="n">df_nodes</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../../_images/a8dabc011608feeef4c62199a2ca0c8a87223d7183e4b6714d272cffe0978f27.png" src="../../_images/a8dabc011608feeef4c62199a2ca0c8a87223d7183e4b6714d272cffe0978f27.png" />
+</div>
+</div>
+</section>
+<section id="sensitivity-analysis">
+<h2>Sensitivity analysis<a class="headerlink" href="#sensitivity-analysis" title="Link to this heading">#</a></h2>
+<p>Next, we will study the sensitivity of the optimal solution and value to the different risk guarantee levels - this helps the decision maker find a level that offers the best risk-reward tradeoff. To this end, we solve the same MILO varying the values first of <span class="math notranslate nohighlight">\(\varepsilon \in [0, 1]\)</span> (for fixed <span class="math notranslate nohighlight">\(\Delta=1000\)</span>) and then of <span class="math notranslate nohighlight">\(\Delta \in [0, 2000]\)</span> (for fixed <span class="math notranslate nohighlight">\(\varepsilon = 0.02\)</span>).</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fixed_Delta</span> <span class="o">=</span> <span class="mi">1000</span>
+
+<span class="n">feas_eps</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="n">feas_objs</span> <span class="o">=</span> <span class="p">[]</span>
+
+<span class="n">eps</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="n">model</span> <span class="o">=</span> <span class="n">economic_dispatch</span><span class="p">(</span><span class="n">nodes</span><span class="p">,</span> <span class="n">wind_production_samples</span><span class="p">,</span> <span class="n">eps</span><span class="p">,</span> <span class="n">fixed_Delta</span><span class="p">)</span>
+
+<span class="k">for</span> <span class="n">eps</span> <span class="ow">in</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">num</span><span class="o">=</span><span class="mi">20</span><span class="p">):</span>
+    <span class="n">model</span><span class="o">.</span><span class="n">container</span><span class="p">[</span><span class="s2">"epsilon"</span><span class="p">]</span><span class="o">.</span><span class="n">setRecords</span><span class="p">(</span><span class="n">eps</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">solve_dispatch</span><span class="p">(</span><span class="n">model</span><span class="p">):</span>
+        <span class="n">feas_eps</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">eps</span><span class="p">)</span>
+        <span class="n">feas_objs</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">objective_value</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Feasible risk levels: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">feas_eps</span><span class="p">)</span><span class="si">}</span><span class="s2"> / 20"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">feas_eps</span><span class="p">,</span> <span class="n">feas_objs</span><span class="p">,</span> <span class="n">marker</span><span class="o">=</span><span class="s2">"o"</span><span class="p">,</span> <span class="n">linestyle</span><span class="o">=</span><span class="s2">"--"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="sa">r</span><span class="s2">"$\varepsilon$"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s2">"objective value"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Feasible risk levels: 20 / 20
+</pre></div>
+</div>
+<img alt="../../_images/3b9bcaabdf98138f06e78bdf870d754ad47a06dc7ce064fb533687027cfcaf6c.png" src="../../_images/3b9bcaabdf98138f06e78bdf870d754ad47a06dc7ce064fb533687027cfcaf6c.png" />
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fixed_eps</span> <span class="o">=</span> <span class="mf">0.02</span>
+
+<span class="n">feas_Deltas</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="n">feas_objs</span> <span class="o">=</span> <span class="p">[]</span>
+
+<span class="n">Delta</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="n">model</span> <span class="o">=</span> <span class="n">economic_dispatch</span><span class="p">(</span><span class="n">nodes</span><span class="p">,</span> <span class="n">wind_production_samples</span><span class="p">,</span> <span class="n">fixed_eps</span><span class="p">,</span> <span class="n">Delta</span><span class="p">)</span>
+
+<span class="k">for</span> <span class="n">Delta</span> <span class="ow">in</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2000</span><span class="p">,</span> <span class="n">num</span><span class="o">=</span><span class="mi">20</span><span class="p">):</span>
+    <span class="n">model</span><span class="o">.</span><span class="n">container</span><span class="p">[</span><span class="s2">"Delta"</span><span class="p">]</span><span class="o">.</span><span class="n">setRecords</span><span class="p">(</span><span class="n">Delta</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">solve_dispatch</span><span class="p">(</span><span class="n">model</span><span class="p">):</span>
+        <span class="n">feas_Deltas</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">Delta</span><span class="p">)</span>
+        <span class="n">feas_objs</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">objective_value</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Feasible mismatch tolerances: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">feas_Deltas</span><span class="p">)</span><span class="si">}</span><span class="s2"> / 20"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">feas_Deltas</span><span class="p">,</span> <span class="n">feas_objs</span><span class="p">,</span> <span class="n">marker</span><span class="o">=</span><span class="s2">"o"</span><span class="p">,</span> <span class="n">linestyle</span><span class="o">=</span><span class="s2">"--"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="sa">r</span><span class="s2">"$\Delta$"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s2">"objective value"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Feasible mismatch tolerances: 15 / 20
+</pre></div>
+</div>
+<img alt="../../_images/846296b56b5f1c3d6c6925d8198b717efdb40de936a81cd16007d820cdce169f.png" src="../../_images/846296b56b5f1c3d6c6925d8198b717efdb40de936a81cd16007d820cdce169f.png" />
+</div>
+</div>
+<p>Smaller values of <span class="math notranslate nohighlight">\(\varepsilon\)</span> permit fewer sample violations, and smaller values of <span class="math notranslate nohighlight">\(\Delta\)</span> require a closer match between supply and demand. Either restriction can make the model infeasible. The plots show only parameter combinations for which an optimal solution was found; the printed counts indicate how many of the 20 tested values were feasible.</p>
+<p>As <span class="math notranslate nohighlight">\(\varepsilon\)</span> or <span class="math notranslate nohighlight">\(\Delta\)</span> increases, the feasible region expands and the minimum cost cannot increase. A flat zero-cost part of the curve does not imply zero generation. This dataset has 1308.236 units of zero-cost generation capacity, including 708.236 units that must be produced because of positive lower bounds. Once the zero-cost generators can satisfy the sample constraints, no positive-cost generation is needed. This differs from obtaining zero cost by relaxing the binary indicators: the latter would not respect the specified scenario violation budget.</p>
+<p>These sensitivity results concern the same 500 historical outcomes used in the model. Assessing performance on new outcomes requires a separate validation sample.</p>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./notebooks/09"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="03-seafood-distribution-center.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">9.3 Stock optimization for seafood distribution center</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="../10/10.00.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">10. Two-stage problems</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#preamble-install-gamspy-and-a-solver">Preamble: Install GAMSPy and a solver</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#problem-description">Problem description</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#data-import">Data import</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#milo-reformulation-for-the-chance-constrained-ed-problem">MILO reformulation for the chance-constrained ED problem</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#visualizing-and-understanding-the-solution">Visualizing and understanding the solution</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#sensitivity-analysis">Sensitivity analysis</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Adapted from the companion notebooks of the MO Book Group
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2022–2026.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

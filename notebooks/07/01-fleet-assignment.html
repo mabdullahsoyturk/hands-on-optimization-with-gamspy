@@ -1,0 +1,1765 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>7.1 Fleet assignment problem &#8212; Hands-On Mathematical Optimization with GAMSPy</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="../../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=f281be69"></script>
+    <script src="../../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../../_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'notebooks/07/01-fleet-assignment';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="7.2 Robustness analysis of BIM production plan via simulations" href="02-bim-robustness-analysis.html" />
+    <link rel="prev" title="7. Accounting for uncertainty: Optimization meets reality" href="07.00.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../intro.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">Hands-On Mathematical Optimization with GAMSPy</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../../intro.html">
+                    Hands-On Mathematical Optimization with GAMSPy
+                </a>
+            </li>
+        </ul>
+        <ul class="current nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../01/01.00.html">1. Mathematical optimization</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../01/01-production-planning.html">1.1 A first production planning problem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../01/02-production-planning-basic.html">1.2 A basic GAMSPy model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../01/03-production-planning-advanced.html">1.3 A data-driven GAMSPy model</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../02/02.00.html">2. Linear optimization</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../02/01-bim.html">2.1 BIM production planning using linear optimization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../02/02-lad-regression.html">2.2 Least absolute deviation (LAD) regression</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../02/03-mad-portfolio-optimization.html">2.3 Mean absolute deviation (MAD) portfolio optimization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../02/04-bim-maxmin.html">2.4 BIM production for worst case</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../02/05-bim-fractional.html">2.5 BIM production variants</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../02/06-bim-dual.html">2.6 Dual of the BIM production problem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../02/07-bim-demand-forecast.html">2.7 BIM production using demand forecasts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../02/08-L1-regression-wine-quality.html">Extra material: Wine quality prediction with <span class="math notranslate nohighlight">\(L_1\)</span> regression</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../02/09-production-facility-worst-case.html">Extra material: Multi-product facility production</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../03/03.00.html">3. Mixed-integer linear optimization</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../03/01-bim-perturbed.html">3.1 BIM production with perturbed data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../03/02-shift-scheduling.html">3.2 Workforce shift scheduling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../03/03-recharging-electric-vehicle.html">3.3 Recharging strategy for an electric vehicle</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../03/04-simple-production-model-gdp.html">3.4 Production model using disjunctions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../03/05-machine-scheduling.html">3.5 Machine scheduling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../03/06-facility-location.html">3.6 Facility location problem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../03/07-bim-production-revisited.html">3.7 BIM production revisited</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../03/08-cryptarithms.html">Extra material: Cryptarithms puzzle</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../03/09-strip-packing.html">Extra material: Strip packing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../03/10-job-shop-scheduling.html">Extra material: Job shop scheduling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../03/11-maintenance-planning.html">Extra material: Maintenance planning</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../04/04.00.html">4. Network optimization</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../04/01-dinner-seat-allocation.html">4.1 Dinner seating arrangement</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../04/02-mincost-flow.html">4.2 Minimum-cost flow problem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../04/03-gasoline-distribution.html">4.3 Gasoline distribution</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../04/04-exam-room-scheduling.html">4.4 Exam room scheduling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../04/05-cryptocurrency-arbitrage.html">4.5 Cryptocurrency arbitrage search</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../04/06-power-network.html">Extra material: Energy dispatch problem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../04/07-forex-arbitrage.html">Extra material: Forex arbitrage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../04/08-traveling-salesman-problem.html">Extra material: Traveling salesman problem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../04/09-shortest-path-road-networks.html">Extra material: Shortest path problem in real life</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../05/05.00.html">5. Convex optimization</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../05/01-milk-pooling.html">5.1 Milk pooling and blending</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../05/02-ols-regression.html">5.2 Ordinary least squares (OLS) regression</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../05/03-markowitz-portfolio.html">5.3 Markowitz portfolio optimization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../05/04-svm-binary-classification.html">5.4 Support vector machines for binary classification</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../05/05-refinery-production.html">Extra material: Refinery production and shadow pricing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../05/06-cutting-stock.html">Extra material: Cutting stock</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../06/06.00.html">6. Conic optimization</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../06/01-economic-order-quantity.html">6.1 Economic order quantity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../06/02-kelly-criterion.html">6.2 The Kelly criterion</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../06/03-markowitz-portfolio-revisited.html">6.3 Markowitz portfolio optimization revisited</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../06/04-building-insulation.html">6.4 Optimal design of multilayered building insulation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../06/05-svm-conic.html">Extra material: Support vector machines with conic optimization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../06/06-investment-wheel.html">Extra material: Luenberger’s investment wheel</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../06/07-optimal-growth-portfolios.html">Extra material: Optimal growth portfolios with risk aversion</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="07.00.html">7. Accounting for uncertainty: Optimization meets reality</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">7.1 Fleet assignment problem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="02-bim-robustness-analysis.html">7.2 Robustness analysis of BIM production plan via simulations</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../08/08.00.html">8. Robust optimization: Single-stage problems</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../08/01-bim-robust-optimization.html">8.1 Robust BIM microchip production problem</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../09/09.00.html">9. Stochastic optimization: Single-stage problems</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../09/01-markowitz-portfolio-with-chance-constraint.html">9.1 Markowitz portfolio optimization with chance constraints</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../09/02-pop-up-shop.html">9.2 Pop-up shop</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../09/03-seafood-distribution-center.html">9.3 Stock optimization for seafood distribution center</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../09/04-economic-dispatch.html">9.4 Economic dispatch in renewable energy systems using chance constraints</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../10/10.00.html">10. Two-stage problems</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../10/01-aircraft-seat-allocation.html">10.1 Aircraft seat allocation problem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../10/02-two-stage-production-planning.html">10.2 Two-stage production planning using column-and-constraint generation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../10/03-opf-linear-decision-rule.html">10.3 Optimal power flow problem with recourse actions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../10/04-farmer-problem.html">Extra material: The farmer’s problem and its variants</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../10/05-opf-wind-curtailment.html">Extra material: Two-stage energy dispatch optimization with wind curtailment</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../appendix/appendix.html">Appendix: Working with GAMSPy</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../appendix/installing-gamspy-and-solvers.html">Solvers used in this book</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../appendix/gamspy-style-guide.html">GAMSPy style guide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../appendix/functional-programming-gamspy.html">Functional programming with GAMSPy</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../genindex.html">Index</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../../_sources/notebooks/07/01-fleet-assignment.ipynb" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>7.1 Fleet assignment problem</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#problem-description">Problem description</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#preamble-install-gamspy-and-a-solver">Preamble: Install GAMSPy and a solver</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#generate-flight-data">Generate flight data</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#visualize-flight-data">Visualize flight data</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#gamspy-model">GAMSPy model</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#naive-model-formulation">Naive model formulation</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#symmetry-free-and-totally-unimodular-model-formulation">Symmetry-free and totally-unimodular model formulation</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#create-flight-and-aircraft-schedules">Create flight and aircraft schedules</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#reducing-riskiness-of-the-schedule">Reducing riskiness of the schedule</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="fleet-assignment-problem">
+<span id="index-9"></span><span id="index-8"></span><span id="index-7"></span><span id="index-6"></span><span id="index-5"></span><span id="index-4"></span><span id="index-3"></span><span id="index-2"></span><span id="index-1"></span><span id="index-0"></span><h1>7.1 Fleet assignment problem<a class="headerlink" href="#fleet-assignment-problem" title="Link to this heading">#</a></h1>
+<section id="problem-description">
+<h2>Problem description<a class="headerlink" href="#problem-description" title="Link to this heading">#</a></h2>
+<p>Given a set of flights to be flown, an airline company needs to determine the specific route flown by each airplane in the most cost-effective way. Clearly, the airline company should try to use as few airplanes as possible, but the same airplane can operate two subsequent flights only if the time interval between the arrival of the first flight and the departure of the next flight is longer than or equal to one hour.</p>
+<p>Airport compatibility is assumed; only turnaround time restricts connections.</p>
+<p>The task of the airline operations team is to determine the minimum number of airplanes needed to operate the given list of flights. This problem is known as the <strong>fleet assignment problem</strong> or <strong>aircraft rotation problem</strong>. We are going to consider the simplest version of the problem where all <span class="math notranslate nohighlight">\(M\)</span> available airplanes are assumed to be identical.</p>
+</section>
+<section id="preamble-install-gamspy-and-a-solver">
+<h2>Preamble: Install GAMSPy and a solver<a class="headerlink" href="#preamble-install-gamspy-and-a-solver" title="Link to this heading">#</a></h2>
+<p>The following cell selects the solver for the notebook. If run on Google Colab, the cell installs GAMSPy and the HiGHS solver, while, if run elsewhere, it assumes GAMSPy and HiGHS have been previously installed. The solver name is stored in a global variable <code class="docutils literal notranslate"><span class="pre">SOLVER</span></code> for later use. See <a class="reference internal" href="../appendix/installing-gamspy-and-solvers.html"><span class="std std-doc">Solvers used in this book</span></a> for installation, licensing and the available solvers.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+
+<span class="k">if</span> <span class="s2">"google.colab"</span> <span class="ow">in</span> <span class="n">sys</span><span class="o">.</span><span class="n">modules</span><span class="p">:</span>
+    <span class="o">%</span><span class="k">pip</span> install gamspy &gt;/dev/null 2&gt;/dev/null
+    <span class="o">!</span>gamspy<span class="w"> </span>install<span class="w"> </span>solver<span class="w"> </span>highs<span class="w"> </span>&gt;/dev/null<span class="w"> </span><span class="m">2</span>&gt;/dev/null
+
+<span class="n">SOLVER</span> <span class="o">=</span> <span class="s2">"highs"</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="generate-flight-data">
+<h2>Generate flight data<a class="headerlink" href="#generate-flight-data" title="Link to this heading">#</a></h2>
+<p>Times are measured in hours. To reproduce the textbook instance, the call below requests durations of 3, 6, 9 or 12 hours and keeps the defaults of 30 flights, a 24-hour horizon and seed 0. The general generator’s default duration range is 1–4 hours; <code class="docutils literal notranslate"><span class="pre">duration_step</span></code> selects the spacing between allowed durations.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">gamspy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">gp</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">networkx</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">nx</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">numpy.random</span><span class="w"> </span><span class="kn">import</span> <span class="n">RandomState</span>
+
+
+<span class="c1"># python generator creates departure and arrival times for a single airport</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">generate_flights</span><span class="p">(</span>
+    <span class="n">N_flights</span><span class="o">=</span><span class="mi">30</span><span class="p">,</span>
+    <span class="n">min_duration</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
+    <span class="n">max_duration</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span>
+    <span class="n">max_departure</span><span class="o">=</span><span class="mi">24</span><span class="p">,</span>
+    <span class="n">seed</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
+    <span class="n">duration_step</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
+<span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Yield flights with integer-hour times and durations min + k * step &lt;= max."""</span>
+    <span class="n">values</span> <span class="o">=</span> <span class="p">(</span><span class="n">N_flights</span><span class="p">,</span> <span class="n">min_duration</span><span class="p">,</span> <span class="n">max_duration</span><span class="p">,</span> <span class="n">max_departure</span><span class="p">,</span> <span class="n">duration_step</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="nb">all</span><span class="p">(</span><span class="nb">isinstance</span><span class="p">(</span><span class="n">v</span><span class="p">,</span> <span class="p">(</span><span class="nb">int</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">integer</span><span class="p">))</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">values</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Flight counts and time parameters must be integers."</span><span class="p">)</span>
+    <span class="k">if</span> <span class="p">(</span>
+        <span class="n">N_flights</span> <span class="o">&lt;</span> <span class="mi">0</span>
+        <span class="ow">or</span> <span class="n">min_duration</span> <span class="o">&lt;=</span> <span class="mi">0</span>
+        <span class="ow">or</span> <span class="n">max_duration</span> <span class="o">&lt;</span> <span class="n">min_duration</span>
+        <span class="ow">or</span> <span class="n">duration_step</span> <span class="o">&lt;=</span> <span class="mi">0</span>
+        <span class="ow">or</span> <span class="n">max_departure</span> <span class="o">&lt;</span> <span class="n">min_duration</span>
+    <span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Use positive durations/step and a horizon that can fit a flight."</span><span class="p">)</span>
+    <span class="n">duration_count</span> <span class="o">=</span> <span class="p">(</span><span class="n">max_duration</span> <span class="o">-</span> <span class="n">min_duration</span><span class="p">)</span> <span class="o">//</span> <span class="n">duration_step</span> <span class="o">+</span> <span class="mi">1</span>
+    <span class="c1"># Retain RandomState and the two uniform draws to reproduce the textbook data.</span>
+    <span class="n">rs</span> <span class="o">=</span> <span class="n">RandomState</span><span class="p">(</span><span class="n">seed</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">flight</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">N_flights</span><span class="p">):</span>
+        <span class="n">end_flight</span> <span class="o">=</span> <span class="n">max_departure</span> <span class="o">+</span> <span class="mi">1</span>
+        <span class="k">while</span> <span class="n">end_flight</span> <span class="o">&gt;</span> <span class="n">max_departure</span><span class="p">:</span>
+            <span class="n">start_flight</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">floor</span><span class="p">(</span><span class="n">max_departure</span> <span class="o">*</span> <span class="n">rs</span><span class="o">.</span><span class="n">rand</span><span class="p">())</span>
+            <span class="n">duration</span> <span class="o">=</span> <span class="n">min_duration</span> <span class="o">+</span> <span class="n">duration_step</span> <span class="o">*</span> <span class="nb">int</span><span class="p">(</span><span class="n">duration_count</span> <span class="o">*</span> <span class="n">rs</span><span class="o">.</span><span class="n">rand</span><span class="p">())</span>
+            <span class="n">end_flight</span> <span class="o">=</span> <span class="n">start_flight</span> <span class="o">+</span> <span class="n">duration</span>
+        <span class="k">yield</span> <span class="n">flight</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">start_flight</span><span class="p">),</span> <span class="nb">int</span><span class="p">(</span><span class="n">end_flight</span><span class="p">)</span>
+
+
+<span class="c1"># generate flight data</span>
+<span class="n">FlightData</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span>
+    <span class="p">[</span>
+        <span class="p">[</span><span class="n">flight</span><span class="p">,</span> <span class="n">departure</span><span class="p">,</span> <span class="n">arrival</span><span class="p">]</span>
+        <span class="k">for</span> <span class="n">flight</span><span class="p">,</span> <span class="n">departure</span><span class="p">,</span> <span class="n">arrival</span> <span class="ow">in</span> <span class="n">generate_flights</span><span class="p">(</span><span class="n">min_duration</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">max_duration</span><span class="o">=</span><span class="mi">12</span><span class="p">,</span> <span class="n">duration_step</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
+    <span class="p">]</span>
+<span class="p">)</span>
+<span class="n">FlightData</span><span class="o">.</span><span class="n">columns</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"Flight"</span><span class="p">,</span> <span class="s2">"Departure"</span><span class="p">,</span> <span class="s2">"Arrival"</span><span class="p">]</span>
+<span class="n">FlightData</span><span class="o">.</span><span class="n">set_index</span><span class="p">(</span><span class="s2">"Flight"</span><span class="p">,</span> <span class="n">inplace</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">FlightData</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Departure</th>
+      <th>Arrival</th>
+    </tr>
+    <tr>
+      <th>Flight</th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>13</td>
+      <td>22</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>14</td>
+      <td>23</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>10</td>
+      <td>19</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>10</td>
+      <td>22</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>1</td>
+      <td>4</td>
+    </tr>
+    <tr>
+      <th>5</th>
+      <td>0</td>
+      <td>12</td>
+    </tr>
+    <tr>
+      <th>6</th>
+      <td>11</td>
+      <td>23</td>
+    </tr>
+    <tr>
+      <th>7</th>
+      <td>2</td>
+      <td>11</td>
+    </tr>
+    <tr>
+      <th>8</th>
+      <td>3</td>
+      <td>15</td>
+    </tr>
+    <tr>
+      <th>9</th>
+      <td>12</td>
+      <td>18</td>
+    </tr>
+    <tr>
+      <th>10</th>
+      <td>6</td>
+      <td>18</td>
+    </tr>
+    <tr>
+      <th>11</th>
+      <td>10</td>
+      <td>19</td>
+    </tr>
+    <tr>
+      <th>12</th>
+      <td>0</td>
+      <td>9</td>
+    </tr>
+    <tr>
+      <th>13</th>
+      <td>14</td>
+      <td>23</td>
+    </tr>
+    <tr>
+      <th>14</th>
+      <td>8</td>
+      <td>14</td>
+    </tr>
+    <tr>
+      <th>15</th>
+      <td>16</td>
+      <td>19</td>
+    </tr>
+    <tr>
+      <th>16</th>
+      <td>5</td>
+      <td>8</td>
+    </tr>
+    <tr>
+      <th>17</th>
+      <td>7</td>
+      <td>13</td>
+    </tr>
+    <tr>
+      <th>18</th>
+      <td>13</td>
+      <td>19</td>
+    </tr>
+    <tr>
+      <th>19</th>
+      <td>5</td>
+      <td>8</td>
+    </tr>
+    <tr>
+      <th>20</th>
+      <td>15</td>
+      <td>21</td>
+    </tr>
+    <tr>
+      <th>21</th>
+      <td>11</td>
+      <td>14</td>
+    </tr>
+    <tr>
+      <th>22</th>
+      <td>3</td>
+      <td>6</td>
+    </tr>
+    <tr>
+      <th>23</th>
+      <td>15</td>
+      <td>18</td>
+    </tr>
+    <tr>
+      <th>24</th>
+      <td>4</td>
+      <td>10</td>
+    </tr>
+    <tr>
+      <th>25</th>
+      <td>19</td>
+      <td>22</td>
+    </tr>
+    <tr>
+      <th>26</th>
+      <td>20</td>
+      <td>23</td>
+    </tr>
+    <tr>
+      <th>27</th>
+      <td>17</td>
+      <td>20</td>
+    </tr>
+    <tr>
+      <th>28</th>
+      <td>6</td>
+      <td>9</td>
+    </tr>
+    <tr>
+      <th>29</th>
+      <td>7</td>
+      <td>10</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+</section>
+<section id="visualize-flight-data">
+<h2>Visualize flight data<a class="headerlink" href="#visualize-flight-data" title="Link to this heading">#</a></h2>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># visualize flight data</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">draw_flights</span><span class="p">(</span><span class="n">FlightData</span><span class="p">):</span>
+    <span class="n">bar_style</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"alpha"</span><span class="p">:</span> <span class="mf">1.0</span><span class="p">,</span> <span class="s2">"lw"</span><span class="p">:</span> <span class="mi">10</span><span class="p">,</span> <span class="s2">"solid_capstyle"</span><span class="p">:</span> <span class="s2">"butt"</span><span class="p">}</span>
+    <span class="n">text_style</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="s2">"fontsize"</span><span class="p">:</span> <span class="mi">7</span><span class="p">,</span>
+        <span class="s2">"color"</span><span class="p">:</span> <span class="s2">"white"</span><span class="p">,</span>
+        <span class="s2">"weight"</span><span class="p">:</span> <span class="s2">"bold"</span><span class="p">,</span>
+        <span class="s2">"ha"</span><span class="p">:</span> <span class="s2">"center"</span><span class="p">,</span>
+        <span class="s2">"va"</span><span class="p">:</span> <span class="s2">"center"</span><span class="p">,</span>
+    <span class="p">}</span>
+    <span class="n">fig</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="mi">7</span><span class="p">))</span>
+    <span class="n">ax</span> <span class="o">=</span> <span class="n">fig</span><span class="o">.</span><span class="n">add_subplot</span><span class="p">(</span><span class="mi">111</span><span class="p">,</span> <span class="n">xlabel</span><span class="o">=</span><span class="s2">"Departure/Arrival Time"</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="s2">"Flight schedule"</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">get_yaxis</span><span class="p">()</span><span class="o">.</span><span class="n">set_visible</span><span class="p">(</span><span class="kc">False</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">flight</span><span class="p">,</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">FlightData</span><span class="o">.</span><span class="n">iterrows</span><span class="p">():</span>
+        <span class="n">departure</span><span class="p">,</span> <span class="n">arrival</span> <span class="o">=</span> <span class="n">row</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">([</span><span class="n">departure</span><span class="p">,</span> <span class="n">arrival</span><span class="p">],</span> <span class="p">[</span><span class="n">flight</span><span class="p">]</span> <span class="o">*</span> <span class="mi">2</span><span class="p">,</span> <span class="s2">"gray"</span><span class="p">,</span> <span class="o">**</span><span class="n">bar_style</span><span class="p">)</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">text</span><span class="p">((</span><span class="n">departure</span> <span class="o">+</span> <span class="n">arrival</span><span class="p">)</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span> <span class="n">flight</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"Flight </span><span class="si">{</span><span class="n">flight</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="o">**</span><span class="n">text_style</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">hr</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">25</span><span class="p">):</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">axvline</span><span class="p">(</span><span class="n">hr</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.1</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_xlim</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">25</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_xticks</span><span class="p">([</span><span class="mi">4</span> <span class="o">*</span> <span class="n">i</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">7</span><span class="p">)])</span>
+    <span class="k">return</span> <span class="n">ax</span>
+
+
+<span class="n">ax</span> <span class="o">=</span> <span class="n">draw_flights</span><span class="p">(</span><span class="n">FlightData</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../../_images/01c101d33db90b8d5dc78d711ef8c7ff01bf3c67b053654dc98f404ead1ea900.png" src="../../_images/01c101d33db90b8d5dc78d711ef8c7ff01bf3c67b053654dc98f404ead1ea900.png" />
+</div>
+</div>
+</section>
+<section id="gamspy-model">
+<h2>GAMSPy model<a class="headerlink" href="#gamspy-model" title="Link to this heading">#</a></h2>
+<p>The fleet assignment problem can be formulated and solved as an MILO problem. The idea of the MILO problem formulation is to construct feasible paths in a directed graph where the flights are nodes with indices <span class="math notranslate nohighlight">\(\mathcal{F} = \left\{ 1, \ldots, F \right\}\)</span>. The set of arcs <span class="math notranslate nohighlight">\(\mathcal{A} \subseteq \mathcal{F} \times \mathcal{F}\)</span> that can be used by each aircraft is then:</p>
+<div class="math notranslate nohighlight">
+\[
+\mathcal{A} = \{ (f_1, f_2) \ : \ f_1 \text{ arrives at least 1h before the departure of } f_2 \}.
+\]</div>
+<p>The following cell finds the set of arcs that can be used. These arcs are displayed in a graph of the flight data. Arcs corresponding to the minimum time between arrival and departure are highlighted in red.</p>
+<p>The mathematical formulation uses flight indices <span class="math notranslate nohighlight">\(1,\ldots,F\)</span>; the DataFrame uses labels <span class="math notranslate nohighlight">\(0,\ldots,F-1\)</span>. The dummy nodes in the next illustrative formulation are separate from those DataFrame labels.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">min_time</span> <span class="o">=</span> <span class="mi">1</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">feasible_flight_pairs</span><span class="p">(</span><span class="n">FlightData</span><span class="p">,</span> <span class="n">min_time</span><span class="o">=</span><span class="mi">1</span><span class="p">):</span>
+    <span class="c1"># return a dictionary of turnaround times indexed by flight pairs</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">turnaround</span><span class="p">(</span><span class="n">pair</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">FlightData</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">pair</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="s2">"Departure"</span><span class="p">]</span> <span class="o">-</span> <span class="n">FlightData</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">pair</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="s2">"Arrival"</span><span class="p">]</span>
+
+    <span class="n">pairs</span> <span class="o">=</span> <span class="nb">filter</span><span class="p">(</span>
+        <span class="k">lambda</span> <span class="n">pair</span><span class="p">:</span> <span class="n">turnaround</span><span class="p">(</span><span class="n">pair</span><span class="p">)</span> <span class="o">&gt;=</span> <span class="n">min_time</span><span class="p">,</span>
+        <span class="p">[(</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">FlightData</span><span class="o">.</span><span class="n">index</span> <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="n">FlightData</span><span class="o">.</span><span class="n">index</span> <span class="k">if</span> <span class="n">i</span> <span class="o">!=</span> <span class="n">j</span><span class="p">],</span>
+    <span class="p">)</span>
+    <span class="k">return</span> <span class="p">{</span><span class="n">pair</span><span class="p">:</span> <span class="n">turnaround</span><span class="p">(</span><span class="n">pair</span><span class="p">)</span> <span class="k">for</span> <span class="n">pair</span> <span class="ow">in</span> <span class="n">pairs</span><span class="p">}</span>
+
+
+<span class="n">flight_pairs</span> <span class="o">=</span> <span class="n">feasible_flight_pairs</span><span class="p">(</span><span class="n">FlightData</span><span class="p">)</span><span class="o">.</span><span class="n">keys</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>The following cell presents a visualization of the graph of feasible paths in which an aircraft can be reassigned from one flight to subsequent flight. Each node on the graph corresponds to a flight. An edge from flight <span class="math notranslate nohighlight">\(f_1\)</span> to flight <span class="math notranslate nohighlight">\(f_2\)</span> is included only if there is at least <code class="docutils literal notranslate"><span class="pre">min_time</span></code> hours available to <code class="docutils literal notranslate"><span class="pre">turn</span> <span class="pre">around</span></code> the aircraft. Edges that allow exactly <code class="docutils literal notranslate"><span class="pre">min_time</span></code> hours between flights are colored red because these leave no slack beyond the assumed minimum turnaround.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">dg</span> <span class="o">=</span> <span class="n">nx</span><span class="o">.</span><span class="n">DiGraph</span><span class="p">()</span>
+
+<span class="k">for</span> <span class="n">flight</span> <span class="ow">in</span> <span class="n">FlightData</span><span class="o">.</span><span class="n">index</span><span class="p">:</span>
+    <span class="n">_</span> <span class="o">=</span> <span class="n">dg</span><span class="o">.</span><span class="n">add_node</span><span class="p">(</span><span class="n">flight</span><span class="p">)</span>
+
+<span class="k">for</span> <span class="n">pair</span><span class="p">,</span> <span class="n">dur</span> <span class="ow">in</span> <span class="n">feasible_flight_pairs</span><span class="p">(</span><span class="n">FlightData</span><span class="p">,</span> <span class="n">min_time</span><span class="p">)</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+    <span class="n">_</span> <span class="o">=</span> <span class="n">dg</span><span class="o">.</span><span class="n">add_edge</span><span class="p">(</span><span class="n">pair</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">pair</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">color</span><span class="o">=</span><span class="s2">"r"</span> <span class="k">if</span> <span class="n">dur</span> <span class="o">&lt;=</span> <span class="n">min_time</span> <span class="k">else</span> <span class="s2">"g"</span><span class="p">)</span>
+
+<span class="n">size</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="mf">1.5</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">FlightData</span><span class="p">)))</span>
+<span class="n">fig</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="n">size</span><span class="p">,</span> <span class="n">size</span><span class="p">))</span>
+<span class="n">pos</span> <span class="o">=</span> <span class="n">nx</span><span class="o">.</span><span class="n">circular_layout</span><span class="p">(</span><span class="n">dg</span><span class="p">)</span>
+<span class="n">nx</span><span class="o">.</span><span class="n">draw_networkx_nodes</span><span class="p">(</span><span class="n">dg</span><span class="p">,</span> <span class="n">pos</span><span class="o">=</span><span class="n">pos</span><span class="p">,</span> <span class="n">node_size</span><span class="o">=</span><span class="mi">500</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.8</span><span class="p">)</span>
+<span class="n">nx</span><span class="o">.</span><span class="n">draw_networkx_labels</span><span class="p">(</span><span class="n">dg</span><span class="p">,</span> <span class="n">pos</span><span class="o">=</span><span class="n">pos</span><span class="p">,</span> <span class="n">font_color</span><span class="o">=</span><span class="s2">"w"</span><span class="p">)</span>
+<span class="n">nx</span><span class="o">.</span><span class="n">draw_networkx_edges</span><span class="p">(</span><span class="n">dg</span><span class="p">,</span> <span class="n">pos</span><span class="o">=</span><span class="n">pos</span><span class="p">,</span> <span class="n">width</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span> <span class="n">edge_color</span><span class="o">=</span><span class="p">[</span><span class="n">dg</span><span class="o">.</span><span class="n">edges</span><span class="p">[</span><span class="n">u</span><span class="p">,</span> <span class="n">v</span><span class="p">][</span><span class="s2">"color"</span><span class="p">]</span> <span class="k">for</span> <span class="n">u</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">dg</span><span class="o">.</span><span class="n">edges</span><span class="p">])</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../../_images/85d6b652c35c93fef8d6f40716ff8c6893b7f823f030786252bf2320175f7e00.png" src="../../_images/85d6b652c35c93fef8d6f40716ff8c6893b7f823f030786252bf2320175f7e00.png" />
+</div>
+</div>
+<section id="naive-model-formulation">
+<h3>Naive model formulation<a class="headerlink" href="#naive-model-formulation" title="Link to this heading">#</a></h3>
+<p>An idea of an MILO formulation of the problem is to construct a feasible path for each aircraft in a graph where the flights are nodes with indices <span class="math notranslate nohighlight">\(1, \ldots, F\)</span>, and there is one source node <span class="math notranslate nohighlight">\(0\)</span> and a sink node <span class="math notranslate nohighlight">\(F + 1\)</span>. The set of arcs <span class="math notranslate nohighlight">\(\mathcal{A}'\)</span> that can be used by each aircraft is then:</p>
+<div class="math notranslate nohighlight">
+\[
+\mathcal{A'} =
+\bigcup_{f_1,f_2 \in \mathcal{F}} \{ (f_1, f_2) ~:~ f_1 \text{ arrives at least 1h before departure of } f_2 \} \cup \bigcup_{f \in \mathcal{F}}  \{ (0, f), \ (f, F+1)\}
+\]</div>
+<p>where <span class="math notranslate nohighlight">\(0\)</span> and <span class="math notranslate nohighlight">\(F + 1\)</span> play the role of dummy flights before the first/after the last flight of a given aircraft’s assignment.</p>
+<p>Denote the set of aircraft indices as <span class="math notranslate nohighlight">\(\mathcal{M} = \{ 1, \ldots, M\}\)</span>. The decision variables then are:</p>
+<ul class="simple">
+<li><p><span class="math notranslate nohighlight">\(x_{f_1, f_2, i} \in \{0, 1\}\)</span>, <span class="math notranslate nohighlight">\((f_1, f_2) \in \mathcal{A}'\)</span>, <span class="math notranslate nohighlight">\(i \in \mathcal{M}\)</span> indicating whether the connection <span class="math notranslate nohighlight">\((f_1, f_2)\)</span> is operated by aircraft <span class="math notranslate nohighlight">\(i\)</span></p></li>
+<li><p><span class="math notranslate nohighlight">\(y_i \in \{0, 1\}\)</span>, for <span class="math notranslate nohighlight">\(i \in \mathcal{M}\)</span> indicating whether aircraft <span class="math notranslate nohighlight">\(i\)</span> is used or not</p></li>
+</ul>
+<p>The corresponding MILO problem is then:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{align}
+    \min \quad &amp; \sum\limits_{i \in \mathcal{M}} y_i \tag{a}\\
+    \text{s.t.} \quad
+    &amp; \sum\limits_{f_1:(f_1,f)\in\mathcal{A}'} x_{f_1, f, i} = \sum\limits_{f_2:(f,f_2)\in\mathcal{A}'} x_{f, f_2, i} &amp; \forall \, f \in \mathcal{F}, \ \forall \, i \in \mathcal{M} \tag{b}\\
+    &amp; \sum\limits_{i \in \mathcal{M}} \sum\limits_{f':(f',f)\in\mathcal{A}'} x_{f', f, i} = 1 &amp; \forall \, f \in \mathcal{F} \tag{c}\\
+    &amp; \sum\limits_{(0, f) \in \mathcal{A}'} x_{0, f, i} \leq 1 &amp; \forall \, i \in \mathcal{M} \tag{d}\\
+    &amp; x_{0, f, i} \leq y_i &amp; \forall \, f \in \mathcal{F}, \ \forall \, i \in \mathcal{M} \tag{e}\\
+    &amp; x_{f_1,f_2,i} \in \{0,1\} &amp; \forall \, (f_1,f_2) \in \mathcal{A}',\ i \in \mathcal{M} \tag{f}\\
+    &amp; y_i \in \{0,1\} &amp; \forall \, i \in \mathcal{M} \tag{g}
+\end{align}
+\end{split}\]</div>
+<p>where</p>
+<ul class="simple">
+<li><p>the objective function (a) aims to minimize the number of airplanes used;</p></li>
+<li><p>constraint (b) enforces that for a given real flight the number of used incoming arcs with airplane <span class="math notranslate nohighlight">\(i\)</span> must be equal to the number of outgoing arcs with this airplane;</p></li>
+<li><p>constraint (c) ensures that each flight is operated by exactly one aircraft;</p></li>
+<li><p>constraint (d) enforces that each airplane serves at most one sequence of flights;</p></li>
+<li><p>constraint (e) ensures that if at least one arc <span class="math notranslate nohighlight">\((0, f)\)</span> is used by a given airplane, then this airplane is used;</p></li>
+<li><p>constraints (f) and (g) are the integrality constraints.</p></li>
+</ul>
+<p>This formulation is very explicit and each decision there clearly corresponds to a real-life decision. However, it has a drawback – it is blind to the aircraft being all identical. Consider a situation where aircraft <span class="math notranslate nohighlight">\(1\)</span> is assigned to operate flights <span class="math notranslate nohighlight">\((1, 2, 3)\)</span> and aircraft <span class="math notranslate nohighlight">\(2\)</span> is assigned to operate flights <span class="math notranslate nohighlight">\((4, 5)\)</span>. Then, one can simply swap the flight assignment of the two aircraft between them and arrive at another solution that is essentially the same if the aircraft are all identical. In terms of mathematical optimization, this means that the problem has a lot of <em>symmetry</em> which produces a huge solution space that the solving algorithm has to explore.</p>
+<p>A normal practice is to eliminate symmetry from the problem, for example, by adding so-called <em>symmetry-breaking constraints</em> that do not change the problem but allow only one out of many equivalent solutions. Here, one such constraint would be</p>
+<div class="math notranslate nohighlight">
+\[
+\begin{align*}
+y_i \leq y_{i - 1} &amp; \qquad \forall \, i \in \mathcal{M}: \ i &gt; 1,
+\end{align*}
+\]</div>
+<p>which would ensure, at least, that we utilize airplanes in the order they appear on the list, i.e., aircraft <span class="math notranslate nohighlight">\(2\)</span> cannot be used if aircraft <span class="math notranslate nohighlight">\(1\)</span> was not used. However, an even better way of removing symmetry from the problem is to remove the airplanes from the model altogether.</p>
+</section>
+<section id="symmetry-free-and-totally-unimodular-model-formulation">
+<h3>Symmetry-free and totally-unimodular model formulation<a class="headerlink" href="#symmetry-free-and-totally-unimodular-model-formulation" title="Link to this heading">#</a></h3>
+<p>In the next model we only create flight combinations to be operated by a single aircraft and assign the actual aircraft in a post-processing step. First, for each node <span class="math notranslate nohighlight">\(f\in\mathcal{F}\)</span> in the DiGraph we define a set of input nodes <span class="math notranslate nohighlight">\(\mathcal{I}_f = \{f_1: (f_1, f)\in\mathcal{A}\}\)</span>  and a set of output nodes <span class="math notranslate nohighlight">\(\mathcal{O}_f = \{f_1: (f, f_1)\in\mathcal{A} \}\)</span>. In GAMSPy, we do not need to build these sets explicitly. The feasible flight pairs become a two-dimensional set <code class="docutils literal notranslate"><span class="pre">A</span></code> over the set of flights <code class="docutils literal notranslate"><span class="pre">F</span></code>, and an alias <code class="docutils literal notranslate"><span class="pre">G</span></code> provides a second index over the same flights. A sum over <code class="docutils literal notranslate"><span class="pre">A[G,</span> <span class="pre">F]</span></code> then runs over the input nodes <span class="math notranslate nohighlight">\(\mathcal{I}_f\)</span> of flight <code class="docutils literal notranslate"><span class="pre">F</span></code>, and a sum over <code class="docutils literal notranslate"><span class="pre">A[F,</span> <span class="pre">G]</span></code> over its output nodes <span class="math notranslate nohighlight">\(\mathcal{O}_f\)</span>. Set elements in GAMSPy are strings, so we convert the flight labels with <code class="docutils literal notranslate"><span class="pre">str</span></code>.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">m</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Container</span><span class="p">()</span>
+
+<span class="n">F</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Set</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"F"</span><span class="p">,</span> <span class="n">records</span><span class="o">=</span><span class="p">[</span><span class="nb">str</span><span class="p">(</span><span class="n">flight</span><span class="p">)</span> <span class="k">for</span> <span class="n">flight</span> <span class="ow">in</span> <span class="n">FlightData</span><span class="o">.</span><span class="n">index</span><span class="p">],</span> <span class="n">description</span><span class="o">=</span><span class="s2">"flights"</span><span class="p">)</span>
+<span class="n">G</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Alias</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"G"</span><span class="p">,</span> <span class="n">F</span><span class="p">)</span>
+<span class="n">A</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Set</span><span class="p">(</span>
+    <span class="n">m</span><span class="p">,</span>
+    <span class="s2">"A"</span><span class="p">,</span>
+    <span class="n">domain</span><span class="o">=</span><span class="p">[</span><span class="n">F</span><span class="p">,</span> <span class="n">F</span><span class="p">],</span>
+    <span class="n">records</span><span class="o">=</span><span class="p">[(</span><span class="nb">str</span><span class="p">(</span><span class="n">flight1</span><span class="p">),</span> <span class="nb">str</span><span class="p">(</span><span class="n">flight2</span><span class="p">))</span> <span class="k">for</span> <span class="n">flight1</span><span class="p">,</span> <span class="n">flight2</span> <span class="ow">in</span> <span class="n">flight_pairs</span><span class="p">],</span>
+    <span class="n">description</span><span class="o">=</span><span class="s2">"feasible connections"</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">F</span><span class="p">)</span><span class="si">}</span><span class="s2"> flights and </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">A</span><span class="p">)</span><span class="si">}</span><span class="s2"> feasible connections"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>30 flights and 187 feasible connections
+</pre></div>
+</div>
+</div>
+</div>
+<p>The decision variables are:</p>
+<ul class="simple">
+<li><p><span class="math notranslate nohighlight">\(x_{f_1, f_2}\in\{0,1\}\)</span> for all <span class="math notranslate nohighlight">\((f_1, f_2) \in\mathcal{A}\)</span> where <span class="math notranslate nohighlight">\(x_{f_1, f_2} = 1\)</span> indicates that an aircraft used for arriving flight <span class="math notranslate nohighlight">\(f_1\)</span> will be used for departing flight <span class="math notranslate nohighlight">\(f_2\)</span>.</p></li>
+<li><p><span class="math notranslate nohighlight">\(p_f\in\{0,1\}\)</span> for all <span class="math notranslate nohighlight">\(f\in\mathcal{F}\)</span> where <span class="math notranslate nohighlight">\(p_f = 1\)</span> indicates a previously unassigned aircraft will be used for departing flight <span class="math notranslate nohighlight">\(f\)</span>.</p></li>
+<li><p><span class="math notranslate nohighlight">\(q_f\in\{0,1\}\)</span> for all <span class="math notranslate nohighlight">\(f\in\mathcal{F}\)</span> where <span class="math notranslate nohighlight">\(q_f = 1\)</span> indicates an aircraft will be unassigned after arrival of flight <span class="math notranslate nohighlight">\(f\)</span>.</p></li>
+</ul>
+<p>The binary variables <span class="math notranslate nohighlight">\(p_f\)</span> and <span class="math notranslate nohighlight">\(q_f\)</span> correspond to arcs that link nodes to the sources and sinks of aircraft needed to complete all of the flights <span class="math notranslate nohighlight">\(f\in\mathcal{F}\)</span>. The objective is to minimize the number of required aircraft subject to the constraints that exactly one aircraft is assigned to and released from each node.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{align}
+\min \quad &amp; \sum_{f\in\mathcal{F}} p_f \\
+\text{s.t.}\quad &amp; p_f + \sum_{f_1\in\mathcal{I}_f} x_{f_1, f} = 1 &amp; \forall f\in\mathcal{F} \\
+&amp; q_f + \sum_{f_1\in\mathcal{O}_f} x_{f, f_1} = 1 &amp; \forall f\in\mathcal{F} \\
+&amp; x_{f_1,f_2}\in\{0,1\} &amp; \forall (f_1,f_2)\in\mathcal{A} \\
+&amp; p_f,q_f\in\{0,1\} &amp; \forall f\in\mathcal{F}
+\end{align}
+\end{split}\]</div>
+<p>Positive flight durations and forward-time connections make this graph acyclic, so the balance constraints produce paths rather than cycles.</p>
+<p>This model will give solutions where decisions <span class="math notranslate nohighlight">\(x_{f_1, f_2}\)</span> will yield paths corresponding to sequences of flights that can be operated with a single aircraft. To such paths, we can assign aircraft in an arbitrary fashion after the optimization is finished.</p>
+<p>The constraint matrix is <strong>totally unimodular</strong>: each connection column joins the incoming balance of one flight to the outgoing balance of another, giving the incidence matrix of a bipartite graph; the <span class="math notranslate nohighlight">\(p\)</span> and <span class="math notranslate nohighlight">\(q\)</span> columns have a single nonzero entry. With integer right-hand sides and bounds, the continuous relaxation has integer extreme points. Thus an integral optimal solution can be found without binary domains; this does not mean every feasible continuous solution is integral.</p>
+<p>The variable <code class="docutils literal notranslate"><span class="pre">x</span></code> is declared over all pairs of flights, but only the pairs in <code class="docutils literal notranslate"><span class="pre">A</span></code> appear in the equations, so GAMSPy generates only those variables. The next cell first solves the continuous relaxation of the model. In GAMSPy, the same equations and objective can be solved as a relaxed MIP by passing <code class="docutils literal notranslate"><span class="pre">problem=&quot;RMIP&quot;</span></code> to <code class="docutils literal notranslate"><span class="pre">gp.Model</span></code>: the binary variables are then treated as continuous variables with bounds <span class="math notranslate nohighlight">\([0,1]\)</span>. It then solves the binary model (<code class="docutils literal notranslate"><span class="pre">problem=&quot;MIP&quot;</span></code>), compares the two optima, and checks termination and integrality. The integrality check on the relaxation relies on a basic (vertex) LP solution, as HiGHS returns here; an interior-point method without crossover can instead return a fractional optimal solution. Since both solves write their solution into the same variables, the binary model is solved last: the following diagrams and schedules use the binary solution. The later fleet-limit/risk examples also retain binary domains.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">x</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Variable</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"x"</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="s2">"binary"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="p">[</span><span class="n">F</span><span class="p">,</span> <span class="n">F</span><span class="p">],</span> <span class="n">description</span><span class="o">=</span><span class="s2">"connection used"</span><span class="p">)</span>
+<span class="n">p</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Variable</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"p"</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="s2">"binary"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="n">F</span><span class="p">,</span> <span class="n">description</span><span class="o">=</span><span class="s2">"aircraft enters service"</span><span class="p">)</span>
+<span class="n">q</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Variable</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"q"</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="s2">"binary"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="n">F</span><span class="p">,</span> <span class="n">description</span><span class="o">=</span><span class="s2">"aircraft leaves service"</span><span class="p">)</span>
+
+<span class="n">sources</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Equation</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"sources"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="n">F</span><span class="p">)</span>
+<span class="n">sources</span><span class="p">[</span><span class="n">F</span><span class="p">]</span> <span class="o">=</span> <span class="n">p</span><span class="p">[</span><span class="n">F</span><span class="p">]</span> <span class="o">+</span> <span class="n">gp</span><span class="o">.</span><span class="n">Sum</span><span class="p">(</span><span class="n">A</span><span class="p">[</span><span class="n">G</span><span class="p">,</span> <span class="n">F</span><span class="p">],</span> <span class="n">x</span><span class="p">[</span><span class="n">G</span><span class="p">,</span> <span class="n">F</span><span class="p">])</span> <span class="o">==</span> <span class="mi">1</span>
+
+<span class="n">sinks</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Equation</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"sinks"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="n">F</span><span class="p">)</span>
+<span class="n">sinks</span><span class="p">[</span><span class="n">F</span><span class="p">]</span> <span class="o">=</span> <span class="n">q</span><span class="p">[</span><span class="n">F</span><span class="p">]</span> <span class="o">+</span> <span class="n">gp</span><span class="o">.</span><span class="n">Sum</span><span class="p">(</span><span class="n">A</span><span class="p">[</span><span class="n">F</span><span class="p">,</span> <span class="n">G</span><span class="p">],</span> <span class="n">x</span><span class="p">[</span><span class="n">F</span><span class="p">,</span> <span class="n">G</span><span class="p">])</span> <span class="o">==</span> <span class="mi">1</span>
+
+<span class="n">airplanes</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Sum</span><span class="p">(</span><span class="n">F</span><span class="p">,</span> <span class="n">p</span><span class="p">[</span><span class="n">F</span><span class="p">])</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">is_integral</span><span class="p">(</span><span class="o">*</span><span class="n">variables</span><span class="p">,</span> <span class="n">tol</span><span class="o">=</span><span class="mf">1e-6</span><span class="p">):</span>
+    <span class="k">return</span> <span class="nb">all</span><span class="p">(((</span><span class="n">v</span><span class="o">.</span><span class="n">records</span><span class="p">[</span><span class="s2">"level"</span><span class="p">]</span> <span class="o">-</span> <span class="n">v</span><span class="o">.</span><span class="n">records</span><span class="p">[</span><span class="s2">"level"</span><span class="p">]</span><span class="o">.</span><span class="n">round</span><span class="p">())</span><span class="o">.</span><span class="n">abs</span><span class="p">()</span> <span class="o">&lt;=</span> <span class="n">tol</span><span class="p">)</span><span class="o">.</span><span class="n">all</span><span class="p">()</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">variables</span><span class="p">)</span>
+
+
+<span class="c1"># Demonstrate the LO relaxation before the binary solve that is used for the schedule.</span>
+<span class="n">relaxed</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Model</span><span class="p">(</span>
+    <span class="n">m</span><span class="p">,</span> <span class="s2">"fleet_assignment_relaxed"</span><span class="p">,</span> <span class="n">equations</span><span class="o">=</span><span class="p">[</span><span class="n">sources</span><span class="p">,</span> <span class="n">sinks</span><span class="p">],</span> <span class="n">problem</span><span class="o">=</span><span class="s2">"RMIP"</span><span class="p">,</span> <span class="n">sense</span><span class="o">=</span><span class="s2">"min"</span><span class="p">,</span> <span class="n">objective</span><span class="o">=</span><span class="n">airplanes</span>
+<span class="p">)</span>
+<span class="n">relaxed</span><span class="o">.</span><span class="n">solve</span><span class="p">(</span><span class="n">solver</span><span class="o">=</span><span class="n">SOLVER</span><span class="p">)</span>
+<span class="k">assert</span> <span class="n">relaxed</span><span class="o">.</span><span class="n">status</span> <span class="o">==</span> <span class="n">gp</span><span class="o">.</span><span class="n">ModelStatus</span><span class="o">.</span><span class="n">OptimalGlobal</span>
+<span class="k">assert</span> <span class="n">is_integral</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">p</span><span class="p">,</span> <span class="n">q</span><span class="p">),</span> <span class="s2">"Expected an integral LO solution."</span>
+
+<span class="n">fleet_assignment</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Model</span><span class="p">(</span>
+    <span class="n">m</span><span class="p">,</span> <span class="s2">"fleet_assignment"</span><span class="p">,</span> <span class="n">equations</span><span class="o">=</span><span class="p">[</span><span class="n">sources</span><span class="p">,</span> <span class="n">sinks</span><span class="p">],</span> <span class="n">problem</span><span class="o">=</span><span class="s2">"MIP"</span><span class="p">,</span> <span class="n">sense</span><span class="o">=</span><span class="s2">"min"</span><span class="p">,</span> <span class="n">objective</span><span class="o">=</span><span class="n">airplanes</span>
+<span class="p">)</span>
+<span class="n">fleet_assignment</span><span class="o">.</span><span class="n">solve</span><span class="p">(</span><span class="n">solver</span><span class="o">=</span><span class="n">SOLVER</span><span class="p">)</span>
+<span class="k">assert</span> <span class="n">fleet_assignment</span><span class="o">.</span><span class="n">status</span> <span class="o">==</span> <span class="n">gp</span><span class="o">.</span><span class="n">ModelStatus</span><span class="o">.</span><span class="n">OptimalGlobal</span>
+<span class="k">assert</span> <span class="n">is_integral</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">p</span><span class="p">,</span> <span class="n">q</span><span class="p">),</span> <span class="s2">"Expected an integral solution."</span>
+<span class="k">assert</span> <span class="nb">abs</span><span class="p">(</span><span class="n">relaxed</span><span class="o">.</span><span class="n">objective_value</span> <span class="o">-</span> <span class="n">fleet_assignment</span><span class="o">.</span><span class="n">objective_value</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="mf">1e-6</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Minimum airplanes required = </span><span class="si">{</span><span class="n">fleet_assignment</span><span class="o">.</span><span class="n">objective_value</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Continuous relaxation also requires </span><span class="si">{</span><span class="n">relaxed</span><span class="o">.</span><span class="n">objective_value</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2"> airplanes"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Minimum airplanes required = 14.0
+Continuous relaxation also requires 14 airplanes
+</pre></div>
+</div>
+</div>
+</div>
+<p>We visualize the solution by redrawing the graph of possible paths and highlighting the edges that have been selected for aircraft reassignment. The helper functions below convert the solution of the GAMSPy variables, available with <code class="docutils literal notranslate"><span class="pre">toDict()</span></code>, into Python lists of the selected connections and flights, with flight labels converted back to integers.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">selected_pairs</span><span class="p">(</span><span class="n">x</span><span class="p">):</span>
+    <span class="k">return</span> <span class="p">[(</span><span class="nb">int</span><span class="p">(</span><span class="n">flight1</span><span class="p">),</span> <span class="nb">int</span><span class="p">(</span><span class="n">flight2</span><span class="p">))</span> <span class="k">for</span> <span class="p">(</span><span class="n">flight1</span><span class="p">,</span> <span class="n">flight2</span><span class="p">),</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">x</span><span class="o">.</span><span class="n">toDict</span><span class="p">()</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">if</span> <span class="n">value</span> <span class="o">&gt;</span> <span class="mf">0.5</span><span class="p">]</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">selected_flights</span><span class="p">(</span><span class="n">v</span><span class="p">):</span>
+    <span class="k">return</span> <span class="p">[</span><span class="nb">int</span><span class="p">(</span><span class="n">flight</span><span class="p">)</span> <span class="k">for</span> <span class="n">flight</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">v</span><span class="o">.</span><span class="n">toDict</span><span class="p">()</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">if</span> <span class="n">value</span> <span class="o">&gt;</span> <span class="mf">0.5</span><span class="p">]</span>
+
+
+<span class="n">dg_soln</span> <span class="o">=</span> <span class="n">nx</span><span class="o">.</span><span class="n">DiGraph</span><span class="p">()</span>
+
+<span class="k">for</span> <span class="n">flight</span> <span class="ow">in</span> <span class="n">FlightData</span><span class="o">.</span><span class="n">index</span><span class="p">:</span>
+    <span class="n">dg_soln</span><span class="o">.</span><span class="n">add_node</span><span class="p">(</span><span class="n">flight</span><span class="p">)</span>
+
+<span class="n">turnaround</span> <span class="o">=</span> <span class="n">feasible_flight_pairs</span><span class="p">(</span><span class="n">FlightData</span><span class="p">,</span> <span class="n">min_time</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">flight1</span><span class="p">,</span> <span class="n">flight2</span> <span class="ow">in</span> <span class="n">selected_pairs</span><span class="p">(</span><span class="n">x</span><span class="p">):</span>
+    <span class="n">dg_soln</span><span class="o">.</span><span class="n">add_edge</span><span class="p">(</span><span class="n">flight1</span><span class="p">,</span> <span class="n">flight2</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"r"</span> <span class="k">if</span> <span class="n">turnaround</span><span class="p">[</span><span class="n">flight1</span><span class="p">,</span> <span class="n">flight2</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="n">min_time</span> <span class="k">else</span> <span class="s2">"g"</span><span class="p">)</span>
+
+<span class="n">size</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="mf">1.5</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">FlightData</span><span class="p">)))</span>
+<span class="n">fig</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="n">size</span><span class="p">,</span> <span class="n">size</span><span class="p">))</span>
+
+<span class="n">nx</span><span class="o">.</span><span class="n">draw_networkx_nodes</span><span class="p">(</span><span class="n">dg_soln</span><span class="p">,</span> <span class="n">pos</span><span class="o">=</span><span class="n">pos</span><span class="p">,</span> <span class="n">node_size</span><span class="o">=</span><span class="mi">500</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.8</span><span class="p">)</span>
+<span class="n">nx</span><span class="o">.</span><span class="n">draw_networkx_labels</span><span class="p">(</span><span class="n">dg_soln</span><span class="p">,</span> <span class="n">pos</span><span class="o">=</span><span class="n">pos</span><span class="p">,</span> <span class="n">font_color</span><span class="o">=</span><span class="s2">"w"</span><span class="p">)</span>
+<span class="n">nx</span><span class="o">.</span><span class="n">draw_networkx_edges</span><span class="p">(</span><span class="n">dg</span><span class="p">,</span> <span class="n">pos</span><span class="o">=</span><span class="n">pos</span><span class="p">,</span> <span class="n">width</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span> <span class="n">edge_color</span><span class="o">=</span><span class="p">[</span><span class="n">dg</span><span class="o">.</span><span class="n">edges</span><span class="p">[</span><span class="n">u</span><span class="p">,</span> <span class="n">v</span><span class="p">][</span><span class="s2">"color"</span><span class="p">]</span> <span class="k">for</span> <span class="n">u</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">dg</span><span class="o">.</span><span class="n">edges</span><span class="p">])</span>
+<span class="n">nx</span><span class="o">.</span><span class="n">draw_networkx_edges</span><span class="p">(</span>
+    <span class="n">dg_soln</span><span class="p">,</span>
+    <span class="n">pos</span><span class="o">=</span><span class="n">pos</span><span class="p">,</span>
+    <span class="n">width</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span>
+    <span class="n">edge_color</span><span class="o">=</span><span class="p">[</span><span class="n">dg_soln</span><span class="o">.</span><span class="n">edges</span><span class="p">[</span><span class="n">u</span><span class="p">,</span> <span class="n">v</span><span class="p">][</span><span class="s2">"color"</span><span class="p">]</span> <span class="k">for</span> <span class="n">u</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">dg_soln</span><span class="o">.</span><span class="n">edges</span><span class="p">],</span>
+<span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../../_images/6a61a25fba5391bd2aa2a3f41f2a76c8b70187e344dc2a28577164a6e48894d1.png" src="../../_images/6a61a25fba5391bd2aa2a3f41f2a76c8b70187e344dc2a28577164a6e48894d1.png" />
+</div>
+</div>
+<p>We visualize the solution by drawing arcs where <span class="math notranslate nohighlight">\(x_{f_1, f_2} = 1\)</span> and where <span class="math notranslate nohighlight">\(p_f = 1\)</span> and <span class="math notranslate nohighlight">\(q_f = 1\)</span>. These arcs draw feasible paths through the graph corresponding to the assignment of one aircraft to service one or more flights. The arcs are green if the time between the two flights is strictly larger than the minimum layover time (1h) and red if it is equal. The drawing is wrapped in a function that we reuse for the schedules below, and we also count the red connections.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">draw_solution</span><span class="p">(</span><span class="n">FlightData</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">p</span><span class="p">,</span> <span class="n">q</span><span class="p">,</span> <span class="n">min_time</span><span class="o">=</span><span class="mi">1</span><span class="p">):</span>
+    <span class="n">ax</span> <span class="o">=</span> <span class="n">draw_flights</span><span class="p">(</span><span class="n">FlightData</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">flight1</span><span class="p">,</span> <span class="n">flight2</span> <span class="ow">in</span> <span class="n">selected_pairs</span><span class="p">(</span><span class="n">x</span><span class="p">):</span>
+        <span class="n">arr</span> <span class="o">=</span> <span class="n">FlightData</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">flight1</span><span class="p">,</span> <span class="s2">"Arrival"</span><span class="p">]</span>
+        <span class="n">dep</span> <span class="o">=</span> <span class="n">FlightData</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">flight2</span><span class="p">,</span> <span class="s2">"Departure"</span><span class="p">]</span>
+        <span class="n">c</span> <span class="o">=</span> <span class="s2">"r"</span> <span class="k">if</span> <span class="n">dep</span> <span class="o">-</span> <span class="n">arr</span> <span class="o">&lt;=</span> <span class="n">min_time</span> <span class="k">else</span> <span class="s2">"g"</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">([</span><span class="n">arr</span><span class="p">,</span> <span class="n">dep</span><span class="p">],</span> <span class="p">[</span><span class="n">flight1</span><span class="p">,</span> <span class="n">flight2</span><span class="p">],</span> <span class="n">color</span><span class="o">=</span><span class="n">c</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.4</span><span class="p">)</span>
+
+    <span class="k">for</span> <span class="n">flight</span> <span class="ow">in</span> <span class="n">selected_flights</span><span class="p">(</span><span class="n">p</span><span class="p">):</span>
+        <span class="n">dep</span> <span class="o">=</span> <span class="n">FlightData</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">flight</span><span class="p">,</span> <span class="s2">"Departure"</span><span class="p">]</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">([</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="n">dep</span><span class="p">],</span> <span class="p">[</span><span class="n">flight</span><span class="p">]</span> <span class="o">*</span> <span class="mi">2</span><span class="p">,</span> <span class="s2">"g"</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.4</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">flight</span> <span class="ow">in</span> <span class="n">selected_flights</span><span class="p">(</span><span class="n">q</span><span class="p">):</span>
+        <span class="n">arr</span> <span class="o">=</span> <span class="n">FlightData</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">flight</span><span class="p">,</span> <span class="s2">"Arrival"</span><span class="p">]</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">([</span><span class="n">arr</span><span class="p">,</span> <span class="mi">25</span><span class="p">],</span> <span class="p">[</span><span class="n">flight</span><span class="p">]</span> <span class="o">*</span> <span class="mi">2</span><span class="p">,</span> <span class="s2">"g"</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.4</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">ax</span>
+
+
+<span class="n">ax</span> <span class="o">=</span> <span class="n">draw_solution</span><span class="p">(</span><span class="n">FlightData</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">p</span><span class="p">,</span> <span class="n">q</span><span class="p">,</span> <span class="n">min_time</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+
+<span class="n">tight</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">turnaround</span><span class="p">[</span><span class="n">pair</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="n">min_time</span> <span class="k">for</span> <span class="n">pair</span> <span class="ow">in</span> <span class="n">selected_pairs</span><span class="p">(</span><span class="n">x</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Connections at the </span><span class="si">{</span><span class="n">min_time</span><span class="si">}</span><span class="s2">-hour minimum: </span><span class="si">{</span><span class="n">tight</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../../_images/21a34affd12a56810dded089832bd0528eeb299e1975c3bf8a9703795c5a5de6.png" src="../../_images/21a34affd12a56810dded089832bd0528eeb299e1975c3bf8a9703795c5a5de6.png" />
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Connections at the 1-hour minimum: 9
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="create-flight-and-aircraft-schedules">
+<h2>Create flight and aircraft schedules<a class="headerlink" href="#create-flight-and-aircraft-schedules" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p><strong>Flight Schedule</strong>: A table indexed by flight numbers showing the assigned aircraft, departure, and arrival times.</p></li>
+<li><p><strong>Aircraft Schedule</strong>: A table indexed by aircraft and flights showing departure and arrival times.</p></li>
+</ul>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">FlightSchedule</span> <span class="o">=</span> <span class="n">FlightData</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+
+<span class="c1"># successor of each flight on the path of its aircraft</span>
+<span class="n">next_flight</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">selected_pairs</span><span class="p">(</span><span class="n">x</span><span class="p">))</span>
+<span class="n">last_flights</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">selected_flights</span><span class="p">(</span><span class="n">q</span><span class="p">))</span>
+
+<span class="c1"># create a generator of aircraft ids</span>
+<span class="n">aircraft</span> <span class="o">=</span> <span class="p">(</span><span class="sa">f</span><span class="s2">"A</span><span class="si">{</span><span class="n">n</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="si">:</span><span class="s2">02d</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">FlightData</span><span class="o">.</span><span class="n">index</span><span class="p">)))</span>
+
+<span class="c1"># traverse each path through the graph</span>
+<span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">selected_flights</span><span class="p">(</span><span class="n">p</span><span class="p">)):</span>
+    <span class="n">aircraft_id</span> <span class="o">=</span> <span class="nb">next</span><span class="p">(</span><span class="n">aircraft</span><span class="p">)</span>
+    <span class="n">FlightSchedule</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">f</span><span class="p">,</span> <span class="s2">"Aircraft"</span><span class="p">]</span> <span class="o">=</span> <span class="n">aircraft_id</span>
+    <span class="k">while</span> <span class="n">f</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">last_flights</span><span class="p">:</span>
+        <span class="n">f</span> <span class="o">=</span> <span class="n">next_flight</span><span class="p">[</span><span class="n">f</span><span class="p">]</span>
+        <span class="n">FlightSchedule</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">f</span><span class="p">,</span> <span class="s2">"Aircraft"</span><span class="p">]</span> <span class="o">=</span> <span class="n">aircraft_id</span>
+
+<span class="n">FlightSchedule</span> <span class="o">=</span> <span class="n">FlightSchedule</span><span class="p">[[</span><span class="s2">"Aircraft"</span><span class="p">,</span> <span class="s2">"Departure"</span><span class="p">,</span> <span class="s2">"Arrival"</span><span class="p">]]</span>
+<span class="n">display</span><span class="p">(</span><span class="n">FlightSchedule</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Aircraft</th>
+      <th>Departure</th>
+      <th>Arrival</th>
+    </tr>
+    <tr>
+      <th>Flight</th>
+      <th></th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>A11</td>
+      <td>13</td>
+      <td>22</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>A01</td>
+      <td>14</td>
+      <td>23</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>A02</td>
+      <td>10</td>
+      <td>19</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>A08</td>
+      <td>10</td>
+      <td>22</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>A02</td>
+      <td>1</td>
+      <td>4</td>
+    </tr>
+    <tr>
+      <th>5</th>
+      <td>A03</td>
+      <td>0</td>
+      <td>12</td>
+    </tr>
+    <tr>
+      <th>6</th>
+      <td>A13</td>
+      <td>11</td>
+      <td>23</td>
+    </tr>
+    <tr>
+      <th>7</th>
+      <td>A04</td>
+      <td>2</td>
+      <td>11</td>
+    </tr>
+    <tr>
+      <th>8</th>
+      <td>A05</td>
+      <td>3</td>
+      <td>15</td>
+    </tr>
+    <tr>
+      <th>9</th>
+      <td>A04</td>
+      <td>12</td>
+      <td>18</td>
+    </tr>
+    <tr>
+      <th>10</th>
+      <td>A06</td>
+      <td>6</td>
+      <td>18</td>
+    </tr>
+    <tr>
+      <th>11</th>
+      <td>A07</td>
+      <td>10</td>
+      <td>19</td>
+    </tr>
+    <tr>
+      <th>12</th>
+      <td>A08</td>
+      <td>0</td>
+      <td>9</td>
+    </tr>
+    <tr>
+      <th>13</th>
+      <td>A14</td>
+      <td>14</td>
+      <td>23</td>
+    </tr>
+    <tr>
+      <th>14</th>
+      <td>A12</td>
+      <td>8</td>
+      <td>14</td>
+    </tr>
+    <tr>
+      <th>15</th>
+      <td>A10</td>
+      <td>16</td>
+      <td>19</td>
+    </tr>
+    <tr>
+      <th>16</th>
+      <td>A09</td>
+      <td>5</td>
+      <td>8</td>
+    </tr>
+    <tr>
+      <th>17</th>
+      <td>A10</td>
+      <td>7</td>
+      <td>13</td>
+    </tr>
+    <tr>
+      <th>18</th>
+      <td>A03</td>
+      <td>13</td>
+      <td>19</td>
+    </tr>
+    <tr>
+      <th>19</th>
+      <td>A11</td>
+      <td>5</td>
+      <td>8</td>
+    </tr>
+    <tr>
+      <th>20</th>
+      <td>A09</td>
+      <td>15</td>
+      <td>21</td>
+    </tr>
+    <tr>
+      <th>21</th>
+      <td>A09</td>
+      <td>11</td>
+      <td>14</td>
+    </tr>
+    <tr>
+      <th>22</th>
+      <td>A12</td>
+      <td>3</td>
+      <td>6</td>
+    </tr>
+    <tr>
+      <th>23</th>
+      <td>A12</td>
+      <td>15</td>
+      <td>18</td>
+    </tr>
+    <tr>
+      <th>24</th>
+      <td>A13</td>
+      <td>4</td>
+      <td>10</td>
+    </tr>
+    <tr>
+      <th>25</th>
+      <td>A04</td>
+      <td>19</td>
+      <td>22</td>
+    </tr>
+    <tr>
+      <th>26</th>
+      <td>A10</td>
+      <td>20</td>
+      <td>23</td>
+    </tr>
+    <tr>
+      <th>27</th>
+      <td>A05</td>
+      <td>17</td>
+      <td>20</td>
+    </tr>
+    <tr>
+      <th>28</th>
+      <td>A02</td>
+      <td>6</td>
+      <td>9</td>
+    </tr>
+    <tr>
+      <th>29</th>
+      <td>A14</td>
+      <td>7</td>
+      <td>10</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">AircraftSchedule</span> <span class="o">=</span> <span class="n">FlightSchedule</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+<span class="n">AircraftSchedule</span><span class="p">[</span><span class="s2">"Flight"</span><span class="p">]</span> <span class="o">=</span> <span class="n">AircraftSchedule</span><span class="o">.</span><span class="n">index</span>
+<span class="n">AircraftSchedule</span> <span class="o">=</span> <span class="n">AircraftSchedule</span><span class="o">.</span><span class="n">sort_values</span><span class="p">([</span><span class="s2">"Aircraft"</span><span class="p">,</span> <span class="s2">"Departure"</span><span class="p">])</span>
+<span class="n">AircraftSchedule</span><span class="o">.</span><span class="n">index</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">MultiIndex</span><span class="o">.</span><span class="n">from_frame</span><span class="p">(</span><span class="n">AircraftSchedule</span><span class="p">[[</span><span class="s2">"Aircraft"</span><span class="p">,</span> <span class="s2">"Flight"</span><span class="p">]])</span>
+<span class="n">AircraftSchedule</span> <span class="o">=</span> <span class="n">AircraftSchedule</span><span class="p">[[</span><span class="s2">"Departure"</span><span class="p">,</span> <span class="s2">"Arrival"</span><span class="p">]]</span>
+<span class="n">display</span><span class="p">(</span><span class="n">AircraftSchedule</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th></th>
+      <th>Departure</th>
+      <th>Arrival</th>
+    </tr>
+    <tr>
+      <th>Aircraft</th>
+      <th>Flight</th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>A01</th>
+      <th>1</th>
+      <td>14</td>
+      <td>23</td>
+    </tr>
+    <tr>
+      <th rowspan="3" valign="top">A02</th>
+      <th>4</th>
+      <td>1</td>
+      <td>4</td>
+    </tr>
+    <tr>
+      <th>28</th>
+      <td>6</td>
+      <td>9</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>10</td>
+      <td>19</td>
+    </tr>
+    <tr>
+      <th rowspan="2" valign="top">A03</th>
+      <th>5</th>
+      <td>0</td>
+      <td>12</td>
+    </tr>
+    <tr>
+      <th>18</th>
+      <td>13</td>
+      <td>19</td>
+    </tr>
+    <tr>
+      <th rowspan="3" valign="top">A04</th>
+      <th>7</th>
+      <td>2</td>
+      <td>11</td>
+    </tr>
+    <tr>
+      <th>9</th>
+      <td>12</td>
+      <td>18</td>
+    </tr>
+    <tr>
+      <th>25</th>
+      <td>19</td>
+      <td>22</td>
+    </tr>
+    <tr>
+      <th rowspan="2" valign="top">A05</th>
+      <th>8</th>
+      <td>3</td>
+      <td>15</td>
+    </tr>
+    <tr>
+      <th>27</th>
+      <td>17</td>
+      <td>20</td>
+    </tr>
+    <tr>
+      <th>A06</th>
+      <th>10</th>
+      <td>6</td>
+      <td>18</td>
+    </tr>
+    <tr>
+      <th>A07</th>
+      <th>11</th>
+      <td>10</td>
+      <td>19</td>
+    </tr>
+    <tr>
+      <th rowspan="2" valign="top">A08</th>
+      <th>12</th>
+      <td>0</td>
+      <td>9</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>10</td>
+      <td>22</td>
+    </tr>
+    <tr>
+      <th rowspan="3" valign="top">A09</th>
+      <th>16</th>
+      <td>5</td>
+      <td>8</td>
+    </tr>
+    <tr>
+      <th>21</th>
+      <td>11</td>
+      <td>14</td>
+    </tr>
+    <tr>
+      <th>20</th>
+      <td>15</td>
+      <td>21</td>
+    </tr>
+    <tr>
+      <th rowspan="3" valign="top">A10</th>
+      <th>17</th>
+      <td>7</td>
+      <td>13</td>
+    </tr>
+    <tr>
+      <th>15</th>
+      <td>16</td>
+      <td>19</td>
+    </tr>
+    <tr>
+      <th>26</th>
+      <td>20</td>
+      <td>23</td>
+    </tr>
+    <tr>
+      <th rowspan="2" valign="top">A11</th>
+      <th>19</th>
+      <td>5</td>
+      <td>8</td>
+    </tr>
+    <tr>
+      <th>0</th>
+      <td>13</td>
+      <td>22</td>
+    </tr>
+    <tr>
+      <th rowspan="3" valign="top">A12</th>
+      <th>22</th>
+      <td>3</td>
+      <td>6</td>
+    </tr>
+    <tr>
+      <th>14</th>
+      <td>8</td>
+      <td>14</td>
+    </tr>
+    <tr>
+      <th>23</th>
+      <td>15</td>
+      <td>18</td>
+    </tr>
+    <tr>
+      <th rowspan="2" valign="top">A13</th>
+      <th>24</th>
+      <td>4</td>
+      <td>10</td>
+    </tr>
+    <tr>
+      <th>6</th>
+      <td>11</td>
+      <td>23</td>
+    </tr>
+    <tr>
+      <th rowspan="2" valign="top">A14</th>
+      <th>29</th>
+      <td>7</td>
+      <td>10</td>
+    </tr>
+    <tr>
+      <th>13</th>
+      <td>14</td>
+      <td>23</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+</section>
+<section id="reducing-riskiness-of-the-schedule">
+<h2>Reducing riskiness of the schedule<a class="headerlink" href="#reducing-riskiness-of-the-schedule" title="Link to this heading">#</a></h2>
+<p>We now keep all 30 flights and bound the number of aircraft by <code class="docutils literal notranslate"><span class="pre">N_planes</span></code>, while minimizing the number of tight connections. A connection is counted when its turnaround is exactly the chosen minimum <code class="docutils literal notranslate"><span class="pre">min_time</span></code>. This is a scheduling proxy for vulnerability to delays, not a delay probability.</p>
+<p>The model uses the same incoming/outgoing balances and binary variables, plus the fleet limit</p>
+<div class="math notranslate nohighlight">
+\[
+\sum_{f\in\mathcal F}p_f\leq N_{\mathrm{planes}}.
+\]</div>
+<p>Its objective is <span class="math notranslate nohighlight">\(\min\sum_{(f,g)\in\mathcal A}c_{fg}x_{fg}\)</span>, where <span class="math notranslate nohighlight">\(c_{fg}=1\)</span> if the turnaround equals <code class="docutils literal notranslate"><span class="pre">min_time</span></code>, and <span class="math notranslate nohighlight">\(c_{fg}=0\)</span> otherwise. The feasible arc set is rebuilt for that minimum. The aircraft count is an upper bound, rather than an instruction to use unnecessary aircraft.</p>
+<p>The function <code class="docutils literal notranslate"><span class="pre">schedule</span></code> builds this model in its own container, with the weights <span class="math notranslate nohighlight">\(c_{fg}\)</span> stored in a GAMSPy parameter over the arcs, and returns the model together with the variables needed for reporting.</p>
+<p>The initial 14-aircraft schedule above has nine tight one-hour connections. Since that model only minimizes the number of aircraft, this count depends on which of its many optimal schedules the solver returns. The first case uses the same minimum fleet of 14 aircraft and a one-hour minimum, reducing that count to two. The second allows 15 aircraft with the same one-hour minimum, showing the benefit of an extra aircraft. The third keeps the 15-aircraft limit and requires two hours between flights; its red arcs count two-hour connections. Counts for the one-hour and two-hour cases therefore refer to different tightness thresholds. A maximum matching at the two-hour threshold has 15 connections, so 15 aircraft is also the minimum fleet for that turnaround: this case has no spare aircraft. Each solve prints its aircraft use and tight-connection count alongside the plot.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">schedule</span><span class="p">(</span><span class="n">FlightData</span><span class="p">,</span> <span class="n">N_planes</span><span class="p">,</span> <span class="n">min_time</span><span class="o">=</span><span class="mi">1</span><span class="p">):</span>
+    <span class="n">pairs</span> <span class="o">=</span> <span class="n">feasible_flight_pairs</span><span class="p">(</span><span class="n">FlightData</span><span class="p">,</span> <span class="n">min_time</span><span class="p">)</span>
+
+    <span class="n">m</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Container</span><span class="p">()</span>
+
+    <span class="n">F</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Set</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"F"</span><span class="p">,</span> <span class="n">records</span><span class="o">=</span><span class="p">[</span><span class="nb">str</span><span class="p">(</span><span class="n">flight</span><span class="p">)</span> <span class="k">for</span> <span class="n">flight</span> <span class="ow">in</span> <span class="n">FlightData</span><span class="o">.</span><span class="n">index</span><span class="p">],</span> <span class="n">description</span><span class="o">=</span><span class="s2">"flights"</span><span class="p">)</span>
+    <span class="n">G</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Alias</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"G"</span><span class="p">,</span> <span class="n">F</span><span class="p">)</span>
+    <span class="n">A</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Set</span><span class="p">(</span>
+        <span class="n">m</span><span class="p">,</span>
+        <span class="s2">"A"</span><span class="p">,</span>
+        <span class="n">domain</span><span class="o">=</span><span class="p">[</span><span class="n">F</span><span class="p">,</span> <span class="n">F</span><span class="p">],</span>
+        <span class="n">records</span><span class="o">=</span><span class="p">[(</span><span class="nb">str</span><span class="p">(</span><span class="n">flight1</span><span class="p">),</span> <span class="nb">str</span><span class="p">(</span><span class="n">flight2</span><span class="p">))</span> <span class="k">for</span> <span class="n">flight1</span><span class="p">,</span> <span class="n">flight2</span> <span class="ow">in</span> <span class="n">pairs</span><span class="p">],</span>
+        <span class="n">description</span><span class="o">=</span><span class="s2">"feasible connections"</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">c</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Parameter</span><span class="p">(</span>
+        <span class="n">m</span><span class="p">,</span>
+        <span class="s2">"c"</span><span class="p">,</span>
+        <span class="n">domain</span><span class="o">=</span><span class="p">[</span><span class="n">F</span><span class="p">,</span> <span class="n">F</span><span class="p">],</span>
+        <span class="n">records</span><span class="o">=</span><span class="p">[(</span><span class="nb">str</span><span class="p">(</span><span class="n">flight1</span><span class="p">),</span> <span class="nb">str</span><span class="p">(</span><span class="n">flight2</span><span class="p">),</span> <span class="mi">1</span><span class="p">)</span> <span class="k">for</span> <span class="p">(</span><span class="n">flight1</span><span class="p">,</span> <span class="n">flight2</span><span class="p">),</span> <span class="n">dur</span> <span class="ow">in</span> <span class="n">pairs</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">if</span> <span class="n">dur</span> <span class="o">==</span> <span class="n">min_time</span><span class="p">],</span>
+        <span class="n">description</span><span class="o">=</span><span class="s2">"tight connection indicator"</span><span class="p">,</span>
+    <span class="p">)</span>
+
+    <span class="n">x</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Variable</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"x"</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="s2">"binary"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="p">[</span><span class="n">F</span><span class="p">,</span> <span class="n">F</span><span class="p">])</span>
+    <span class="n">p</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Variable</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"p"</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="s2">"binary"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="n">F</span><span class="p">)</span>
+    <span class="n">q</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Variable</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"q"</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="s2">"binary"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="n">F</span><span class="p">)</span>
+
+    <span class="n">sources</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Equation</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"sources"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="n">F</span><span class="p">)</span>
+    <span class="n">sources</span><span class="p">[</span><span class="n">F</span><span class="p">]</span> <span class="o">=</span> <span class="n">p</span><span class="p">[</span><span class="n">F</span><span class="p">]</span> <span class="o">+</span> <span class="n">gp</span><span class="o">.</span><span class="n">Sum</span><span class="p">(</span><span class="n">A</span><span class="p">[</span><span class="n">G</span><span class="p">,</span> <span class="n">F</span><span class="p">],</span> <span class="n">x</span><span class="p">[</span><span class="n">G</span><span class="p">,</span> <span class="n">F</span><span class="p">])</span> <span class="o">==</span> <span class="mi">1</span>
+
+    <span class="n">sinks</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Equation</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"sinks"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="n">F</span><span class="p">)</span>
+    <span class="n">sinks</span><span class="p">[</span><span class="n">F</span><span class="p">]</span> <span class="o">=</span> <span class="n">q</span><span class="p">[</span><span class="n">F</span><span class="p">]</span> <span class="o">+</span> <span class="n">gp</span><span class="o">.</span><span class="n">Sum</span><span class="p">(</span><span class="n">A</span><span class="p">[</span><span class="n">F</span><span class="p">,</span> <span class="n">G</span><span class="p">],</span> <span class="n">x</span><span class="p">[</span><span class="n">F</span><span class="p">,</span> <span class="n">G</span><span class="p">])</span> <span class="o">==</span> <span class="mi">1</span>
+
+    <span class="n">fleet_limit</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Equation</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"fleet_limit"</span><span class="p">,</span> <span class="n">definition</span><span class="o">=</span><span class="n">gp</span><span class="o">.</span><span class="n">Sum</span><span class="p">(</span><span class="n">F</span><span class="p">,</span> <span class="n">p</span><span class="p">[</span><span class="n">F</span><span class="p">])</span> <span class="o">&lt;=</span> <span class="n">N_planes</span><span class="p">)</span>
+
+    <span class="n">model</span> <span class="o">=</span> <span class="n">gp</span><span class="o">.</span><span class="n">Model</span><span class="p">(</span>
+        <span class="n">m</span><span class="p">,</span>
+        <span class="s2">"fleet_assignment_minimize_risk"</span><span class="p">,</span>
+        <span class="n">equations</span><span class="o">=</span><span class="p">[</span><span class="n">sources</span><span class="p">,</span> <span class="n">sinks</span><span class="p">,</span> <span class="n">fleet_limit</span><span class="p">],</span>
+        <span class="n">problem</span><span class="o">=</span><span class="s2">"MIP"</span><span class="p">,</span>
+        <span class="n">sense</span><span class="o">=</span><span class="s2">"min"</span><span class="p">,</span>
+        <span class="n">objective</span><span class="o">=</span><span class="n">gp</span><span class="o">.</span><span class="n">Sum</span><span class="p">(</span><span class="n">A</span><span class="p">[</span><span class="n">F</span><span class="p">,</span> <span class="n">G</span><span class="p">],</span> <span class="n">c</span><span class="p">[</span><span class="n">F</span><span class="p">,</span> <span class="n">G</span><span class="p">]</span> <span class="o">*</span> <span class="n">x</span><span class="p">[</span><span class="n">F</span><span class="p">,</span> <span class="n">G</span><span class="p">]),</span>
+    <span class="p">)</span>
+    <span class="k">return</span> <span class="n">model</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">p</span><span class="p">,</span> <span class="n">q</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">solve_and_draw</span><span class="p">(</span><span class="n">FlightData</span><span class="p">,</span> <span class="n">N_planes</span><span class="p">,</span> <span class="n">min_time</span><span class="p">):</span>
+    <span class="n">model</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">p</span><span class="p">,</span> <span class="n">q</span> <span class="o">=</span> <span class="n">schedule</span><span class="p">(</span><span class="n">FlightData</span><span class="p">,</span> <span class="n">N_planes</span><span class="p">,</span> <span class="n">min_time</span><span class="p">)</span>
+    <span class="n">model</span><span class="o">.</span><span class="n">solve</span><span class="p">(</span><span class="n">solver</span><span class="o">=</span><span class="n">SOLVER</span><span class="p">)</span>
+    <span class="k">assert</span> <span class="n">model</span><span class="o">.</span><span class="n">status</span> <span class="o">==</span> <span class="n">gp</span><span class="o">.</span><span class="n">ModelStatus</span><span class="o">.</span><span class="n">OptimalGlobal</span>
+    <span class="k">assert</span> <span class="n">is_integral</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">p</span><span class="p">,</span> <span class="n">q</span><span class="p">),</span> <span class="s2">"Expected binary decisions."</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Aircraft used: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">selected_flights</span><span class="p">(</span><span class="n">p</span><span class="p">))</span><span class="si">}</span><span class="s2"> (limit </span><span class="si">{</span><span class="n">N_planes</span><span class="si">}</span><span class="s2">)"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Connections at the </span><span class="si">{</span><span class="n">min_time</span><span class="si">}</span><span class="s2">-hour minimum: </span><span class="si">{</span><span class="n">model</span><span class="o">.</span><span class="n">objective_value</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+    <span class="n">ax</span> <span class="o">=</span> <span class="n">draw_solution</span><span class="p">(</span><span class="n">FlightData</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">p</span><span class="p">,</span> <span class="n">q</span><span class="p">,</span> <span class="n">min_time</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Aircraft limit </span><span class="si">{</span><span class="n">N_planes</span><span class="si">}</span><span class="s2">; minimum turnaround </span><span class="si">{</span><span class="n">min_time</span><span class="si">}</span><span class="s2"> h"</span><span class="p">)</span>
+    <span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+    <span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">solve_and_draw</span><span class="p">(</span><span class="n">FlightData</span><span class="p">,</span> <span class="n">N_planes</span><span class="o">=</span><span class="mi">14</span><span class="p">,</span> <span class="n">min_time</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Aircraft used: 14 (limit 14)
+Connections at the 1-hour minimum: 2
+</pre></div>
+</div>
+<img alt="../../_images/646e82ea49786c5ba3ab3494c667c32775e3067f44ef90a7a60bbe5faa30b449.png" src="../../_images/646e82ea49786c5ba3ab3494c667c32775e3067f44ef90a7a60bbe5faa30b449.png" />
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">solve_and_draw</span><span class="p">(</span><span class="n">FlightData</span><span class="p">,</span> <span class="n">N_planes</span><span class="o">=</span><span class="mi">15</span><span class="p">,</span> <span class="n">min_time</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Aircraft used: 15 (limit 15)
+Connections at the 1-hour minimum: 0
+</pre></div>
+</div>
+<img alt="../../_images/a2b007604da3b14fa5f1790de1d45e573c832c90911639237c00a4546c9a252a.png" src="../../_images/a2b007604da3b14fa5f1790de1d45e573c832c90911639237c00a4546c9a252a.png" />
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">solve_and_draw</span><span class="p">(</span><span class="n">FlightData</span><span class="p">,</span> <span class="n">N_planes</span><span class="o">=</span><span class="mi">15</span><span class="p">,</span> <span class="n">min_time</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Aircraft used: 15 (limit 15)
+Connections at the 2-hour minimum: 3
+</pre></div>
+</div>
+<img alt="../../_images/6d7028b365db0b27449f6a096669c2a00559bdffb6b29bfe1e019614020b94bb.png" src="../../_images/6d7028b365db0b27449f6a096669c2a00559bdffb6b29bfe1e019614020b94bb.png" />
+</div>
+</div>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./notebooks/07"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="07.00.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">7. Accounting for uncertainty: Optimization meets reality</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="02-bim-robustness-analysis.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">7.2 Robustness analysis of BIM production plan via simulations</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#problem-description">Problem description</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#preamble-install-gamspy-and-a-solver">Preamble: Install GAMSPy and a solver</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#generate-flight-data">Generate flight data</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#visualize-flight-data">Visualize flight data</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#gamspy-model">GAMSPy model</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#naive-model-formulation">Naive model formulation</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#symmetry-free-and-totally-unimodular-model-formulation">Symmetry-free and totally-unimodular model formulation</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#create-flight-and-aircraft-schedules">Create flight and aircraft schedules</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#reducing-riskiness-of-the-schedule">Reducing riskiness of the schedule</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Adapted from the companion notebooks of the MO Book Group
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2022–2026.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>
